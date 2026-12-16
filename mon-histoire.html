@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mon histoire — Meno mon cycle</title>
+  <meta name="description" content="Mon parcours et ce qui m'a poussée à lancer Meno mon cycle." />
+  <meta name="theme-color" content="#FFE4F1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link rel="alternate icon" href="./favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="./favicon.svg?v=2" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=yumiane1" />
+</head>
+ <body class="menu-accueil">
+  <div class="meno-splash" id="splash" role="status" aria-live="polite">
+    <div class="meno-splash__bg" aria-hidden="true"></div>
+    <div class="meno-splash__veil" aria-hidden="true"></div>
+    <div class="meno-splash__inner">
+      <img src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/logo-meno.png" alt="" class="meno-splash__mark" width="132" height="132" />
+      <div class="meno-splash__bar" aria-hidden="true"><span></span></div>
+      <p class="meno-splash__hint">Préparation de votre journée…</p>
+    </div>
+  </div>
+  <noscript><style>.meno-splash{display:none}</style></noscript>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash");
+      if (!splash) return;
+      var startedAt = Date.now();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var minHold = reduced ? 700 : 2400;
+      var maxWait = 3200;
+
+      function hideSplash() {
+        if (!splash || splash.dataset.closing) return;
+        splash.dataset.closing = "1";
+        splash.classList.add("meno-splash--out");
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.remove();
+        }, 500);
+      }
+
+      var ready = Promise.race([
+        new Promise(function (resolve) {
+          if (document.readyState === "complete") resolve();
+          else window.addEventListener("load", resolve, { once: true });
+        }),
+        new Promise(function (resolve) {
+          setTimeout(resolve, maxWait);
+        })
+      ]);
+
+      ready.then(function () {
+        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
+        setTimeout(hideSplash, remaining);
+      });
+    })();
+  </script>
+ <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-brand">
+      <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.svg';" alt="" class="nav-logo" width="30" height="30" />
+      <span>Meno mon cycle</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="tout-savoir.html">Tout savoir</a></li>
+      <li><a href="annuaire.html">Annuaire</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li class="nav-dropdown"><a href="blog.html">Blog</a>
+        <ul class="nav-dropdown__menu" aria-label="Articles du blog">
+          <li><a href="blog.html">Tous les articles</a></li>
+          <li><a href="blog-types-de-femmes.html">Les types de femmes A, B, C, D</a></li>
+          <li><a href="blog-test-sucre.html">Le test sucre</a></li>
+          <li><a href="blog-cuisses-coeur.html">Grosses cuisses et cœur</a></li>
+          <li><a href="blog-hormones.html">Vos hormones</a></li>
+        </ul>
+      </li>
+      <li><a href="mon-histoire.html" aria-current="page">Mon histoire</a></li>
+      <li><a href="application.html">L'application</a></li>
+      <li><a href="preinscription.html" class="btn-nav">Préinscription gratuite</a></li>
+    </ul>
+  </nav>
+  
+<body class="home-page">
+  <!-- Ta .main-nav reste ici -->
+
+<header class="site-header hero hero--hinge page-hero--editorial has-photo" style="--hero-img: url('https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/mon_histoire_page.avif');">
+  <div class="hero-inner page-hero__inner">
+    <div class="hero-content page-hero__left">
+      <h1 class="title-brute page-hero__title">Meno mon cycle</h1>
+      <p class="page-hero__subtitle">Mon histoire, mon parcours, et la démarche que je porte au quotidien.</p>
+    </div>
+
+    <div class="page-hero__right">
+      <p class="page-hero__lead">
+        <strong>Meno mon cycle</strong> pensée pour toutes les femmes, des premières règles jusqu'à la ménopause, avec ou sans cycle,
+        qui ressentent des signaux que personne ne comprend, ne relie ou n'écoute vraiment.
+      </p>
+    </div>
+  </div>
+</header>
+<main id="contenu" class="story-follow-up">
+  <section id="ma-conviction" class="blog-spotlight story-conviction" aria-labelledby="conviction-title">
+    <div class="blog-spotlight__container">
+      <div class="blog-spotlight__media">
+        <img
+          src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/edito_mes_convictions_page.jpeg"
+          alt="Autoportrait auto-édité de la fondatrice de Meno mon cycle"
+          class="blog-spotlight__img"
+        />
+      </div>
+
+      <div class="blog-spotlight__content">
+        <p class="blog-spotlight__eyebrow">Ma conviction</p>
+        <h2 id="conviction-title" class="blog-spotlight__title">
+          La technologie, mise au service des femmes.
+        </h2>
+     <p class="blog-spotlight__text">
+  Je crois profondément qu’elle peut réduire l’errance médicale face à des pathologies douloureuses et invalidantes. Pour être mieux soignées, nous devons faciliter le travail des professionnels de santé, grâce à une description claire, précise et rigoureuse de nos symptômes. Mais aussi, pour soulager nos douleurs quotidiennes, il faut centraliser les ressources d’information et les solutions douces. Car notre environnement est aussi un facteur important de bien-être.
+</p>
+
+<blockquote class="story-conviction__quote">
+  Parce que notre santé mérite d’être remise au cœur du village, avec douceur, clarté et solidarité.
+</blockquote>
+      </div>
+    </div>
+  </section>
+</main>
+   <section id="mon-parcours" class="story-band" aria-labelledby="parcours-title">
+    <div class="story-band__inner">
+      <p class="story-band__eyebrow">Mon parcours</p>
+      <h2 id="parcours-title" class="story-band__title">
+        Comme vous, je n’ai pas toujours la force de sortir.
+      </h2>
+
+      <div class="story-band__ticker" data-story-ticker>
+        <div class="story-band__slides">
+          <p class="story-band__slide is-active" data-slide="0">
+            Comme dans un groupe de parole, mais depuis chez moi, je veux vous parler de moi, de mon retour d’expérience en tant que femme qui subit son quotidien et doit combattre son corps tout en étant son alliée (quel destin avons-nous les femmes?)
+          </p>
+          <p class="story-band__slide" data-slide="1">
+            22 ans de règles douloureuses, longtemps restées sans explication, dont cinq années d’errance médicale en Bretagne.
+          </p>
+          <p class="story-band__slide" data-slide="2">
+            Il y a peu, un diagnostic est enfin venu mettre des mots sur tout cela : une endométriose profonde, associée à une adénomyose avancée et à des adhérences touchant plusieurs organes.
+          </p>
+        </div>
+
+        <div class="story-band__controls" aria-label="Navigation des extraits du parcours">
+          <button type="button" class="story-band__btn" data-prev aria-label="Extrait précédent">←</button>
+          <div class="story-band__dots" role="tablist" aria-label="Choisir un extrait">
+            <button type="button" class="story-band__dot is-active" data-dot="0" aria-label="Extrait 1 sur 3" aria-selected="true"></button>
+            <button type="button" class="story-band__dot" data-dot="1" aria-label="Extrait 2 sur 3" aria-selected="false"></button>
+            <button type="button" class="story-band__dot" data-dot="2" aria-label="Extrait 3 sur 3" aria-selected="false"></button>
+          </div>
+          <button type="button" class="story-band__btn" data-next aria-label="Extrait suivant">→</button>
+        </div>
+      </div>
+
+      <div class="story-band__footer">
+        <p class="story-band__ald">
+          <span class="story-band__ald-quote" aria-hidden="true">“</span>
+          <span>Je suis aujourd’hui reconnue en Affection Longue Durée (ALD)</span>
+        </p>
+        <a href="./livre-blanc.html#quiz" class="story-band__cta">
+          Espace ressources &amp; quiz
+        </a>
+      </div>
+    </div>
+     <script>
+    (function () {
+      function initMonParcours() {
+        var band = document.getElementById("mon-parcours");
+        if (!band) return;
+
+        var slides = band.querySelectorAll("[data-slide]");
+        var dots = band.querySelectorAll("[data-dot]");
+        var prevBtn = band.querySelector("[data-prev]");
+        var nextBtn = band.querySelector("[data-next]");
+        if (!slides.length) return;
+
+        var current = 0;
+        var timer = null;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function goTo(index) {
+          current = (index + slides.length) % slides.length;
+
+          for (var i = 0; i < slides.length; i++) {
+            if (i === current) {
+              slides[i].classList.add("is-active");
+            } else {
+              slides[i].classList.remove("is-active");
+            }
+          }
+
+          for (var j = 0; j < dots.length; j++) {
+            var isCurrent = j === current;
+            dots[j].classList.toggle("is-active", isCurrent);
+            dots[j].setAttribute("aria-selected", isCurrent ? "true" : "false");
+          }
+        }
+
+        function startTimer() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+          if (!reducedMotion) {
+            timer = setInterval(function () {
+              goTo(current + 1);
+            }, 6500);
+          }
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            goTo(current - 1);
+            startTimer();
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            goTo(current + 1);
+            startTimer();
+          });
+        }
+
+        for (var d = 0; d < dots.length; d++) {
+          (function (btn) {
+            btn.addEventListener("click", function (e) {
+              e.preventDefault();
+              var targetIndex = parseInt(btn.getAttribute("data-dot"), 10);
+              if (!isNaN(targetIndex)) {
+                goTo(targetIndex);
+                startTimer();
+              }
+            });
+          })(dots[d]);
+        }
+
+        band.addEventListener("mouseenter", function () {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        });
+
+        band.addEventListener("mouseleave", startTimer);
+
+        goTo(0);
+        startTimer();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initMonParcours);
+      } else {
+        initMonParcours();
+      }
+    })();
+  </script>
+
+     
+ </section>
+<section id="nos-points-communs" class="common-points" aria-labelledby="common-points-title" data-common-points>
+  <div class="common-points__container">
+    <div class="common-points__left">
+      <p class="common-points__eyebrow">Nos points communs</p>
+      <h2 id="common-points-title" class="common-points__title">
+        Spasfon, mademoiselle, c’est le sort des femmes.
+      </h2>
+
+      <div class="common-points__copy-wrap">
+        <p class="common-points__copy is-active" data-point-copy="0">
+          Ou encore, après quatre mois sans règles : « Ça vous dérange ? Non ? Le SOPK, ce n’est pas un drame. »
+        </p>
+        <p class="common-points__copy" data-point-copy="1">
+          Pourtant, chez moi, ce n’était pas un SOPK. Un aspect d’ovaires dit « polykystique » ne suffit pas à poser ce diagnostic, et ces prétendus kystes sont souvent de petits follicules immatures. D’autres pathologies peuvent coexister, se ressembler à l’image, ou être manquées si l’on s’arrête à la première étiquette.
+        </p>
+        <p class="common-points__copy" data-point-copy="2">
+          J’en suis la preuve vivante : derrière les phrases qui banalisent, il y avait une endométriose profonde, une adénomyose avancée et des adhérences touchant plusieurs organes, qui, faute d’écoute, ont eu le temps de se développer, de se répandre et de m’épuiser chaque jour un peu plus.
+        </p>
+      </div>
+
+      <div class="common-points__controls" aria-label="Faire défiler les photos et paragraphes">
+        <button type="button" class="common-points__nav" data-point-prev aria-label="Photo et paragraphe précédents">←</button>
+        <div class="common-points__dots" role="tablist" aria-label="Choisir l'étape">
+          <button type="button" class="common-points__dot is-active" data-point-dot="0" aria-label="Étape 1 sur 3" aria-selected="true"></button>
+          <button type="button" class="common-points__dot" data-point-dot="1" aria-label="Étape 2 sur 3" aria-selected="false"></button>
+          <button type="button" class="common-points__dot" data-point-dot="2" aria-label="Étape 3 sur 3" aria-selected="false"></button>
+        </div>
+        <button type="button" class="common-points__nav" data-point-next aria-label="Photo et paragraphe suivants">→</button>
+        <span class="common-points__status" data-point-status>1 / 3</span>
+      </div>
+
+      <div class="common-points__action">
+        <a href="./application.html" class="common-points__cta">
+          Votre assistant qui vous écoute
+        </a>
+      </div>
+    </div>
+
+    <div class="common-points__stage">
+      <figure class="common-points__frame is-active" data-point-slide="0">
+        <img
+          src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/paragraphe_1_ado_story.avif"
+          alt="Illustration liée au premier paragraphe : après quatre mois sans règles et la banalisation du SOPK"
+          class="common-points__img"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure class="common-points__frame" data-point-slide="1">
+        <img
+          src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/paragraphe_2_ado_story.avif"
+          alt="Illustration liée au deuxième paragraphe : nuance sur le SOPK et les follicules immatures"
+          class="common-points__img"
+          loading="lazy"
+        />
+      </figure>
+
+      <figure class="common-points__frame" data-point-slide="2">
+        <img
+          src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/paragraphe_3_ado_story.avif"
+          alt="Illustration liée au troisième paragraphe : diagnostic d'endométriose profonde, adénomyose et adhérences"
+          class="common-points__img"
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initCommonPointsSpinner() {
+        var section = document.querySelector("[data-common-points]");
+        if (!section) return;
+
+        var slides = section.querySelectorAll("[data-point-slide]");
+        var copies = section.querySelectorAll("[data-point-copy]");
+        var dots = section.querySelectorAll("[data-point-dot]");
+        var prevBtn = section.querySelector("[data-point-prev]");
+        var nextBtn = section.querySelector("[data-point-next]");
+        var statusEl = section.querySelector("[data-point-status]");
+        var total = Math.min(slides.length, copies.length);
+        if (!total) return;
+
+        var current = 0;
+        var timer = null;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function render(index) {
+          current = (index + total) % total;
+
+          for (var i = 0; i < copies.length; i++) {
+            copies[i].classList.toggle("is-active", i === current);
+          }
+
+          for (var j = 0; j < slides.length; j++) {
+            slides[j].classList.toggle("is-active", j === current);
+          }
+
+          for (var d = 0; d < dots.length; d++) {
+            var active = d === current;
+            dots[d].classList.toggle("is-active", active);
+            dots[d].setAttribute("aria-selected", active ? "true" : "false");
+          }
+
+          if (statusEl) {
+            statusEl.textContent = (current + 1) + " / " + total;
+          }
+        }
+
+        function startTimer() {
+          stopTimer();
+          if (reducedMotion || total < 2) return;
+          timer = setInterval(function () {
+            render(current + 1);
+          }, 5500);
+        }
+
+        function stopTimer() {
+          if (timer) {
+            clearInterval(timer);
+            timer = null;
+          }
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener("click", function () {
+            render(current - 1);
+            startTimer();
+          });
+        }
+
+        if (nextBtn) {
+          nextBtn.addEventListener("click", function () {
+            render(current + 1);
+            startTimer();
+          });
+        }
+
+        for (var m = 0; m < dots.length; m++) {
+          (function (dot) {
+            var idx = parseInt(dot.getAttribute("data-point-dot"), 10);
+            dot.addEventListener("click", function () {
+              if (!isNaN(idx)) {
+                render(idx);
+                startTimer();
+              }
+            });
+          })(dots[m]);
+        }
+
+        section.addEventListener("mouseenter", stopTimer);
+        section.addEventListener("mouseleave", startTimer);
+
+        render(0);
+        startTimer();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCommonPointsSpinner);
+      } else {
+        initCommonPointsSpinner();
+      }
+    })();
+  </script>
+</section>
+  
+ <section id="mes-observations" class="observations observations--violet" aria-labelledby="observations-title" data-observations>
+  <div class="observations__container">
+    <div class="observations__left">
+      <p class="observations__eyebrow">Mes observations</p>
+      <h2 id="observations-title" class="observations__title">
+        Ce qu’il nous manque à toutes aujourd’hui
+      </h2>
+
+      <div class="observations__copy-wrap">
+        <div class="observations__copy is-active" data-obs-copy="0">
+          <p class="observations__lead">Une vision d’ensemble plutôt que des morceaux isolés.</p>
+          <p class="observations__body">
+            Douleurs de règles, troubles digestifs, migraines importantes, hospitalisations liées à des infections : chaque consultation traitait un symptôme séparément, sans relier les fils entre eux.
+          </p>
+        </div>
+
+        <div class="observations__copy" data-obs-copy="1">
+          <p class="observations__lead">Des parcours longs et coûteux.</p>
+          <p class="observations__body">
+            Un examen d’IRM à Paris faute de place en Bretagne, un suivi neurologique à Bordeaux, des rendez-vous de gastro-entérologie ou de kinésithérapie spécialisée repoussés à 2027 : s’orienter demande énormément d’énergie, de temps et de moyens que nous n’avons pas toutes .
+          </p>
+        </div>
+
+        <div class="observations__copy" data-obs-copy="2">
+          <p class="observations__lead">Un parcours du combattant en solitaire.</p>
+          <p class="observations__body">
+            Entre deux rendez-vous médicaux, il est fréquent de se retrouver seule pour apprivoiser la douleur au quotidien, ajuster son alimentation, allier vie pro/perso bouleversées par les fluctuations hormonales et/ou de santé générale. Je n’ai jamais pu échanger avec d’autres personnes qui comprennent vraiment. J’ai dû explorer et apprendre beaucoup de choses par moi-même.
+          </p>
+        </div>
+
+        <div class="observations__copy" data-obs-copy="3">
+          <p class="observations__lead">Inventer d’autres façons de travailler et d’agir.</p>
+          <p class="observations__body">
+            Vivre avec des douleurs chroniques multisymptômes rend le salariat classique difficile, une réalité que partagent de nombreuses femmes.
+          </p>
+        </div>
+      </div>
+
+      <div class="observations__controls" aria-label="Faire défiler les observations">
+        <button type="button" class="observations__nav" data-obs-prev aria-label="Observation précédente">←</button>
+        <div class="observations__dots" role="tablist" aria-label="Choisir l'observation">
+          <button type="button" class="observations__dot is-active" data-obs-dot="0" aria-label="Observation 1 sur 4" aria-selected="true"></button>
+          <button type="button" class="observations__dot" data-obs-dot="1" aria-label="Observation 2 sur 4" aria-selected="false"></button>
+          <button type="button" class="observations__dot" data-obs-dot="2" aria-label="Observation 3 sur 4" aria-selected="false"></button>
+          <button type="button" class="observations__dot" data-obs-dot="3" aria-label="Observation 4 sur 4" aria-selected="false"></button>
+        </div>
+        <button type="button" class="observations__nav" data-obs-next aria-label="Observation suivante">→</button>
+        <span class="observations__status" data-obs-status>1 / 4</span>
+      </div>
+    </div>
+
+    <div class="observations__aside-bottom">
+      <blockquote class="observations__closing">
+        <span class="observations__quote-mark" aria-hidden="true">“</span>
+        <p class="observations__closing-text">
+          Plutôt que de subir cette impasse, j’ai eu envie de transformer cette expérience en un élan utile pour nous toutes.
+        </p>
+      </blockquote>
+
+      <div class="observations__closing-action">
+        <a href="./application.html" class="observations__pill-btn">
+          L’application faite pour vous
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initObservationsSpinner() {
+        var sections = document.querySelectorAll("[data-observations]");
+        if (!sections.length) return;
+
+        for (var s = 0; s < sections.length; s++) {
+          (function (section) {
+            if (section.getAttribute("data-obs-initialized") === "true") return;
+            section.setAttribute("data-obs-initialized", "true");
+
+            var copies = section.querySelectorAll("[data-obs-copy]");
+            var dots = section.querySelectorAll("[data-obs-dot]");
+            var prevBtn = section.querySelector("[data-obs-prev]");
+            var nextBtn = section.querySelector("[data-obs-next]");
+            var statusEl = section.querySelector("[data-obs-status]");
+            var total = copies.length;
+            if (!total) return;
+
+            var current = 0;
+            var timer = null;
+            var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+            function render(index) {
+              current = (index + total) % total;
+
+              for (var i = 0; i < copies.length; i++) {
+                copies[i].classList.toggle("is-active", i === current);
+              }
+
+              for (var d = 0; d < dots.length; d++) {
+                var active = d === current;
+                dots[d].classList.toggle("is-active", active);
+                dots[d].setAttribute("aria-selected", active ? "true" : "false");
+              }
+
+              if (statusEl) {
+                statusEl.textContent = (current + 1) + " / " + total;
+              }
+            }
+
+            function startTimer() {
+              stopTimer();
+              if (reducedMotion || total < 2) return;
+              timer = setInterval(function () {
+                render(current + 1);
+              }, 5500);
+            }
+
+            function stopTimer() {
+              if (timer) {
+                clearInterval(timer);
+                timer = null;
+              }
+            }
+
+            if (prevBtn) {
+              prevBtn.addEventListener("click", function () {
+                render(current - 1);
+                startTimer();
+              });
+            }
+
+            if (nextBtn) {
+              nextBtn.addEventListener("click", function () {
+                render(current + 1);
+                startTimer();
+              });
+            }
+
+            for (var m = 0; m < dots.length; m++) {
+              (function (dot) {
+                var idx = parseInt(dot.getAttribute("data-obs-dot"), 10);
+                dot.addEventListener("click", function () {
+                  if (!isNaN(idx)) {
+                    render(idx);
+                    startTimer();
+                  }
+                });
+              })(dots[m]);
+            }
+
+            section.addEventListener("mouseenter", stopTimer);
+            section.addEventListener("mouseleave", startTimer);
+
+            render(0);
+            startTimer();
+          })(sections[s]);
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initObservationsSpinner);
+      } else {
+        initObservationsSpinner();
+      }
+    })();
+  </script>
+</section>
+  
+ <section id="ma-reaction" class="blog-spotlight story-conviction" aria-labelledby="reaction-title">
+  <div class="blog-spotlight__container">
+    <div class="blog-spotlight__media">
+      <a
+        href="./application.html"
+        class="blog-spotlight__motion-link"
+        aria-label="Découvrir l’application Meno mon cycle, s’inscrire ou la télécharger"
+      >
+        <img
+          src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/appli-apercu-anime.jpeg"
+          alt="Aperçu de l’application Meno mon cycle avec lueur douce autour de l’emblème"
+          class="blog-spotlight__img blog-spotlight__img--motion"
+          loading="lazy"
+        />
+      </a>
+    </div>
+
+    <div class="blog-spotlight__content">
+      <p class="blog-spotlight__eyebrow">Ma réaction</p>
+      <h2 id="reaction-title" class="blog-spotlight__title">
+        C’est de cette conviction qu’est né Meno mon cycle
+      </h2>
+      <p class="blog-spotlight__text story-block__disclaimer">
+        Meno Mon Cycle propose des informations et des outils d’accompagnement doux. Il ne remplace en aucun cas un avis médical,
+        un diagnostic ou une prise en charge médicale.
+      </p>
+
+      <a
+        href="./application.html"
+        class="reaction-arrow"
+        aria-label="Découvrir l’application Meno mon cycle"
+      >
+        <svg viewBox="0 0 220 110" aria-hidden="true" focusable="false">
+          <path d="M10 84 C64 96, 126 82, 180 34" />
+          <path d="M160 30 L184 29 L180 54" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+  <footer class="site-footer">
+    <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.svg';" alt="" class="footer-logo" width="30" height="30" />
+    <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p class="footer-credits">Crédits photos : libres de droits par Nick Fancher sur Pexels.</p>
+    <p class="footer-credits">Logos Meno mon cycle : créations originales d'Oriane Jasmin Laroche (dépôt e-Soleau INPI Novembre 2026).</p>
+    <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  </footer>
+  <script src="./script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Préinscription gratuite — Meno mon cycle</title>
+  <meta name="description" content="Préinscription gratuite à l'application Meno mon cycle et newsletter." />
+  <meta name="theme-color" content="#FFE4F1" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
+  <link rel="alternate icon" href="./favicon.svg?v=2" />
+  <link rel="apple-touch-icon" href="./favicon.svg?v=2" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=20261215f" />
+</head>
+ <body class="menu-accueil preinscription-page">
+  <div class="meno-splash" id="splash" role="status" aria-live="polite">
+    <div class="meno-splash__bg" aria-hidden="true"></div>
+    <div class="meno-splash__veil" aria-hidden="true"></div>
+    <div class="meno-splash__inner">
+      <img src="https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/logo-meno.png" alt="" class="meno-splash__mark" width="132" height="132" />
+      <div class="meno-splash__bar" aria-hidden="true"><span></span></div>
+      <p class="meno-splash__hint">Préparation de votre journée…</p>
+    </div>
+  </div>
+  <noscript><style>.meno-splash{display:none}</style></noscript>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash");
+      if (!splash) return;
+      var startedAt = Date.now();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var minHold = reduced ? 700 : 2400;
+      var maxWait = 3200;
+
+      function hideSplash() {
+        if (!splash || splash.dataset.closing) return;
+        splash.dataset.closing = "1";
+        splash.classList.add("meno-splash--out");
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.remove();
+        }, 500);
+      }
+
+      var ready = Promise.race([
+        new Promise(function (resolve) {
+          if (document.readyState === "complete") resolve();
+          else window.addEventListener("load", resolve, { once: true });
+        }),
+        new Promise(function (resolve) {
+          setTimeout(resolve, maxWait);
+        })
+      ]);
+
+      ready.then(function () {
+        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
+        setTimeout(hideSplash, remaining);
+      });
+    })();
+  </script>
+ <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-brand">
+      <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.svg';" alt="" class="nav-logo" width="30" height="30" />
+      <span>Meno mon cycle</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="tout-savoir.html">Tout savoir</a></li>
+      <li><a href="annuaire.html">Annuaire</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li class="nav-dropdown"><a href="blog.html">Blog</a>
+        <ul class="nav-dropdown__menu" aria-label="Articles du blog">
+          <li><a href="blog.html">Tous les articles</a></li>
+          <li><a href="blog-types-de-femmes.html">Les types de femmes A, B, C, D</a></li>
+          <li><a href="blog-test-sucre.html">Le test sucre</a></li>
+          <li><a href="blog-cuisses-coeur.html">Grosses cuisses et cœur</a></li>
+          <li><a href="blog-hormones.html">Vos hormones</a></li>
+        </ul>
+      </li>
+      <li><a href="mon-histoire.html">Mon histoire</a></li>
+      <li><a href="application.html">L'application</a></li>
+      <li><a href="preinscription.html" class="btn-nav" aria-current="page">Préinscription gratuite</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-hero has-photo" style="--hero-img: url('https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/pre_inscription_page.avif');"><h1 class="title-brute">Préinscription gratuite</h1><p>Soyez prévenue dès le lancement de l'application.</p></header>
+
+  <main class="container" id="contenu">
+    <section class="card highlight-card">
+      <p>Inscrivez-vous gratuitement pour être prévenue dès le lancement, ainsi que des actualités du projet.</p>
+      <form id="signup-form" class="signup-form" novalidate>
+        <div class="form-group">
+          <label for="prenom">Prénom (facultatif)</label>
+          <input id="prenom" name="prenom" type="text" placeholder="Votre prénom" autocomplete="given-name" />
+        </div>
+        <div class="form-group">
+          <label for="email">Adresse e-mail *</label>
+          <input id="email" name="email" type="email" placeholder="vous@exemple.fr" required autocomplete="email" aria-describedby="email-error" />
+          <p class="field-error" id="email-error" role="alert"></p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="site-web">Ne pas remplir</label>
+          <input id="site-web" name="site_web" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <fieldset class="form-checkboxes" style="border:0;padding:0;margin:0;" aria-describedby="choice-error">
+          <legend style="position:absolute;left:-9999px;">Ce que je souhaite recevoir</legend>
+          <label class="checkbox-item">
+            <input type="checkbox" name="precommande_app" value="oui" />
+            <span><strong>Préinscription gratuite :</strong> je souhaite accéder à l'application dès le lancement.</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" name="newsletter" value="oui" />
+            <span><strong>Newsletter :</strong> je souhaite recevoir les nouvelles de Meno mon cycle, tout savoir et du blog.</span>
+          </label>
+          <p class="field-error" id="choice-error" role="alert"></p>
+        </fieldset>
+        <button type="submit" class="btn" id="submit-btn">Valider ma préinscription gratuite</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" data-state="idle"></p>
+      </form>
+      <p class="form-note">Gratuit et sans engagement. Votre adresse sert uniquement à vous prévenir du lancement et à vous envoyer la newsletter ; vous pouvez vous désinscrire à tout moment. Aucun diagnostic médical n'est réalisé via ce site. <a href="confidentialite.html">Politique de confidentialité</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="./favicon.svg?v=2" onerror="this.onerror=null;this.src='./favicon.svg';" alt="" class="footer-logo" width="30" height="30" />
+    <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+  </footer>
+  <script src="./script.js?v=20261215b" defer></script>
+</body>
+</html>
