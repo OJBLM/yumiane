@@ -4332,3 +4332,56 @@ body.accueil-page .site-header.hero.hero--hinge .hero-content > p {
     margin-bottom: 1.9rem;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : annuaire cartes alternees =====
+   Modifie uniquement les grandes cartes de annuaire.html, main
+   container annuaire-page : une carte sur deux en fond fonce
+   #111827, Trouver mon medecin, Medecine douce et Numeros utiles,
+   avec titre et descriptif blancs, petit titre rose vif #FF407F et
+   fleche blanche. Trouver un psychologue et Coach pratique douce
+   restent claires, inchangees. Les espaces entre cartes sont
+   uniformises par un gap unique sur le conteneur, marges des
+   cartes remises a zero, sur ordinateur comme sur telephone.
+   Selecteurs exacts du HTML : annuaire-page, meno-sos-card,
+   meno-hub-card, meno-hub-card--dark, meno-hub-trigger,
+   meno-hub-kicker, meno-hub-title, meno-hub-sub, meno-hub-arrow,
+   meno-hub-badge, meno-hub-panel, dir-disclaimer. */
+main.container.annuaire-page {
+  gap: 1.25rem;
+}
+main.container.annuaire-page > .meno-sos-card,
+main.container.annuaire-page > .meno-hub-card {
+  margin: 0;
+}
+main.container.annuaire-page .meno-hub-card--dark {
+  background: #111827;
+  border: 1.5px solid #111827;
+  color: #FFFFFF;
+}
+main.container.annuaire-page .meno-hub-card--dark .meno-hub-trigger {
+  color: #FFFFFF;
+}
+main.container.annuaire-page .meno-hub-card--dark .meno-hub-kicker {
+  color: #FF407F;
+}
+main.container.annuaire-page .meno-hub-card--dark .meno-hub-title {
+  color: #FFFFFF !important;
+}
+main.container.annuaire-page .meno-hub-card--dark .meno-hub-sub {
+  color: #FFFFFF;
+}
+main.container.annuaire-page .meno-hub-card--dark .meno-hub-arrow {
+  color: #FFFFFF;
+}
+main.container.annuaire-page .meno-hub-card--dark .meno-hub-badge {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
+  color: rgba(255, 255, 255, 0.82);
+}
+@media (max-width: 760px) {
+  main.container.annuaire-page {
+    gap: 1rem;
+  }
+}
