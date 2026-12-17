@@ -4821,3 +4821,12 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
 .banalisation-chiffres__img--voile-rose {
   object-position: 50% 18%;
 }
+
+/* ===== Yumiane 17 decembre 2026 : deuxieme photo carrousel banalisation =====
+   Silhouette de profil derriere un voile, cadrage profil et mains
+   dans le cadre 4/5. Selecteur exact :
+   banalisation-chiffres__img--profil-mains, deuxieme image du
+   carrousel banalisation-chiffres uniquement. */
+.banalisation-chiffres__img--profil-mains {
+  object-position: 50% 15%;
+}
