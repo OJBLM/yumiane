@@ -216,6 +216,10 @@
       var produitsHeroMenstruels = document.querySelector(".produits-hero");
       if (produitsHeroMenstruels) { produitsHeroMenstruels.classList.add("produits-hero--menstruels"); }
     }
+    if (rayon === "beaute-bien-etre") {
+      var produitsHeroBeaute = document.querySelector(".produits-hero");
+      if (produitsHeroBeaute) { produitsHeroBeaute.classList.add("produits-hero--beaute"); }
+    }
     if (rayon === "lingeries-vetements-confort") {
       var produitsHero = document.querySelector(".produits-hero");
       if (produitsHero) { produitsHero.classList.add("produits-hero--mode"); }
