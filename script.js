@@ -228,6 +228,10 @@
       var produitsHeroApplications = document.querySelector(".produits-hero");
       if (produitsHeroApplications) { produitsHeroApplications.classList.add("produits-hero--applications"); }
     }
+    if (rayon === "accessoires-therapeutiques-connectes") {
+      var produitsHeroAccessoires = document.querySelector(".produits-hero");
+      if (produitsHeroAccessoires) { produitsHeroAccessoires.classList.add("produits-hero--accessoires"); }
+    }
     if (rayon && rayonHeaders[rayon] && produitsHeroTitle && produitsHeroSubtitle) {
       produitsHeroTitle.textContent = rayonHeaders[rayon].title;
       produitsHeroSubtitle.textContent = rayonHeaders[rayon].subtitle;
