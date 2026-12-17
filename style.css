@@ -4562,3 +4562,78 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
   color: #FFFFFF;
   box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
 }
+
+/* ===== Yumiane 17 decembre 2026 : blog spotlight fond fonce =====
+   Section banalisation des douleurs de regles a l'adolescence,
+   reperee par la citation blog-spotlight__quote ajoutee par Oriane,
+   pour ne pas changer la meme section sans citation sur l'accueil.
+   Regle fond fonce : fond #111827, titre et descriptif en blanc,
+   petit titre Yumiane Blog en rose vif #FF407F, guillemet en rose
+   vif #FF2E88, citation en blanc, boutons en fond rose vif avec
+   texte blanc. Image actuelle intacte, Oriane la remplacera. */
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) {
+  background: #111827;
+  color: #FFFFFF;
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__media {
+  background: #111827;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__eyebrow {
+  color: #FF407F;
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__title,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__text {
+  color: #FFFFFF;
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__quote {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__quote-mark {
+  display: block;
+  color: #FF2E88;
+  font-size: 3.25rem;
+  font-weight: 800;
+  line-height: 0.55;
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__quote p {
+  margin: 0.75rem 0 0;
+  color: #FFFFFF;
+  font-size: clamp(1.12rem, 1.6vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content .btn,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content button,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content a[class*="btn"] {
+  background: #FF2E88;
+  border-color: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content .btn:hover,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content .btn:focus-visible,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content button:hover,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content button:focus-visible,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content a[class*="btn"]:hover,
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__content a[class*="btn"]:focus-visible {
+  background: #FF1577;
+  border-color: #FF1577;
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
+}
+/* Le pied de page suit la section dans le HTML actuel : pleine
+   largeur de la grille pour garder des espaces reguliers. */
+#meno-blog.blog-spotlight:has(.blog-spotlight__quote) .site-footer {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: clamp(1rem, 3vw, 2rem);
+}
+@media (max-width: 860px) {
+  #meno-blog.blog-spotlight:has(.blog-spotlight__quote) .blog-spotlight__quote {
+    margin-top: 1.5rem;
+  }
+}
+
