@@ -4414,3 +4414,84 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
     background-position: center 25% !important;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : regle fond fonce, article hormones =====
+   Regle Oriane des qu'un fond est fonce : petit titre et guillemets en
+   rose vif, titre et descriptif en blanc, boutons fond rose vif texte
+   blanc, survol rose soutenu. Appliquee aux sections foncees de
+   l'article hormones, bandeau story-band et observations--violet,
+   qui partagent leurs classes avec les autres articles : la regle
+   vaut donc pour tous les bandeaux fonces du site, Mon histoire
+   garde exactement les memes valeurs. Petit titre #FF407F lisible en
+   petit texte sur fond sombre, guillemets #FF2E88, boutons #FF2E88
+   texte blanc, survol et focus #FF1577, fleches du carrousel bordees
+   rose et point actif rose vif. Marges des sections remises a zero
+   pour des espaces reguliers entre sections alternees clair et fonce.
+   Selecteurs exacts du HTML : story-band, story-band__eyebrow,
+   story-band__title, story-band__slide, story-band__ald,
+   story-band__ald-quote, story-band__cta, story-band__btn,
+   story-band__dot, observations--violet, observations__eyebrow,
+   observations__title, observations__lead, observations__body,
+   observations__closing-text, observations__quote-mark,
+   observations__pill-btn, observations__nav, observations__dot,
+   observations__status. */
+.story-band,
+.observations--violet {
+  margin: 0;
+}
+.story-band .story-band__eyebrow,
+.observations--violet .observations__eyebrow {
+  color: #FF407F;
+}
+.story-band .story-band__title,
+.story-band .story-band__slide,
+.story-band .story-band__ald,
+.observations--violet .observations__title,
+.observations--violet .observations__lead,
+.observations--violet .observations__closing-text {
+  color: #FFFFFF;
+}
+.observations--violet .observations__body,
+.observations--violet .observations__status {
+  color: rgba(255, 255, 255, 0.92);
+}
+.story-band .story-band__ald-quote,
+.observations--violet .observations__quote-mark {
+  color: #FF2E88;
+}
+.story-band .story-band__cta,
+.observations--violet .observations__pill-btn {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+.story-band .story-band__cta:hover,
+.story-band .story-band__cta:focus-visible,
+.observations--violet .observations__pill-btn:hover,
+.observations--violet .observations__pill-btn:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
+}
+.story-band .story-band__btn,
+.observations--violet .observations__nav {
+  border: 1px solid #FF407F;
+  background: rgba(255, 46, 136, 0.16);
+  color: #FFFFFF;
+}
+.story-band .story-band__btn:hover,
+.story-band .story-band__btn:focus-visible,
+.observations--violet .observations__nav:hover,
+.observations--violet .observations__nav:focus-visible {
+  background: #FF2E88;
+  border-color: #FF2E88;
+  color: #FFFFFF;
+}
+.story-band .story-band__dot,
+.observations--violet .observations__dot {
+  background: rgba(255, 64, 127, 0.4);
+}
+.story-band .story-band__dot.is-active,
+.observations--violet .observations__dot.is-active {
+  background: #FF2E88;
+}
