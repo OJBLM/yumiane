@@ -4830,3 +4830,11 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
 .banalisation-chiffres__img--profil-mains {
   object-position: 50% 15%;
 }
+
+/* ===== Yumiane 17 decembre 2026 : troisieme photo carrousel banalisation =====
+   Silhouette derriere un voile, bras leve et main, cadrage dans le
+   cadre 4/5. Selecteur exact : banalisation-chiffres__img--bras-leve,
+   troisieme image du carrousel banalisation-chiffres uniquement. */
+.banalisation-chiffres__img--bras-leve {
+  object-position: 50% 30%;
+}
