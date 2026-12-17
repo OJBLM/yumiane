@@ -3708,3 +3708,60 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
     text-align: right;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : bandeaux Mon histoire, roses flash =====
+   Modifie uniquement les deux bandeaux de mon-histoire.html, choix Oriane :
+   fond actuel noir bleute garde tel quel, textes blancs gardes, accents
+   releves avec les roses flash de sa palette, comme les petits titres des
+   autres parties de Mon histoire. Petits titres en #FF407F lisible en
+   petit texte sur fond sombre, guillemets en #FF2E88, boutons fond
+   #FF2E88 texte blanc, survol #FF1577, fleches et points du carrousel
+   bordes et actifs en rose flash. Selecteurs exacts du HTML, limites aux deux sections :
+   mon-parcours, mes-observations, story-band, story-band__eyebrow, story-band__ald-quote, story-band__cta,
+   story-band__btn, story-band__dot, observations--violet,
+   observations__eyebrow, observations__quote-mark, observations__pill-btn,
+   observations__nav, observations__dot. */
+#mon-parcours .story-band__eyebrow,
+#mes-observations .observations__eyebrow {
+  color: #FF407F;
+}
+#mon-parcours .story-band__ald-quote,
+#mes-observations .observations__quote-mark {
+  color: #FF2E88;
+}
+#mon-parcours .story-band__cta,
+#mes-observations .observations__pill-btn {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255,46,136, 0.35);
+}
+#mon-parcours .story-band__cta:hover,
+#mon-parcours .story-band__cta:focus-visible,
+#mes-observations .observations__pill-btn:hover,
+#mes-observations .observations__pill-btn:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(255,21,119, 0.4);
+}
+#mon-parcours .story-band__btn,
+#mes-observations .observations__nav {
+  border: 1px solid #FF407F;
+  background: rgba(255,46,136, 0.16);
+  color: #FFFFFF;
+}
+#mon-parcours .story-band__btn:hover,
+#mon-parcours .story-band__btn:focus-visible,
+#mes-observations .observations__nav:hover,
+#mes-observations .observations__nav:focus-visible {
+  background: #FF2E88;
+  border-color: #FF2E88;
+  color: #FFFFFF;
+}
+#mon-parcours .story-band__dot,
+#mes-observations .observations__dot {
+  background: rgba(255,64,127, 0.35);
+}
+#mon-parcours .story-band__dot.is-active,
+#mes-observations .observations__dot.is-active {
+  background: #FF2E88;
+}
