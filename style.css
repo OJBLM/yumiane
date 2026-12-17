@@ -5414,3 +5414,73 @@ body.contact-page .contact-submit:focus-visible {
     width: 100%;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : annuaire padding cartes =====
+   Modifie uniquement les cartes de annuaire.html : padding interieur
+   genereux en haut, en bas, a gauche et a droite pour la carte
+   Localisation et pour chaque grande carte, titre entier avec
+   interligne degage, ecart net entre les cartes. Alternance fond
+   fonce et fond clair rose pale avec bordure conservee. Navigation,
+   header et pied de page inchanges. Selecteurs exacts du HTML :
+   container, annuaire-page, meno-sos-card, meno-hub-card,
+   meno-hub-card--psy, meno-hub-card--plum, meno-hub-card--dark,
+   meno-hub-trigger, meno-hub-panel, meno-hub-title, meno-hub-kicker,
+   meno-hub-sub, dir-link-btn. */
+main.container.annuaire-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+main.container.annuaire-page > .meno-sos-card {
+  padding: clamp(2rem, 4vw, 2.75rem);
+  scroll-margin-top: 6rem;
+}
+main.container.annuaire-page > .meno-hub-card {
+  scroll-margin-top: 6rem;
+}
+main.container.annuaire-page .meno-hub-card--psy,
+main.container.annuaire-page .meno-hub-card--plum {
+  background: #FFE4F1;
+  border: 1.5px solid #FF407F;
+}
+main.container.annuaire-page .meno-hub-trigger {
+  box-sizing: border-box;
+  padding: 2.35rem 2.6rem 2.1rem;
+  gap: 1rem;
+}
+main.container.annuaire-page .meno-hub-kicker {
+  line-height: 1.45;
+}
+main.container.annuaire-page .meno-hub-title {
+  line-height: 1.1;
+  padding-top: 0.18rem;
+  overflow: visible;
+}
+main.container.annuaire-page .meno-hub-sub {
+  line-height: 1.5;
+}
+main.container.annuaire-page .meno-hub-panel {
+  box-sizing: border-box;
+  padding: 0.35rem 2.6rem 2.6rem;
+}
+main.container.annuaire-page .dir-link-btn {
+  box-sizing: border-box;
+  padding: 1.1rem 1.3rem;
+}
+@media (max-width: 760px) {
+  main.container.annuaire-page {
+    gap: 2rem;
+  }
+  main.container.annuaire-page > .meno-sos-card {
+    padding: 1.85rem 1.4rem;
+  }
+  main.container.annuaire-page .meno-hub-trigger {
+    padding: 1.9rem 1.45rem 1.7rem;
+  }
+  main.container.annuaire-page .meno-hub-panel {
+    padding: 0.25rem 1.45rem 1.9rem;
+  }
+  main.container.annuaire-page .meno-hub-title {
+    font-size: clamp(1.95rem, 9vw, 2.5rem) !important;
+  }
+}
