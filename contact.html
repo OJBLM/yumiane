@@ -206,7 +206,7 @@
 
           <button type="submit" class="contact-submit">Préparer mon e-mail</button>
           <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
-          <p class="form-note">Aucune donnée n’est stockée par ce site. Le message sera préparé dans votre messagerie et adressé provisoirement à support@menomoncycle.com, en attendant la création de l’adresse e-mail Yumiane.</p>
+          <p class="form-note">Aucune donnée n’est stockée par ce site. Le message sera préparé dans votre messagerie et adressé à contact@yumiane.com.</p>
         </form>
       </div>
     </section>
@@ -246,7 +246,7 @@
           "Consentement : j’accepte que Yumiane utilise mon prénom, mon adresse e-mail et mon message uniquement pour traiter ma demande et me répondre. Je comprends que rien ne sera publié sans mon accord explicite et séparé."
         ].join("\n");
         status.textContent = "Votre messagerie va s’ouvrir avec le message préparé. Vérifiez-le, puis cliquez sur Envoyer dans votre messagerie.";
-        window.location.href = "mailto:support@menomoncycle.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        window.location.href = "mailto:contact@yumiane.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       });
     })();
   </script>
