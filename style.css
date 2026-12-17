@@ -4265,3 +4265,70 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   color: #FFFFFF;
   box-shadow: 0 16px 28px -12px rgba(255, 21, 119, 0.7);
 }
+
+/* ===== Yumiane 17 decembre 2026 : recherche au-dessus du titre accueil =====
+   Modifie uniquement le hero de index.html, body accueil-page : la case
+   de recherche besoin-form--hero passe au-dessus du titre Toutes les
+   solutions bien-etre des femmes, dans l'ordre Yumiane trie, vous
+   decidez, Exprimez votre besoin, Votre besoin, case, bouton et lien
+   En savoir plus, puis titre et sous-titre. Le contenu n'est plus
+   enferme en colonne etroite en bas de l'image sur ordinateur : il
+   reprend la pleine largeur utile, en flux normal sous la navigation,
+   et le meme ordre s'applique sur telephone sans chevauchement. La
+   grille des rayons suit immediatement apres le hero.
+   Selecteurs exacts du HTML : accueil-page, site-header hero
+   hero--hinge, hero-inner, hero-content, besoin-form--hero,
+   besoin-form__kicker, besoin-form__title, besoin-form__label,
+   besoin-form__input, besoin-form__actions, besoin-form__btn,
+   besoin-form__more, title-brute. */
+body.accueil-page .site-header.hero.hero--hinge {
+  height: auto;
+  min-height: min(92vh, 860px) !important;
+}
+body.accueil-page .site-header.hero.hero--hinge .hero-inner {
+  height: auto;
+  min-height: min(92vh, 860px);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7.5rem clamp(1.25rem, 5vw, 4rem) 3.5rem;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+body.accueil-page .site-header.hero.hero--hinge .hero-content {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100%;
+  max-width: 72rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+body.accueil-page .besoin-form--hero {
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 0 2.4rem;
+}
+body.accueil-page .site-header.hero.hero--hinge h1.title-brute {
+  width: auto !important;
+  max-width: 64rem !important;
+  margin: 0 !important;
+}
+body.accueil-page .site-header.hero.hero--hinge .hero-content > p {
+  max-width: 52rem;
+}
+@media (max-width: 760px) {
+  body.accueil-page .site-header.hero.hero--hinge {
+    min-height: 0 !important;
+  }
+  body.accueil-page .site-header.hero.hero--hinge .hero-inner {
+    min-height: 0;
+    padding: 6.8rem 1.25rem 2.6rem;
+  }
+  body.accueil-page .besoin-form--hero {
+    max-width: 100%;
+    margin-bottom: 1.9rem;
+  }
+}
