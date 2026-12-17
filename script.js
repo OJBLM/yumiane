@@ -224,6 +224,10 @@
       var produitsHero = document.querySelector(".produits-hero");
       if (produitsHero) { produitsHero.classList.add("produits-hero--mode"); }
     }
+    if (rayon === "app-sante") {
+      var produitsHeroApplications = document.querySelector(".produits-hero");
+      if (produitsHeroApplications) { produitsHeroApplications.classList.add("produits-hero--applications"); }
+    }
     if (rayon && rayonHeaders[rayon] && produitsHeroTitle && produitsHeroSubtitle) {
       produitsHeroTitle.textContent = rayonHeaders[rayon].title;
       produitsHeroSubtitle.textContent = rayonHeaders[rayon].subtitle;
