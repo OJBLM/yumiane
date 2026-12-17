@@ -4813,3 +4813,11 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
     transition: none;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : premiere photo carrousel banalisation =====
+   Femme derriere un voile rose, cadrage mains et bouche dans le cadre 4/5.
+   Selecteur exact : banalisation-chiffres__img--voile-rose, premiere image
+   du carrousel banalisation-chiffres uniquement. */
+.banalisation-chiffres__img--voile-rose {
+  object-position: 50% 18%;
+}
