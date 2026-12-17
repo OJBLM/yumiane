@@ -519,7 +519,6 @@ body {
 .annuaire-page {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
 }
 
 .meno-sos-card {
@@ -4346,9 +4345,6 @@ body.accueil-page .site-header.hero.hero--hinge .hero-content > p {
    meno-hub-card, meno-hub-card--dark, meno-hub-trigger,
    meno-hub-kicker, meno-hub-title, meno-hub-sub, meno-hub-arrow,
    meno-hub-badge, meno-hub-panel, dir-disclaimer. */
-main.container.annuaire-page {
-  gap: 1.25rem;
-}
 main.container.annuaire-page > .meno-sos-card,
 main.container.annuaire-page > .meno-hub-card {
   margin: 0;
@@ -4380,12 +4376,6 @@ main.container.annuaire-page .meno-hub-card--dark .meno-hub-badge {
 main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
   color: rgba(255, 255, 255, 0.82);
 }
-@media (max-width: 760px) {
-  main.container.annuaire-page {
-    gap: 1rem;
-  }
-}
-
 /* ===== Yumiane 17 decembre 2026 : header blog plein ecran ordinateur =====
    Modifie uniquement l'en-tete de blog.html sur ordinateur : pleine largeur
    et pleine hauteur d'ecran, image lumiere en cover, titre et sous-titre
@@ -5227,7 +5217,6 @@ main.container.annuaire-page {
   box-sizing: border-box;
   margin: 0 auto;
   padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) 4.5rem;
-  gap: 2rem;
 }
 main.container.annuaire-page > .meno-sos-card,
 main.container.annuaire-page > .meno-hub-card {
@@ -5267,7 +5256,6 @@ main.container.annuaire-page .meno-hub-card--dark .dir-link-btn:focus-visible {
   }
   main.container.annuaire-page {
     padding: 1.75rem 1.25rem 3.5rem;
-    gap: 1.5rem;
   }
 }
 
