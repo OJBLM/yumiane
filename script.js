@@ -212,6 +212,10 @@
     var rayon = new URLSearchParams(window.location.search).get("rayon");
     var produitsHeroTitle = document.getElementById("produits-hero-title");
     var produitsHeroSubtitle = document.getElementById("produits-hero-subtitle");
+    if (rayon === "produits-menstruels") {
+      var produitsHeroMenstruels = document.querySelector(".produits-hero");
+      if (produitsHeroMenstruels) { produitsHeroMenstruels.classList.add("produits-hero--menstruels"); }
+    }
     if (rayon === "lingeries-vetements-confort") {
       var produitsHero = document.querySelector(".produits-hero");
       if (produitsHero) { produitsHero.classList.add("produits-hero--mode"); }
