@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>La marketplace — Yumiane</title>
+  <title>Produits — Yumiane</title>
   <meta name="description" content="Sélections bien-être, confort et solutions TENS." />
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/svg+xml" href="./favicon-yumiane-v3.svg" />
@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=yumiane-20261217-navtools" />
+  <link rel="stylesheet" href="./style.css?v=yumiane-20261217-produits-besoin" />
 </head>
  <body class="menu-accueil marketplace-page">
   <div class="meno-splash" id="splash" role="status" aria-live="polite">
@@ -71,7 +71,7 @@
     <ul class="nav-links" id="nav-links">
       <li><a href="tout-savoir.html">Tout savoir</a></li>
       <li><a href="annuaire.html">Annuaire</a></li>
-      <li><a href="marketplace.html" aria-current="page">Marketplace</a></li>
+      <li><a href="marketplace.html" aria-current="page">Produits</a></li>
       <li class="nav-dropdown"><a href="blog.html">Blog</a>
         <ul class="nav-dropdown__menu" aria-label="Articles du blog">
           <li><a href="blog.html">Tous les articles</a></li>
@@ -95,7 +95,7 @@
             <input id="nav-search-input" type="search" placeholder="Application, produit, ménopause…" autocomplete="off" />
           </form>
           <ul class="nav-panel__links nav-search-results">
-            <li data-search="comparateur marketplace produits applications prix"><a href="marketplace.html">Comparateur produits et applications</a></li>
+            <li data-search="produits comparateur applications prix rayons"><a href="marketplace.html">Produits et applications</a></li>
             <li data-search="tout savoir tests quiz hormones cycle"><a href="tout-savoir.html">Tout savoir, tests et quiz</a></li>
             <li data-search="annuaire medecin allies numeros utiles"><a href="annuaire.html">Annuaire d’alliés</a></li>
             <li data-search="blog articles hormones sucre cuisses types femmes"><a href="blog.html">Blog</a></li>
@@ -128,7 +128,7 @@
           <p class="nav-panel__label">Menu</p>
           <ul class="nav-panel__links">
             <li><a href="index.html">Accueil</a></li>
-            <li><a href="marketplace.html">Comparateur</a></li>
+            <li><a href="marketplace.html">Produits</a></li>
             <li><a href="tout-savoir.html">Tout savoir</a></li>
             <li><a href="annuaire.html">Annuaire</a></li>
             <li><a href="blog.html">Blog</a></li>
@@ -141,17 +141,18 @@
     </div>
   </nav>
 
-  <header class="page-hero has-photo" style="--hero-img: url('https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/marketplace_page.avif');"><h1 class="title-brute">La marketplace</h1><p>Des sélections bien-être, confort et solutions TENS pour accompagner le quotidien.</p></header>
+  <header class="page-hero has-photo" style="--hero-img: url('https://raw.githubusercontent.com/OJBLM/meno-site-vitrine/main/marketplace_page.avif');"><h1 class="title-brute">Produits</h1><p>Des sélections bien-être, confort et solutions TENS pour accompagner le quotidien.</p></header>
 
   <main class="container" id="contenu">
+    <p class="rayon-status" id="rayon-status" role="status" aria-live="polite" hidden></p>
     <section class="card">
       <div class="grid-cards">
         <article class="mini-card"><h3>Bien-être &amp; solutions TENS</h3><p>Produits et accessoires sélectionnés pour le confort et l'apaisement au quotidien.</p><a href="#produits-tens" class="btn btn-secondary">Voir les produits</a></article>
         <article class="mini-card"><h3>Sélections du moment</h3><p>Essentiels du quotidien choisis avec soin pour la démarche Yumiane.</p><a href="#selections" class="btn btn-secondary">Voir la sélection</a></article>
       </div>
       <div id="compte-marketplace" class="account-box">
-        <h3>Compte marketplace</h3>
-        <p>Ouvrez un compte pour retrouver vos achats, vos favoris et votre espace sur la marketplace.</p>
+        <h3>Compte produits</h3>
+        <p>Ouvrez un compte pour retrouver vos achats, vos favoris et votre espace produits.</p>
         <div class="links-row"><a href="#ouvrir-un-compte" class="btn">Ouvrir un compte</a><a href="#se-connecter" class="btn btn-secondary">Me connecter</a></div>
       </div>
     </section>
@@ -159,9 +160,9 @@
 
   <footer class="site-footer">
     <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="footer-logo" width="30" height="30" />
-    <p>Yumiane — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p>Yumiane — Espace informatif, préinscription gratuite, application, tout savoir, blog, produits et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
-  <script src="./script.js?v=yumiane-20261217-navtools" defer></script>
+  <script src="./script.js?v=yumiane-20261217-produits-besoin" defer></script>
 </body>
 </html>

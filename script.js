@@ -114,6 +114,47 @@
     });
   }
 
+
+  /* --- Accueil : case Exprimez votre besoin, future IA Yumiane ---
+     Pas de fausse IA : aucun envoi, aucun diagnostic, message de preparation
+     et invitation a choisir un rayon. Le parametre rayon de la page Produits
+     affiche le rayon choisi depuis les cartes de l accueil. */
+  var besoinForm = document.getElementById("besoin-form");
+  var besoinInput = document.getElementById("besoin-input");
+  var besoinStatus = document.getElementById("besoin-status");
+  if (besoinForm && besoinInput && besoinStatus) {
+    besoinForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var value = besoinInput.value.trim();
+      if (!value) {
+        besoinStatus.setAttribute("data-state", "error");
+        besoinStatus.textContent = "Écrivez votre besoin en quelques mots, par exemple le produit, l’app ou le soulagement que vous cherchez.";
+        besoinInput.focus();
+        return;
+      }
+      besoinStatus.setAttribute("data-state", "ok");
+      besoinStatus.textContent = "Votre demande est prête : « " + value + " ». Notre IA Yumiane est en préparation, rien n’a été envoyé pour l’instant. Choisissez maintenant le rayon le plus proche ci-dessous, Yumiane trie, vous décidez.";
+    });
+  }
+  var rayonStatus = document.getElementById("rayon-status");
+  if (rayonStatus && window.URLSearchParams) {
+    var rayonLabels = {
+      "app-sante": "App santé",
+      "beaute-bien-etre": "Beauté bien-être",
+      "accessoires-therapeutiques-connectes": "Accessoires thérapeutiques et connectés",
+      "hygiene-bien-etre": "Hygiène bien-être",
+      "accessoires-electromenager-vie-facile": "Accessoires électroménager vie facile",
+      "produits-menstruels": "Produits menstruels",
+      "literie-mobilier-confort": "Literie, mobilier, de confort",
+      "lingeries-vetements-confort": "Lingeries et vêtements de confort"
+    };
+    var rayon = new URLSearchParams(window.location.search).get("rayon");
+    if (rayon && rayonLabels[rayon]) {
+      rayonStatus.hidden = false;
+      rayonStatus.textContent = "Rayon choisi : " + rayonLabels[rayon] + ". Les fiches vérifiées de ce rayon arrivent dans Produits.";
+    }
+  }
+
   /* --- Formulaire de préinscription (page preinscription.html) --- */
   var form = document.getElementById("signup-form");
   if (!form) { return; }
