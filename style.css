@@ -4028,26 +4028,56 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
 }
 
 /* ===== Yumiane 17 decembre 2026 : perinee et sexostimulation separes =====
-   Modifie les deux nouvelles cartes de la grille rayons de index.html.
-   Selecteurs exacts du HTML : rayons-grid, rayon-card, rayon-card--perinee,
-   rayon-card--sexostimulation, rayon-card__desc. Les 8 cartes existantes
-   gardent leur ordre ; les cartes 9 et 10 sont centrees en desktop et
-   restent en 2 colonnes en telephone. */
-.rayon-card--perinee {
-  grid-column: 2 / span 1;
+   Modifie la carte famille Accessoires therapeutiques et connectes de
+   index.html : deux sous-rayons electroniques en acces direct lisible,
+   reeducation du perinee par electrostimulation et sexostimulation
+   ethique therapeutique, sans cartes separees hors famille.
+   Selecteurs exacts du HTML : rayon-card--famille-therapeutique,
+   rayon-card__main, rayon-card__desc, rayon-card__sublinks, rayon-family. */
+.rayon-card--famille-therapeutique {
+  gap: 0.7rem;
 }
-.rayon-card--sexostimulation {
-  grid-column: 3 / span 1;
+.rayon-card__main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  color: inherit;
+  text-decoration: none;
 }
 .rayon-card__desc {
   max-width: 24rem;
   color: #64748B;
-  font-size: 0.92rem;
-  line-height: 1.45;
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
-@media (max-width: 760px) {
-  .rayon-card--perinee,
-  .rayon-card--sexostimulation {
-    grid-column: auto;
-  }
+.rayon-card__sublinks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+}
+.rayon-card__sublinks a {
+  border: 1px solid #FF407F;
+  border-radius: 999px;
+  background: #FFE4F1;
+  color: #D6006D;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.rayon-card__sublinks a:hover,
+.rayon-card__sublinks a:focus-visible {
+  background: #FF2E88;
+  color: #FFFFFF;
+}
+.rayon-family {
+  margin: 0 0 0.4rem;
+  color: #D6006D;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }

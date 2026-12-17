@@ -148,13 +148,13 @@
       "literie-mobilier-confort": "Literie, mobilier, de confort",
       "lingeries-vetements-confort": "Lingeries et vêtements de confort",
       "reeducation-perinee-electrostimulation": "Rééducation du périnée, électrostimulation",
-      "sexostimulation-ethique": "Sexostimulation éthique",
+      "sexostimulation-ethique": "Sexostimulation éthique thérapeutique",
       "sexostimulation-perinee": "Rééducation du périnée et sexostimulation éthique"
     };
     var rayonDescriptions = {
-      "reeducation-perinee-electrostimulation": "Électrostimulation du périnée, notamment après un accouchement, hors excitation. Critères : usage prévu, notice, contre-indications indiquées, hygiène et accompagnement professionnel si besoin, sans promesse de résultat.",
-      "sexostimulation-ethique": "Plaisir et sextoys éthiques : matériaux sûrs, consentement, hygiène claire et informations transparentes, sans allégation médicale.",
-      "sexostimulation-perinee": "Deux sous-rayons séparés : rééducation du périnée par électrostimulation, et sexostimulation éthique pour le plaisir."
+      "reeducation-perinee-electrostimulation": "Sous-rayon des accessoires thérapeutiques et connectés. Électrostimulation du périnée, notamment après un accouchement, hors excitation. Critères : usage prévu, notice, contre-indications indiquées, hygiène et accompagnement professionnel si besoin, sans promesse de résultat.",
+      "sexostimulation-ethique": "Sous-rayon des accessoires thérapeutiques et connectés. Sextoys éthiques pour le plaisir et la reprise de la sexualité après un accouchement, y compris quand des douleurs pelviennes compliquent les rapports. Critères : matériaux sûrs, consentement, hygiène, confort, progressivité et arrêt si douleur, sans promesse médicale.",
+      "sexostimulation-perinee": "Deux sous-rayons séparés des accessoires thérapeutiques et connectés : rééducation du périnée par électrostimulation, et sexostimulation éthique thérapeutique pour le plaisir."
     };
     var rayon = new URLSearchParams(window.location.search).get("rayon");
     if (rayon && rayonLabels[rayon]) {
