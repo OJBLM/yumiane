@@ -4081,3 +4081,80 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+
+
+/* ===== Yumiane 17 decembre 2026 : case recherche besoin dans le hero =====
+   Modifie uniquement l'accueil index.html : la grande carte blanche
+   Exprimez votre besoin est supprimee, le formulaire besoin-form vit
+   directement dans le hero sous le sous-titre, dans la zone libre de
+   l'image, avec le lien discret En savoir plus vers la section
+   approche. La grille des rayons suit immediatement apres le hero.
+   Selecteurs exacts du HTML : besoin-form--hero, besoin-form__label,
+   besoin-form__input, besoin-form__actions, besoin-form__btn,
+   besoin-form__more, besoin-form__status, besoin-rayons, rayons-grid. */
+.home-page .site-header.hero.hero--hinge {
+  min-height: min(88vh, 820px) !important;
+}
+.besoin-form--hero {
+  max-width: 42rem;
+  margin-top: 1.6rem;
+  position: relative;
+  z-index: 2;
+}
+.besoin-form--hero .besoin-form__label {
+  color: #FFFFFF;
+  font-family: Alata, Inter, sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 .12rem .5rem rgba(17, 24, 39, .7);
+}
+.besoin-form--hero .besoin-form__input {
+  min-height: 5.2rem;
+  border-color: rgba(255, 255, 255, .85);
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 16px 38px rgba(17, 24, 39, .28);
+}
+.besoin-form--hero .besoin-form__actions {
+  margin-top: .85rem;
+}
+.besoin-form__more {
+  color: #FFFFFF;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+  text-shadow: 0 .12rem .5rem rgba(17, 24, 39, .7);
+}
+.besoin-form__more:hover,
+.besoin-form__more:focus-visible {
+  color: #FFE4F1;
+}
+.besoin-form--hero .besoin-form__status {
+  color: #FFFFFF;
+  text-shadow: 0 .12rem .5rem rgba(17, 24, 39, .75);
+}
+.besoin-form--hero .besoin-form__status[data-state="error"] {
+  color: #FFE4F1;
+}
+.besoin-form--hero .besoin-form__status[data-state="ok"] {
+  color: #FFFFFF;
+}
+.besoin-rayons .rayons-grid {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .home-page .site-header.hero.hero--hinge {
+    min-height: min(92vh, 780px) !important;
+  }
+  .besoin-form--hero {
+    max-width: 100%;
+    margin-top: 1.3rem;
+  }
+  .besoin-form--hero .besoin-form__input {
+    min-height: 5.6rem;
+  }
+  .besoin-form--hero .besoin-form__btn {
+    width: auto;
+    flex: 1 1 12rem;
+  }
+}
