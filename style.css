@@ -5186,3 +5186,87 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
     border-radius: 22px;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : annuaire header entier et cartes espacees =====
+   Modifie uniquement annuaire.html : le header annuaire-hero passe en
+   plein ecran entier, pleine largeur et pleine hauteur, sur ordinateur
+   comme sur telephone, image lumiere bleue en cover, titre et descriptif
+   blancs. Le contenu main container annuaire-page sort de la colonne
+   etroite de 860 pixels : pleine largeur utile jusqu a 72rem, cartes
+   Localisation, Trouver mon medecin, Trouver un psychologue, Medecine
+   douce, Coach pratique douce et Numeros utiles separees par un ecart
+   net et regulier, alternance fond fonce et fond clair conservee avec
+   la regle fond fonce, boutons des cartes foncees en rose vif.
+   Selecteurs exacts du HTML : page-hero, has-photo, annuaire-hero,
+   title-brute, container, annuaire-page, meno-sos-card, meno-hub-card,
+   meno-hub-card--dark, sos-links, dir-links-grid, dir-link-btn,
+   dir-arrow. */
+.page-hero.has-photo.annuaire-hero {
+  width: 100%;
+  height: auto;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  box-sizing: border-box;
+  margin: 0;
+  border-radius: 0;
+  justify-content: flex-end;
+  padding: 7.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+}
+.page-hero.has-photo.annuaire-hero::before {
+  background-size: cover, cover;
+  background-position: center, center 42% !important;
+}
+.page-hero.has-photo.annuaire-hero h1.title-brute,
+.page-hero.has-photo.annuaire-hero p {
+  color: #FFFFFF;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+}
+main.container.annuaire-page {
+  width: 100%;
+  max-width: 72rem;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem) 4.5rem;
+  gap: 2rem;
+}
+main.container.annuaire-page > .meno-sos-card,
+main.container.annuaire-page > .meno-hub-card {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+main.container.annuaire-page .sos-links,
+main.container.annuaire-page .dir-links-grid {
+  gap: 1rem;
+}
+main.container.annuaire-page .meno-hub-card--dark .dir-link-btn {
+  background: #FF2E88;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+main.container.annuaire-page .meno-hub-card--dark .dir-link-btn small {
+  color: rgba(255, 255, 255, 0.94);
+}
+main.container.annuaire-page .meno-hub-card--dark .dir-link-btn .dir-arrow {
+  color: #FFFFFF;
+}
+main.container.annuaire-page .meno-hub-card--dark .dir-link-btn:hover,
+main.container.annuaire-page .meno-hub-card--dark .dir-link-btn:focus-visible {
+  background: #FF1577;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+@media (max-width: 760px) {
+  .page-hero.has-photo.annuaire-hero {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    padding: 6.8rem 1.25rem 2.6rem;
+  }
+  .page-hero.has-photo.annuaire-hero::before {
+    background-position: center, 60% center !important;
+  }
+  main.container.annuaire-page {
+    padding: 1.75rem 1.25rem 3.5rem;
+    gap: 1.5rem;
+  }
+}
