@@ -1168,7 +1168,7 @@ body {
     padding-left: 1.5rem;
   }
 }
-/* ===== Section Meno Blog sur l'index ===== */
+/* ===== Section Yumiane Blog sur l'index ===== */
 .blog-spotlight {
   padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
   background: var(--background);
@@ -1184,7 +1184,7 @@ body {
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 
-/* ===== Forçage cadrage Meno Blog en fin de fichier ===== */
+/* ===== Forçage cadrage Yumiane Blog en fin de fichier ===== */
 .home-page .blog-spotlight__media,
 .blog-spotlight__media {
   position: relative;
@@ -1723,7 +1723,7 @@ body {
   margin: 0 !important;
 }
 
-/* 2. Mon histoire : « Meno mon cycle » + sous-titre au même niveau à gauche */
+/* 2. Mon histoire : « Yumiane » + sous-titre au même niveau à gauche */
 .page-hero--editorial.has-photo .page-hero__left {
   position: absolute !important;
   top: 56% !important;

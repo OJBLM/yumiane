@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Annuaire des praticiens & soutiens — Meno mon cycle</title>
+  <title>Annuaire des praticiens & soutiens — Yumiane</title>
   <meta name="description" content="Tous les liens recensés pour trouver toute l'aide et les soins dont vous avez besoin." />
   <meta name="theme-color" content="#FFFFFF" />
   <link rel="icon" type="image/svg+xml" href="./favicon-yumiane-v3.svg" />
@@ -94,7 +94,7 @@
             <li data-search="tout savoir tests quiz hormones cycle"><a href="tout-savoir.html">Tout savoir, tests et quiz</a></li>
             <li data-search="annuaire medecin allies numeros utiles"><a href="annuaire.html">Annuaire d’alliés</a></li>
             <li data-search="blog articles hormones sucre cuisses types femmes"><a href="blog.html">Blog</a></li>
-            <li data-search="application meno mon cycle assistant"><a href="application.html">L’application Meno mon cycle</a></li>
+            <li data-search="application Meno mon cycle assistant"><a href="application.html">L’application Meno mon cycle</a></li>
             <li data-search="mon histoire temoignage oriane"><a href="mon-histoire.html">Mon histoire</a></li>
             <li data-search="preinscription inscription compte gratuit"><a href="preinscription.html">Préinscription gratuite</a></li>
           </ul>
@@ -173,7 +173,7 @@
         </button>
 
         <p class="meno-sos-card__status" id="loc-main-status" role="status" aria-live="polite">
-          La géolocalisation s'applique à tous les liens de proximité de la page. Elle reste facultative, interroge uniquement geo.api.gouv.fr pour identifier votre commune et n'est pas enregistrée par Meno mon cycle.
+          La géolocalisation s'applique à tous les liens de proximité de la page. Elle reste facultative, interroge uniquement geo.api.gouv.fr pour identifier votre commune et n'est pas enregistrée par Yumiane.
         </p>
       </div>
           <h4 id="titre-localisation" class="meno-sos-card__title">SOS Médecins et Pharmacies</h4>
@@ -418,7 +418,7 @@
 
   <footer class="site-footer">
     <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="footer-logo" width="30" height="30" />
-    <p>Meno mon cycle — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
+    <p>Yumiane — Espace informatif, préinscription gratuite, application, tout savoir, blog, marketplace et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
 
@@ -431,7 +431,7 @@
       var locStatus = document.getElementById("loc-main-status");
       var locRow = locInput ? locInput.closest(".meno-city-pill-row") : null;
 
-      var defaultStatusText = "La géolocalisation s'applique à tous les liens de proximité de la page. Elle reste facultative, interroge uniquement geo.api.gouv.fr pour identifier votre commune et n'est pas enregistrée par Meno mon cycle.";
+      var defaultStatusText = "La géolocalisation s'applique à tous les liens de proximité de la page. Elle reste facultative, interroge uniquement geo.api.gouv.fr pour identifier votre commune et n'est pas enregistrée par Yumiane.";
 
       function setLocState(state) {
         if (locRow) {
@@ -543,7 +543,7 @@
         if (clean) {
           setLocState("validated");
           if (locStatus) {
-            locStatus.textContent = "Zone active pour tous les liens : " + clean + " (non enregistrée par Meno mon cycle).";
+            locStatus.textContent = "Zone active pour tous les liens : " + clean + " (non enregistrée par Yumiane).";
           }
         } else {
           setLocState("idle");
