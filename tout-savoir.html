@@ -24,7 +24,7 @@
 .quiz-slides .qslide.active{display:block}
 .quiz-slides h4{font-family:var(--font-display);color:#FFE4F1;font-size:clamp(1.5rem,4vw,2.2rem);margin:0 0 .8rem}
 .quiz-slides p,.quiz-slides li{color:#FFE4F1;font-weight:600;line-height:1.55;font-size:1.08rem}
-.quiz-slides .big{font-family:var(--font-display);color:#FF8FBE;font-size:clamp(2rem,7vw,3.2rem);margin:18px 0 2px}
+.quiz-slides .big{font-family:var(--font-display);color:#FF407F;font-size:clamp(2rem,7vw,3.2rem);margin:18px 0 2px}
 .quiz-slides .emoji{font-size:3.4rem}
 .qnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
 .qnav button{border:0;border-radius:999px;background:#FFE4F1;color:#111827;padding:12px 22px;font-weight:800;cursor:pointer}
@@ -631,7 +631,7 @@
       function burstConfetti() {
         var box = root.querySelector(".ts-quiz-box");
         if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        var colors = ["#FF2E88", "#FF8FBE", "#FFE4F1", "#1F2937", "#FFE4F1"];
+        var colors = ["#FF2E88", "#FF407F", "#FFE4F1", "#1F2937", "#FFE4F1"];
         for (var i = 0; i < 28; i++) {
           var piece = document.createElement("span");
           piece.className = "ts-confetti";
@@ -828,9 +828,9 @@
 
 <style>#quiz-cuisses-popup .test-result__name,#quiz-hormones-popup .test-result__name{text-align:center;}</style>
 <style>
-#quiz-cuisses-popup .test-popup__answer--1{background:linear-gradient(90deg,#FF8FBE,#FFE4F1);}
-#quiz-cuisses-popup .test-popup__answer--2{background:linear-gradient(90deg,#FF8FBE,#FFE4F1);}
-#quiz-cuisses-popup .test-popup__answer--3{background:linear-gradient(90deg,#FF8FBE,#FF8FBE);color:#FFE4F1;}
+#quiz-cuisses-popup .test-popup__answer--1{background:linear-gradient(90deg,#FF407F,#FFE4F1);}
+#quiz-cuisses-popup .test-popup__answer--2{background:linear-gradient(90deg,#FF407F,#FFE4F1);}
+#quiz-cuisses-popup .test-popup__answer--3{background:linear-gradient(90deg,#FF407F,#FF407F);color:#FFE4F1;}
 </style>
 <div class="test-popup" id="quiz-cuisses-popup" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-cuisses-title">
   <div class="test-popup__box">
@@ -874,7 +874,7 @@
     c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;";
     document.body.appendChild(c);
     var ctx=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
-    var colors=["#FF8FBE","#FF8FBE","#FFE4F1","#111827","#FFE4F1"];
+    var colors=["#FF407F","#FF407F","#FFE4F1","#111827","#FFE4F1"];
     var parts=[];
     for(var i=0;i<140;i++)parts.push({x:innerWidth/2+(Math.random()-0.5)*300,y:innerHeight*0.35,vx:(Math.random()-0.5)*14,vy:-Math.random()*11-4,s:Math.random()*9+5,r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,col:colors[i%colors.length]});
     var start=performance.now();
@@ -915,9 +915,9 @@
 })();
 </script>
 <style>
-#quiz-hormones-popup .test-popup__answer--1{background:linear-gradient(90deg,#FF8FBE,#FFE4F1);}
-#quiz-hormones-popup .test-popup__answer--2{background:linear-gradient(90deg,#FF8FBE,#FFE4F1);}
-#quiz-hormones-popup .test-popup__answer--3{background:linear-gradient(90deg,#FF8FBE,#FF8FBE);color:#FFE4F1;}
+#quiz-hormones-popup .test-popup__answer--1{background:linear-gradient(90deg,#FF407F,#FFE4F1);}
+#quiz-hormones-popup .test-popup__answer--2{background:linear-gradient(90deg,#FF407F,#FFE4F1);}
+#quiz-hormones-popup .test-popup__answer--3{background:linear-gradient(90deg,#FF407F,#FF407F);color:#FFE4F1;}
 </style>
 <div class="test-popup" id="quiz-hormones-popup" hidden role="dialog" aria-modal="true" aria-labelledby="quiz-hormones-title">
   <div class="test-popup__box">
@@ -961,7 +961,7 @@
     c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;";
     document.body.appendChild(c);
     var ctx=c.getContext("2d"); c.width=innerWidth; c.height=innerHeight;
-    var colors=["#FF8FBE","#FF8FBE","#FFE4F1","#111827","#FFE4F1"];
+    var colors=["#FF407F","#FF407F","#FFE4F1","#111827","#FFE4F1"];
     var parts=[];
     for(var i=0;i<140;i++)parts.push({x:innerWidth/2+(Math.random()-0.5)*300,y:innerHeight*0.35,vx:(Math.random()-0.5)*14,vy:-Math.random()*11-4,s:Math.random()*9+5,r:Math.random()*Math.PI,vr:(Math.random()-0.5)*0.3,col:colors[i%colors.length]});
     var start=performance.now();
