@@ -1,38 +1,49 @@
-/* ===== Identité Meno : lilas, saumon & violet inspirée de l'application ===== */
+/* ===== Identité Yumiane : blanc dominant, noir, rose vif en accent ===== */
 :root {
   color-scheme: light;
-  --lilac-bg: #FFE4F1;
-  --lilac-surface: #FFE4F1;
+  --lilac-bg: #FFFFFF;
+  --lilac-surface: #F8FAFC;
   --lilac: #FFE4F1;
   --lilac-deep: #FF2E88;
-  --salmon: #FF8FBE;
+  --salmon: #FF407F;
   --salmon-soft: #FFE4F1;
-  --salmon-deep: #4e221b;
-  --peach: #FF8FBE;
+  --salmon-deep: #FF1577;
+  --peach: #FF407F;
   --plum: #1F2937;
   --plum-deep: #111827;
   --violet-advice: #1F2937;
   --violet-advice-hover: #111827;
   --violet-soft-card: #FFE4F1;
-  --background: #FFE4F1;
+  --background: #FFFFFF;
   --foreground: #111827;
-  --card: #FFE4F1;
-  --muted-foreground: #1F2937;
-  --secondary: #FFE4F1;
+  --card: #FFFFFF;
+  --muted-foreground: #64748B;
+  --secondary: #F8FAFC;
   --accent: #FFE4F1;
-  --border: #FF8FBE;
-  --input: #FF8FBE;
+  --border: #E5E7EB;
+  --input: #E5E7EB;
   --primary-foreground: #ffffff;
-  --alert: #b42c24;
-  --ok: #256d4c;
+  --alert: #E11D48;
+  --ok: #047857;
   --radius: 1.5rem;
+  --yumiane-pink: #FF2E88;
+  --yumiane-pink-deep: #FF1577;
+  --yumiane-pink-soft: #FF407F;
+  --yumiane-pink-pale: #FFE4F1;
+  --yumiane-ink: #111827;
+  --yumiane-muted: #64748B;
+  --yumiane-card: #F8FAFC;
+  --yumiane-border: #E5E7EB;
+  --yumiane-star: #F59E0B;
+  --yumiane-ok: #047857;
+  --yumiane-promo: #E11D48;
   --shadow-soft: 0 14px 32px -18px rgba(17,24,39, 0.22);
-  --gradient-header: linear-gradient(150deg, #FFE4F1 0%, #FFE4F1 52%, #FFE4F1 100%);
+  --gradient-header: linear-gradient(150deg, #FFFFFF 0%, #F8FAFC 52%, #FFE4F1 100%);
 
   /* Variantes typographiques de l'application */
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Alata", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-brute: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-brute: "Alata", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -3420,3 +3431,33 @@ body.blog-index-page .blog-page-hero::before{background-position:center 32% !imp
 @media (max-width:760px){body.preinscription-page .page-hero.has-photo{min-height:92vh !important;}body.preinscription-page main.container{margin-top:clamp(-30rem,-50vh,-22rem);}}
 
 .page-hero.annuaire-hero.has-photo::before{background-position:center 30% !important;}
+
+/* ===== Yumiane 17 décembre 2026 : logo noir et blanc, palette comparateur =====
+   Modifie la navigation, les boutons, les cartes et les voisins interactifs.
+   Sélecteurs repris tels quels du HTML : main-nav, nav-brand, nav-logo,
+   footer-logo, nav-links, btn-nav, btn, btn-secondary, card, mini-card. */
+body { background: #FFFFFF; color: #111827; }
+.main-nav { background: rgba(255,255,255,.96); border-bottom-color: #E5E7EB; }
+.nav-brand { font-family: "Alata", "Inter", sans-serif; color: #111827; letter-spacing: -.01em; }
+.nav-logo, .footer-logo { width: 42px; height: 34px; object-fit: contain; border-radius: 0; background: #FFFFFF; }
+.meno-splash__mark { width: 150px; height: 119px; object-fit: contain; background: #FFFFFF; border-radius: 1.4rem; }
+.nav-links a { color: #111827; }
+.nav-links a:hover, .nav-links a.active, .nav-links a[aria-current="page"] { color: #FF1577; border-bottom-color: #FF2E88; }
+.nav-links a.btn-nav, .home-page .main-nav .nav-links a.btn-nav, .menu-accueil .main-nav .nav-links a.btn-nav { background: #FF2E88; border-color: #FF2E88; color: #FFFFFF; }
+.nav-links a.btn-nav:hover, .home-page .main-nav .nav-links a.btn-nav:hover, .menu-accueil .main-nav .nav-links a.btn-nav:hover { background: #FF1577; border-color: #FF1577; color: #FFFFFF; }
+.btn { background: #FF2E88; border-color: #FF2E88; color: #FFFFFF; border-radius: .8rem; box-shadow: 0 10px 24px -14px rgba(255,46,136,.75); }
+.btn:hover { background: #FF1577; border-color: #FF1577; color: #FFFFFF; }
+.btn-secondary { background: #FFFFFF; border-color: #E5E7EB; color: #111827; box-shadow: none; }
+.btn-secondary:hover { background: #FFE4F1; border-color: #FF407F; color: #111827; }
+.card, .mini-card, .account-box, .link-card { background: #FFFFFF; border-color: #E5E7EB; box-shadow: 0 14px 34px -24px rgba(17,24,39,.28); }
+.mini-card, .account-box { background: #F8FAFC; }
+.link-card:hover { background: #F8FAFC; color: #111827; }
+.link-card::after { color: #FF2E88; }
+.site-footer { background: #111827; color: #FFFFFF; }
+.site-footer a { color: #FFE4F1; }
+:focus-visible { outline-color: #FF2E88; }
+::selection { background: #FFE4F1; color: #111827; }
+@media (max-width: 760px) {
+  .nav-logo { width: 38px; height: 30px; }
+  .home-page .main-nav .nav-links, .menu-accueil .main-nav .nav-links { background: rgba(255,255,255,.96) !important; border-color: #E5E7EB; }
+}

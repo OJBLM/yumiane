@@ -1,17 +1,26 @@
 {
-  "name": "Meno mon cycle — suivi du cycle et des symptômes",
-  "short_name": "Meno",
-  "description": "Suivez votre cycle et vos symptômes en douceur. Vos données restent sur votre téléphone.",
+  "name": "yumiane.com, le comparateur qui trouve pour les femmes",
+  "short_name": "Yumiane",
+  "description": "Yumi plus Oriane, le comparateur qui trouve pour les femmes. Je cherche, Yumiane trie, je décide.",
   "lang": "fr",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FFE4F1",
-  "theme_color": "#FFE4F1",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
-    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./favicon-yumiane-v3.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./yumiane-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
