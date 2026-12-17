@@ -4495,3 +4495,23 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
 .observations--violet .observations__dot.is-active {
   background: #FF2E88;
 }
+
+/* ===== Yumiane 17 decembre 2026 : boutons fond clair rose vif =====
+   Meme logique boutons que sur fond fonce, demande Oriane sur
+   l'article hormones : les boutons noirs sur fond clair QUIZ
+   Connaissez-vous vos hormones et Annuaire dedie endocrinologue
+   allie passent en fond rose vif #FF2E88, texte blanc, survol et
+   focus rose soutenu #FF1577. Selecteur exact du HTML :
+   common-points, common-points__cta, partage avec les autres
+   articles et Mon histoire, meme regle boutons partout. */
+.common-points .common-points__cta {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+.common-points .common-points__cta:hover,
+.common-points .common-points__cta:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
+}
