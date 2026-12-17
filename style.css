@@ -4515,3 +4515,50 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
   color: #FFFFFF;
   box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
 }
+
+/* ===== Yumiane 17 decembre 2026 : regle fond fonce, trois correctifs =====
+   Regle Oriane : des qu'un fond est fonce, titre et descriptif en
+   blanc, petit titre et guillemets en rose vif, boutons en fond rose
+   vif avec texte blanc. Correctif 1 : section Decryptages des tests
+   et quiz du blog et section Test et quiz de Tout savoir, fond fonce,
+   grand titre et titres des cartes en blanc au lieu de rose pale,
+   bouton Plus de decryptages en fond rose vif texte blanc. La section
+   Temoignages du blog, fond blanc, est exclue par le :not pour garder
+   ses titres fonces. Selecteurs exacts du HTML : tests-grid-section,
+   tests-bandeau__title, tests-card__title, tests-grid__more-btn.
+   Correctif 2 : bouton de la section approche, accueil et page
+   application, selecteur exact btn-approach, rose vif texte blanc.
+   Correctif 3 : bouton e-mail de la fenetre des tests, selecteur
+   exact test-popup__mail-btn, rose vif texte blanc. */
+.tests-grid-section:not(.blog-grid-section--white) .tests-bandeau__title,
+.tests-grid-section:not(.blog-grid-section--white) .tests-card__title {
+  color: #FFFFFF;
+}
+.tests-grid-section:not(.blog-grid-section--white) .tests-grid__more-btn {
+  background: #FF2E88;
+  border-color: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+.btn-approach {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+.btn-approach:hover,
+.btn-approach:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
+}
+.test-popup__mail-btn {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.35);
+}
+.test-popup__mail-btn:hover,
+.test-popup__mail-btn:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+  box-shadow: 0 14px 28px rgba(255, 21, 119, 0.4);
+}
