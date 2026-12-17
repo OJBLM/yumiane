@@ -4385,3 +4385,32 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
     gap: 1rem;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : header blog plein ecran ordinateur =====
+   Modifie uniquement l'en-tete de blog.html sur ordinateur : pleine largeur
+   et pleine hauteur d'ecran, image lumiere en cover, titre et sous-titre
+   visibles, paragraphe de droite en bas. Le telephone conserve ses reglages.
+   Selecteurs exacts du HTML : blog-index-page, site-header, hero,
+   hero--hinge, page-hero--editorial, has-photo, blog-page-hero,
+   page-hero__inner, page-hero__left, page-hero__right. */
+@media (min-width: 761px) {
+  body.blog-index-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo.blog-page-hero {
+    width: 100%;
+    height: auto;
+    min-height: 100vh !important;
+    min-height: 100svh !important;
+    box-sizing: border-box;
+  }
+  body.blog-index-page .blog-page-hero .page-hero__inner {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding: 7.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+    align-items: flex-end;
+  }
+  body.blog-index-page .blog-page-hero.page-hero--editorial.has-photo::before {
+    background-size: cover;
+    background-position: center 25% !important;
+  }
+}
