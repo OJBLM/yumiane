@@ -3461,3 +3461,46 @@ body { background: #FFFFFF; color: #111827; }
   .nav-logo { width: 38px; height: 30px; }
   .home-page .main-nav .nav-links, .menu-accueil .main-nav .nav-links { background: rgba(255,255,255,.96) !important; border-color: #E5E7EB; }
 }
+
+/* ===== Yumiane 17 décembre 2026 : loupe, compte client, menu déroulant =====
+   Remplace le bouton Préinscription dans main-nav, page préinscription gardée.
+   Sélecteurs exacts du HTML : main-nav, nav-links, nav-tools, nav-tool,
+   nav-icon-btn, nav-panel, nav-panel__links, nav-search-form. */
+.main-nav { position: sticky; }
+.nav-tools { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
+.nav-tool { position: relative; }
+.nav-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 42px; height: 42px; border-radius: 999px; cursor: pointer;
+  background: #FFFFFF; color: #111827; border: 1px solid #E5E7EB;
+}
+.nav-icon-btn:hover, .nav-icon-btn[aria-expanded="true"] { background: #FFE4F1; border-color: #FF407F; color: #FF1577; }
+.nav-icon-btn--menu { background: #FF2E88; border-color: #FF2E88; color: #FFFFFF; }
+.nav-icon-btn--menu:hover, .nav-icon-btn--menu[aria-expanded="true"] { background: #FF1577; border-color: #FF1577; color: #FFFFFF; }
+.nav-panel {
+  position: absolute; top: calc(100% + .55rem); right: 0; z-index: 80;
+  width: min(19rem, calc(100vw - 2rem)); padding: 1rem;
+  background: #FFFFFF; color: #111827; border: 1px solid #E5E7EB;
+  border-radius: 1rem; box-shadow: 0 18px 40px -18px rgba(17,24,39,.35);
+}
+.nav-panel[hidden] { display: none; }
+.nav-panel__label { margin: 0 0 .6rem; font-family: "Alata", "Inter", sans-serif; font-size: .95rem; }
+.nav-panel__links { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+.nav-panel__links a {
+  display: block; padding: .55rem .65rem; border-radius: .65rem;
+  color: #111827; text-decoration: none; font-weight: 700; font-size: .94rem;
+}
+.nav-panel__links a:hover, .nav-panel__links a:focus-visible { background: #FFE4F1; color: #FF1577; }
+.nav-search-form input {
+  width: 100%; box-sizing: border-box; padding: .65rem .8rem; margin-bottom: .6rem;
+  border: 1px solid #E5E7EB; border-radius: .75rem; font: inherit; color: #111827; background: #F8FAFC;
+}
+.nav-search-form input:focus { outline: 2px solid #FF2E88; outline-offset: 1px; background: #FFFFFF; }
+.nav-search-empty { margin: .5rem 0 0; color: #64748B; font-size: .9rem; }
+@media (max-width: 760px) {
+  .main-nav { flex-wrap: wrap; }
+  .nav-tools { order: 2; margin-left: auto; }
+  .nav-links { order: 3; }
+  .nav-icon-btn { width: 40px; height: 40px; }
+  .nav-panel { position: fixed; top: auto; right: .75rem; left: .75rem; width: auto; margin-top: .55rem; }
+}

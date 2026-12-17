@@ -19,6 +19,61 @@
     });
   }
 
+
+  /* --- Loupe recherche, compte client, menu déroulant (main-nav) --- */
+  var panelBtns = document.querySelectorAll("[data-nav-panel-btn]");
+  function closePanels(exceptId) {
+    panelBtns.forEach(function (b) {
+      var id = b.getAttribute("data-nav-panel-btn");
+      var panel = document.getElementById(id);
+      if (panel && id !== exceptId) { panel.hidden = true; b.setAttribute("aria-expanded", "false"); }
+    });
+  }
+  panelBtns.forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute("data-nav-panel-btn"));
+    if (!panel) { return; }
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = panel.hidden;
+      closePanels(panel.id);
+      panel.hidden = !willOpen;
+      btn.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen) {
+        var input = panel.querySelector("input[type='search']");
+        if (input) { input.focus(); }
+      }
+    });
+    panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  });
+  document.addEventListener("click", function () { closePanels(null); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { closePanels(null); }
+  });
+  var searchInput = document.getElementById("nav-search-input");
+  if (searchInput) {
+    var items = document.querySelectorAll(".nav-search-results li");
+    var empty = document.querySelector(".nav-search-empty");
+    function norm(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    searchInput.addEventListener("input", function () {
+      var q = norm(searchInput.value.trim());
+      var visible = 0;
+      items.forEach(function (li) {
+        var show = !q || norm(li.getAttribute("data-search") + " " + li.textContent).indexOf(q) !== -1;
+        li.hidden = !show;
+        if (show) { visible += 1; }
+      });
+      if (empty) { empty.hidden = visible !== 0; }
+    });
+    var searchForm = document.querySelector(".nav-search-form");
+    if (searchForm) {
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var first = document.querySelector(".nav-search-results li:not([hidden]) a");
+        if (first) { window.location.href = first.getAttribute("href"); }
+      });
+    }
+  }
+
   /* --- Formulaire de préinscription (page preinscription.html) --- */
   var form = document.getElementById("signup-form");
   if (!form) { return; }
