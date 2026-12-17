@@ -158,7 +158,64 @@
       "sexostimulation-perinee": "Deux sous-rayons séparés des accessoires thérapeutiques et connectés : rééducation du périnée par électrostimulation, et sexostimulation éthique thérapeutique pour le plaisir.",
       "complements-alimentaires-sains": "Collagène, vitamine D et autres compléments choisis pour des formules lisibles. Critères : composition, dosage, origine, transparence du fabricant, allégations autorisées seulement, interactions et contre-indications indiquées, avis professionnel en cas de traitement, de grossesse ou de doute, sans promesse santé."
     };
+    var rayonHeaders = {
+      "beaute-bien-etre": {
+        title: "Beauté & bien-être",
+        subtitle: "Soins, beauté et bien-être du quotidien, triés selon la composition, l’usage, les prix, les avis et les vetos Yumiane, pour choisir sans vous perdre dans les promesses."
+      },
+      "lingeries-vetements-confort": {
+        title: "Mode & confort",
+        subtitle: "Lingerie et vêtements de confort pensés pour les corps réels, triés selon la matière, le maintien, la douceur, les prix, les avis et les vetos Yumiane."
+      },
+      "accessoires-therapeutiques-connectes": {
+        title: "Accessoires & connectés",
+        subtitle: "Accessoires thérapeutiques et connectés, dont la rééducation du périnée et la sexostimulation éthique, triés selon l’usage prévu, la sécurité, l’hygiène, les prix, les avis et les vetos Yumiane."
+      },
+      "literie-mobilier-confort": {
+        title: "Mobilier confort & intérieur",
+        subtitle: "Literie, mobilier et intérieur pour mieux dormir, s’asseoir et vivre chez vous, triés selon le confort, les dimensions, l’entretien, les prix, les avis et les vetos Yumiane."
+      },
+      "accessoires-electromenager-vie-facile": {
+        title: "Electroménager",
+        subtitle: "Électroménager vie facile pour soulager les journées épuisantes, trié selon le gain de temps, le bruit, le poids, l’entretien, les prix, les avis et les vetos Yumiane."
+      },
+      "app-sante": {
+        title: "App santé",
+        subtitle: "Applications santé des femmes triées selon le besoin, les données personnelles, le prix, les avis et les vetos Yumiane, sans diagnostic posé."
+      },
+      "hygiene-bien-etre": {
+        title: "Hygiène bien-être",
+        subtitle: "Hygiène et bien-être du quotidien, triés selon la composition, la douceur, l’usage, les prix, les avis et les vetos Yumiane."
+      },
+      "produits-menstruels": {
+        title: "Produits menstruels",
+        subtitle: "Protections et produits menstruels triés selon le confort, l’absorption, la composition, l’entretien, les prix, les avis et les vetos Yumiane."
+      },
+      "reeducation-perinee-electrostimulation": {
+        title: "Rééducation du périnée",
+        subtitle: "Électrostimulation du périnée, notamment après un accouchement, triée selon l’usage prévu, la notice, les contre-indications indiquées, l’hygiène, les prix, les avis et les vetos Yumiane, sans promesse de résultat."
+      },
+      "sexostimulation-ethique": {
+        title: "Sexostimulation éthique",
+        subtitle: "Accessoires de sexostimulation éthique et thérapeutique, triés selon les matériaux sûrs, le consentement, l’hygiène, le confort, les prix, les avis et les vetos Yumiane, sans promesse médicale."
+      },
+      "sexostimulation-perinee": {
+        title: "Accessoires & connectés",
+        subtitle: "Deux sous-rayons séparés : rééducation du périnée par électrostimulation, et sexostimulation éthique thérapeutique, chacun avec ses critères, ses prix, ses avis et ses vetos Yumiane."
+      },
+      "complements-alimentaires-sains": {
+        title: "Compléments alimentaires sains",
+        subtitle: "Collagène, vitamine D et compléments lisibles, triés selon la composition, le dosage, l’origine, les allégations autorisées, les interactions, les prix, les avis et les vetos Yumiane, sans promesse santé."
+      }
+    };
     var rayon = new URLSearchParams(window.location.search).get("rayon");
+    var produitsHeroTitle = document.getElementById("produits-hero-title");
+    var produitsHeroSubtitle = document.getElementById("produits-hero-subtitle");
+    if (rayon && rayonHeaders[rayon] && produitsHeroTitle && produitsHeroSubtitle) {
+      produitsHeroTitle.textContent = rayonHeaders[rayon].title;
+      produitsHeroSubtitle.textContent = rayonHeaders[rayon].subtitle;
+      document.title = rayonHeaders[rayon].title + " — Yumiane";
+    }
     if (rayon && rayonLabels[rayon]) {
       rayonStatus.hidden = false;
       rayonStatus.textContent = "Rayon choisi : " + rayonLabels[rayon] + ". " + (rayonDescriptions[rayon] ? rayonDescriptions[rayon] + " " : "") + "Les fiches vérifiées de ce rayon arrivent dans Produits.";

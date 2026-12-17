@@ -5708,3 +5708,15 @@ body.marketplace-page .page-hero.has-photo.produits-hero .produits-hero__text {
   max-width: 46rem;
   line-height: 1.55;
 }
+
+/* ===== Yumiane 17 décembre 2026 : titres rayons page produits =====
+   Modifie uniquement le titre du header marketplace.html pour que les
+   titres longs de rayons restent entiers sur ordinateur et téléphone.
+   Sélecteurs exacts du HTML : marketplace-page, produits-hero,
+   produits-hero-title, produits-hero-subtitle. */
+body.marketplace-page .page-hero.has-photo.produits-hero #produits-hero-title {
+  max-width: 58rem;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: .95;
+  overflow-wrap: break-word;
+}
