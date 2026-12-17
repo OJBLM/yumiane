@@ -4910,3 +4910,60 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
     background-position: center, center 38%;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : image bougeante application, section empathie =====
+   Image reduite sous le titre, a gauche du texte, sans toucher a la
+   mise en page existante. Selecteurs exacts : approach-content--app-motion,
+   approach-app-motion et approach-body, page application uniquement. */
+.approach-content--app-motion {
+  display: grid;
+  grid-template-columns: minmax(170px, 240px) minmax(0, 500px);
+  justify-content: space-between;
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.approach-app-motion {
+  margin: 0;
+  width: min(240px, 100%);
+  justify-self: start;
+}
+.approach-app-motion__link {
+  display: block;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(17,24,39, 0.16);
+  animation: menoAppFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+.approach-app-motion__link:hover,
+.approach-app-motion__link:focus-visible {
+  box-shadow: 0 20px 38px rgba(17,24,39, 0.24);
+}
+.approach-app-motion__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.approach-content--app-motion .approach-body {
+  width: 100%;
+  justify-self: end;
+}
+@media (max-width: 768px) {
+  .approach-content--app-motion {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .approach-app-motion {
+    width: min(200px, 62vw);
+  }
+  .approach-content--app-motion .approach-body {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .approach-app-motion__link {
+    animation: none;
+  }
+}
+
