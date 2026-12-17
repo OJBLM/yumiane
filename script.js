@@ -74,6 +74,46 @@
     }
   }
 
+  /* --- Recherche du blog : filtre les cartes articles et témoignages --- */
+  var blogSearchForm = document.getElementById("blog-search-form");
+  var blogSearchInput = document.getElementById("blog-search-input");
+  if (blogSearchForm && blogSearchInput) {
+    var blogCards = document.querySelectorAll(".tests-card");
+    var blogSections = document.querySelectorAll(".tests-grid-section");
+    var blogStatus = document.getElementById("blog-search-status");
+    function blogNorm(t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+    function filterBlog() {
+      var terms = blogNorm(blogSearchInput.value.trim()).split(/\s+/).filter(Boolean);
+      var visible = 0;
+      blogCards.forEach(function (card) {
+        var img = card.querySelector("img");
+        var haystack = blogNorm((card.getAttribute("data-blog-search") || "") + " " + card.textContent + " " + (img ? img.alt : ""));
+        var show = terms.every(function (term) { return haystack.indexOf(term) !== -1; });
+        card.hidden = !show;
+        if (show) { visible += 1; }
+      });
+      blogSections.forEach(function (section) {
+        var hasVisible = section.querySelector(".tests-card:not([hidden])");
+        section.hidden = terms.length > 0 && !hasVisible;
+      });
+      if (blogStatus) {
+        if (!terms.length) { blogStatus.textContent = ""; }
+        else if (visible === 0) { blogStatus.textContent = "Aucun sujet trouvé. Essayez hormones, sucre, cuisses ou témoignage."; }
+        else if (visible === 1) { blogStatus.textContent = "1 sujet trouvé."; }
+        else { blogStatus.textContent = visible + " sujets trouvés."; }
+      }
+      return visible;
+    }
+    blogSearchInput.addEventListener("input", filterBlog);
+    blogSearchForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      filterBlog();
+      var first = document.querySelector(".tests-card:not([hidden]) a[href]");
+      if (first) { window.location.href = first.getAttribute("href"); }
+      else { blogSearchInput.focus(); }
+    });
+  }
+
   /* --- Formulaire de préinscription (page preinscription.html) --- */
   var form = document.getElementById("signup-form");
   if (!form) { return; }

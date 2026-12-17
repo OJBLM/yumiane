@@ -3504,3 +3504,122 @@ body { background: #FFFFFF; color: #111827; }
   .nav-icon-btn { width: 40px; height: 40px; }
   .nav-panel { position: fixed; top: auto; right: .75rem; left: .75rem; width: auto; margin-top: .55rem; }
 }
+
+/* ===== Yumiane 17 décembre 2026 : recherche du blog sous le titre =====
+   Modifie uniquement l'en-tête du blog : mot lecture entouré en rose vif,
+   barre Recherchez un sujet avec loupe, avant le bandeau des décryptages.
+   Sélecteurs exacts du HTML : blog-index-page, approach-section,
+   approach-container, approach-header, approach-title, approach-highlight,
+   approach-circle, blog-search, blog-search__field, blog-search__input,
+   blog-search__button, blog-search__status, tests-grid-section, tests-card. */
+body.blog-index-page .approach-section {
+  background: #FFFFFF;
+  padding-bottom: clamp(2.4rem, 5vw, 4rem);
+}
+body.blog-index-page .approach-circle {
+  color: #FF2E88;
+}
+body.blog-index-page .blog-search {
+  width: min(680px, 100%);
+  margin: clamp(2rem, 4.5vw, 3.4rem) auto 0;
+}
+body.blog-index-page .blog-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+body.blog-index-page .blog-search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 58px;
+  background: #FFFFFF;
+  border: 1.5px solid #FF2E88;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+body.blog-index-page .blog-search__field:focus-within {
+  border-color: #FF1577;
+  box-shadow: 0 0 0 3px #FFE4F1;
+}
+body.blog-index-page .blog-search__input {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  padding: 0 4rem 0 1.25rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #111827;
+  font: inherit;
+  font-size: 1rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+body.blog-index-page .blog-search__input::placeholder {
+  color: #FF407F;
+  opacity: 1;
+}
+body.blog-index-page .blog-search__input::-webkit-search-cancel-button {
+  display: none;
+}
+body.blog-index-page .blog-search__button {
+  position: absolute;
+  right: .35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #FF2E88;
+  cursor: pointer;
+}
+body.blog-index-page .blog-search__button:hover,
+body.blog-index-page .blog-search__button:focus-visible {
+  background: #FFE4F1;
+  color: #FF1577;
+}
+body.blog-index-page .blog-search__button svg {
+  width: 27px;
+  height: 27px;
+}
+body.blog-index-page .blog-search__status {
+  min-height: 1.4em;
+  margin: .65rem 0 0;
+  color: #64748B;
+  font-size: .95rem;
+  font-weight: 700;
+  text-align: center;
+}
+body.blog-index-page .tests-card[hidden],
+body.blog-index-page .tests-grid-section[hidden] {
+  display: none;
+}
+@media (max-width: 760px) {
+  body.blog-index-page .approach-section {
+    padding-bottom: 2.2rem;
+  }
+  body.blog-index-page .blog-search {
+    margin-top: 2rem;
+  }
+  body.blog-index-page .blog-search__field {
+    min-height: 54px;
+  }
+  body.blog-index-page .blog-search__input {
+    height: 52px;
+    padding-right: 3.6rem;
+    padding-left: .85rem;
+    font-size: .98rem;
+  }
+  body.blog-index-page .blog-search__button {
+    width: 42px;
+    height: 42px;
+  }
+}
