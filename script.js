@@ -156,6 +156,7 @@
       "reeducation-perinee-electrostimulation": "Sous-rayon des accessoires thérapeutiques et connectés. Électrostimulation du périnée, notamment après un accouchement, hors excitation. Critères : usage prévu, notice, contre-indications indiquées, hygiène et accompagnement professionnel si besoin, sans promesse de résultat.",
       "sexostimulation-ethique": "Sous-rayon des accessoires thérapeutiques et connectés. Sextoys éthiques pour le plaisir et la reprise de la sexualité après un accouchement, y compris quand des douleurs pelviennes compliquent les rapports. Critères : matériaux sûrs, consentement, hygiène, confort, progressivité et arrêt si douleur, sans promesse médicale.",
       "sexostimulation-perinee": "Deux sous-rayons séparés des accessoires thérapeutiques et connectés : rééducation du périnée par électrostimulation, et sexostimulation éthique thérapeutique pour le plaisir.",
+      "produits-menstruels": "Serviettes, tampons, culottes menstruelles, coupes, disques et protections lavables ou jetables, mais aussi protections connectées, chaleur et TENS pour les douleurs de règles, suivi du cycle, applications et accessoires de confort, réunis dans une seule catégorie. Critères : composition, absorption, confort, sécurité, entretien, prix, avis et vetos Yumiane, avec avis médical si la douleur persiste, sans diagnostic ni promesse. Les fiches vérifiées arrivent.",
       "complements-alimentaires-sains": "Collagène, vitamine D et autres compléments choisis pour des formules lisibles. Critères : composition, dosage, origine, transparence du fabricant, allégations autorisées seulement, interactions et contre-indications indiquées, avis professionnel en cas de traitement, de grossesse ou de doute, sans promesse santé."
     };
     var rayonHeaders = {
@@ -189,7 +190,7 @@
       },
       "produits-menstruels": {
         title: "Produits menstruels",
-        subtitle: "Protections et produits menstruels triés selon le confort, l’absorption, la composition, l’entretien, les prix, les avis et les vetos Yumiane."
+        subtitle: "Serviettes, tampons, culottes menstruelles, coupes, disques, protections lavables ou jetables et connectées, chaleur et TENS pour les douleurs de règles, suivi du cycle, applications et accessoires de confort : une seule catégorie, triée selon la composition, l’absorption, le confort, la sécurité, l’entretien, les prix, les avis et les vetos Yumiane, avec avis médical si la douleur persiste, sans diagnostic ni promesse."
       },
       "reeducation-perinee-electrostimulation": {
         title: "Rééducation du périnée",
