@@ -4158,3 +4158,37 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
     flex: 1 1 12rem;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : textes du hero accueil =====
+   Modifie uniquement le formulaire besoin-form--hero de index.html :
+   ordre garde par Oriane, Yumiane trie, vous decidez, puis
+   Exprimez votre besoin, puis Votre besoin, puis la case, puis le
+   bouton. Libelles blancs lisibles sur l'image du hero, lien
+   En savoir plus discret conserve a cote du bouton.
+   Selecteurs exacts du HTML : besoin-form--hero, besoin-form__kicker,
+   besoin-form__title, besoin-form__label, besoin-form__input,
+   besoin-form__actions, besoin-form__btn, besoin-form__more. */
+.besoin-form--hero .besoin-form__kicker {
+  margin: 0 0 .35rem;
+  color: #FFFFFF;
+  font-family: Alata, Inter, sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 .12rem .5rem rgba(17, 24, 39, .75);
+}
+.besoin-form--hero .besoin-form__title {
+  margin: 0 0 .8rem;
+  color: #FFFFFF;
+  font-family: Alata, Inter, sans-serif;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  line-height: 1.12;
+  text-shadow: 0 .14rem .6rem rgba(17, 24, 39, .75);
+}
+.besoin-form--hero .besoin-form__label {
+  display: block;
+  margin-bottom: .45rem;
+  color: #FFFFFF;
+  font-weight: 800;
+}
