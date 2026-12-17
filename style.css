@@ -3641,3 +3641,13 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
 body.blog-index-page .blog-page-hero.page-hero--editorial.has-photo::before {
   background-position: center 25% !important;
 }
+
+/* ===== Yumiane 17 decembre 2026 : image lumiere bleue article accueil =====
+   Modifie uniquement l image de la section blog de index.html,
+   article Nous ne sommes pas des scientifiques : cadrage garde la
+   trainee lumineuse bleue et la silhouette dans le cadre, en
+   ordinateur comme en telephone. Selecteurs exacts du HTML :
+   blog-spotlight__img, blog-spotlight__img--lumiere-bleue. */
+.blog-spotlight__img--lumiere-bleue {
+  object-position: 62% 35%;
+}
