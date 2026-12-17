@@ -4192,3 +4192,29 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   color: #FFFFFF;
   font-weight: 800;
 }
+
+/* ===== Yumiane 17 decembre 2026 : annuaire localisation rose vif =====
+   Modifie uniquement les deux elements entoures par Oriane dans la
+   carte Localisation de annuaire.html : l'icone ronde
+   meno-sos-card__icon et le bouton meno-geo-pill Utiliser ma
+   position. Fond rose vif #FF2E88 de la palette, texte et icone
+   blancs, survol et focus #FF1577. Le champ ville, la navigation
+   et les liens SOS voisins ne sont pas touches. */
+.meno-sos-card__icon {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px -6px rgba(255, 46, 136, 0.55);
+}
+.meno-geo-pill {
+  background: #FF2E88;
+  color: #FFFFFF;
+  box-shadow: 0 12px 24px -10px rgba(255, 46, 136, 0.55);
+}
+.meno-geo-pill__icon {
+  color: #FFFFFF;
+}
+.meno-geo-pill:hover,
+.meno-geo-pill:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+}
