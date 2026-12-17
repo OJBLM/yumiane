@@ -220,3 +220,59 @@
       .finally(function () { btn.disabled = false; btn.textContent = LABEL; });
   });
 })();
+
+/* --- Banalisation, section blanche : 3 textes et 3 images synchronises --- */
+(function () {
+  var section = document.querySelector("[data-banalisation-carousel]");
+  if (!section) { return; }
+  var copies = Array.prototype.slice.call(section.querySelectorAll("[data-banalisation-copy]"));
+  var slides = Array.prototype.slice.call(section.querySelectorAll("[data-banalisation-slide]"));
+  var dots = Array.prototype.slice.call(section.querySelectorAll("[data-banalisation-dot]"));
+  var prev = section.querySelector("[data-banalisation-prev]");
+  var next = section.querySelector("[data-banalisation-next]");
+  var status = section.querySelector("[data-banalisation-status]");
+  var total = Math.min(copies.length, slides.length);
+  if (!total || !prev || !next) { return; }
+  var index = 0;
+  var timer = null;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(nextIndex) {
+    index = (nextIndex + total) % total;
+    copies.forEach(function (copy, i) {
+      var active = i === index;
+      copy.classList.toggle("is-active", active);
+      copy.hidden = !active;
+    });
+    slides.forEach(function (slide, i) {
+      var active = i === index;
+      slide.classList.toggle("is-active", active);
+      slide.hidden = !active;
+    });
+    dots.forEach(function (dot, i) {
+      var active = i === index;
+      dot.classList.toggle("is-active", active);
+      dot.setAttribute("aria-current", active ? "true" : "false");
+    });
+    if (status) { status.textContent = (index + 1) + " / " + total; }
+  }
+  function stop() {
+    if (timer) { window.clearInterval(timer); timer = null; }
+  }
+  function start() {
+    stop();
+    if (reduced) { return; }
+    timer = window.setInterval(function () { show(index + 1); }, 5200);
+  }
+  prev.addEventListener("click", function () { show(index - 1); start(); });
+  next.addEventListener("click", function () { show(index + 1); start(); });
+  dots.forEach(function (dot, i) {
+    dot.addEventListener("click", function () { show(i); start(); });
+  });
+  section.addEventListener("mouseenter", stop);
+  section.addEventListener("mouseleave", start);
+  section.addEventListener("focusin", stop);
+  section.addEventListener("focusout", start);
+  show(0);
+  start();
+})();

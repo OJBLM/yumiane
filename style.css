@@ -4637,3 +4637,179 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
   }
 }
 
+
+/* ===== Yumiane 17 decembre 2026 : banalisation, section blanche =====
+   Sous la section fond fonce, fond blanc normal, texte a gauche avec
+   phrase titre fixe avant les 3 textes qui defilent, 3 images
+   synchronisees a droite. Petit titre et guillemet en rose vif,
+   titre et descriptif en noir, boutons en fond rose vif texte blanc.
+   Selecteurs exacts : banalisation-chiffres et ses elements. */
+.banalisation-chiffres {
+  background: #FFFFFF;
+  color: #111827;
+  padding: clamp(3.5rem, 7vw, 6rem) clamp(1.25rem, 5vw, 4rem);
+}
+.banalisation-chiffres__container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+.banalisation-chiffres__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #D6006D;
+}
+.banalisation-chiffres__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  line-height: 1.12;
+  color: #111827;
+}
+.banalisation-chiffres__source {
+  margin: 0 0 1.75rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #374151;
+}
+.banalisation-chiffres__copy-wrap {
+  display: grid;
+  min-height: 11rem;
+}
+.banalisation-chiffres__copy {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+}
+.banalisation-chiffres__copy.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.banalisation-chiffres__copy h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  color: #111827;
+}
+.banalisation-chiffres__copy p {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: #1F2937;
+}
+.banalisation-chiffres__quote-mark {
+  color: #FF2E88;
+  font-size: 1.8em;
+  font-weight: 800;
+  line-height: 0;
+  vertical-align: -0.25em;
+  margin-right: 0.15em;
+}
+.banalisation-chiffres__controls {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.banalisation-chiffres__nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #FF2E88;
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(255, 46, 136, 0.3);
+}
+.banalisation-chiffres__nav:hover,
+.banalisation-chiffres__nav:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+}
+.banalisation-chiffres__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.banalisation-chiffres__dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.22);
+  cursor: pointer;
+}
+.banalisation-chiffres__dot.is-active {
+  width: 1.5rem;
+  background: #FF2E88;
+}
+.banalisation-chiffres__status {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #374151;
+}
+.banalisation-chiffres__stage {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto;
+  aspect-ratio: 4 / 5;
+  display: grid;
+}
+.banalisation-chiffres__frame {
+  grid-area: 1 / 1;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #FFE4F1;
+  box-shadow: 0 24px 54px rgba(17, 24, 39, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.98);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
+}
+.banalisation-chiffres__frame.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+.banalisation-chiffres__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 860px) {
+  .banalisation-chiffres__container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .banalisation-chiffres__copy-wrap {
+    min-height: 12rem;
+  }
+  .banalisation-chiffres__stage {
+    max-width: 24rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banalisation-chiffres__copy,
+  .banalisation-chiffres__frame {
+    transition: none;
+  }
+}
