@@ -146,12 +146,20 @@
       "accessoires-electromenager-vie-facile": "Accessoires électroménager vie facile",
       "produits-menstruels": "Produits menstruels",
       "literie-mobilier-confort": "Literie, mobilier, de confort",
-      "lingeries-vetements-confort": "Lingeries et vêtements de confort"
+      "lingeries-vetements-confort": "Lingeries et vêtements de confort",
+      "reeducation-perinee-electrostimulation": "Rééducation du périnée, électrostimulation",
+      "sexostimulation-ethique": "Sexostimulation éthique",
+      "sexostimulation-perinee": "Rééducation du périnée et sexostimulation éthique"
+    };
+    var rayonDescriptions = {
+      "reeducation-perinee-electrostimulation": "Électrostimulation du périnée, notamment après un accouchement, hors excitation. Critères : usage prévu, notice, contre-indications indiquées, hygiène et accompagnement professionnel si besoin, sans promesse de résultat.",
+      "sexostimulation-ethique": "Plaisir et sextoys éthiques : matériaux sûrs, consentement, hygiène claire et informations transparentes, sans allégation médicale.",
+      "sexostimulation-perinee": "Deux sous-rayons séparés : rééducation du périnée par électrostimulation, et sexostimulation éthique pour le plaisir."
     };
     var rayon = new URLSearchParams(window.location.search).get("rayon");
     if (rayon && rayonLabels[rayon]) {
       rayonStatus.hidden = false;
-      rayonStatus.textContent = "Rayon choisi : " + rayonLabels[rayon] + ". Les fiches vérifiées de ce rayon arrivent dans Produits.";
+      rayonStatus.textContent = "Rayon choisi : " + rayonLabels[rayon] + ". " + (rayonDescriptions[rayon] ? rayonDescriptions[rayon] + " " : "") + "Les fiches vérifiées de ce rayon arrivent dans Produits.";
     }
   }
 

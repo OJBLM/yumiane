@@ -4026,3 +4026,28 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
     transform: none;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : perinee et sexostimulation separes =====
+   Modifie les deux nouvelles cartes de la grille rayons de index.html.
+   Selecteurs exacts du HTML : rayons-grid, rayon-card, rayon-card--perinee,
+   rayon-card--sexostimulation, rayon-card__desc. Les 8 cartes existantes
+   gardent leur ordre ; les cartes 9 et 10 sont centrees en desktop et
+   restent en 2 colonnes en telephone. */
+.rayon-card--perinee {
+  grid-column: 2 / span 1;
+}
+.rayon-card--sexostimulation {
+  grid-column: 3 / span 1;
+}
+.rayon-card__desc {
+  max-width: 24rem;
+  color: #64748B;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .rayon-card--perinee,
+  .rayon-card--sexostimulation {
+    grid-column: auto;
+  }
+}
