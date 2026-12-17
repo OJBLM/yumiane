@@ -5545,3 +5545,49 @@ body.marketplace-page .page-hero.has-photo.produits-hero .btn:focus-visible {
     background-position: center, center, 54% 42% !important;
   }
 }
+
+/* ===== Yumiane 17 decembre 2026 : tous les headers en plein ecran =====
+   Audit complet des pages en vue ordinateur et telephone. Ce bloc final
+   remplace les anciens plafonds partages a 72vh, 82vh, 88vh et 92vh qui
+   continuaient de gagner sur les pages sans classe de header specifique,
+   notamment Tout savoir, les articles du blog, l'accueil et Mon histoire.
+   Il couvre aussi les pages legales, dont le header page-hero n'avait
+   aucune hauteur d'ecran. La navigation menu-accueil reste fixe par-dessus
+   le header, et le contenu suivant reste dans le flux normal.
+   Selecteurs exacts du HTML : site-header, hero, hero--hinge, page-hero,
+   hero-inner, page-hero__inner, contact-page, contact-hero. */
+body.home-page.menu-accueil > header.site-header.hero.hero--hinge,
+body.menu-accueil > header.page-hero.has-photo,
+body.menu-accueil > header.page-hero:not(.has-photo),
+body.contact-page .contact-hero {
+  width: 100%;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+body.home-page.menu-accueil > header.site-header.hero.hero--hinge > .hero-inner,
+body.home-page.menu-accueil > header.site-header.hero.hero--hinge > .page-hero__inner {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  box-sizing: border-box;
+}
+body.menu-accueil > header.page-hero:not(.has-photo) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  padding: 7.5rem clamp(1.25rem, 5vw, 4rem) 4rem;
+}
+@media (max-width: 760px) {
+  body.menu-accueil > header.page-hero:not(.has-photo) {
+    padding: 6.8rem 1.25rem 3rem;
+  }
+}
