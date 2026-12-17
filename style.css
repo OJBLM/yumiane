@@ -4662,7 +4662,7 @@ main.container.annuaire-page .meno-hub-card--dark .dir-disclaimer {
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
+  text-transform: none;
   color: #D6006D;
 }
 .banalisation-chiffres__title {
