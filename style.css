@@ -5681,3 +5681,32 @@ body.blog-index-page .blog-page-hero .btn:focus-visible {
   .home-page .main-nav .nav-links:not(.open), .menu-accueil .main-nav .nav-links:not(.open) { display: none; }
   .home-page .main-nav .nav-links.open, .menu-accueil .main-nav .nav-links.open { display: flex; }
 }
+
+/* ===== Yumiane 17 décembre 2026 : slogan page produits =====
+   Modifie uniquement le header de marketplace.html : slogan blanc dans
+   la même police Alata que la phrase de l’accueil, petit titre rose vif,
+   titre Produits et sous-titre comparateur en blanc. Sélecteurs exacts
+   du HTML : marketplace-page, produits-hero, produits-hero__eyebrow,
+   produits-hero__slogan, title-brute, produits-hero__text. */
+body.marketplace-page .page-hero.has-photo.produits-hero .produits-hero__eyebrow {
+  margin-bottom: .45rem;
+  color: #FF407F;
+}
+body.marketplace-page .page-hero.has-photo.produits-hero .produits-hero__slogan {
+  margin: 0 0 .35rem;
+  color: #FFFFFF;
+  font-family: Alata, Inter, sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 .12rem .5rem rgba(17, 24, 39, .75);
+}
+body.marketplace-page .page-hero.has-photo.produits-hero h1.title-brute,
+body.marketplace-page .page-hero.has-photo.produits-hero .produits-hero__text {
+  color: #FFFFFF;
+}
+body.marketplace-page .page-hero.has-photo.produits-hero .produits-hero__text {
+  max-width: 46rem;
+  line-height: 1.55;
+}
