@@ -3765,3 +3765,17 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
 #mes-observations .observations__dot.is-active {
   background: #FF2E88;
 }
+
+/* ===== « Nos points communs » Mon histoire : cadrage des trois photos story
+   Modifie : object-position des images du carrousel (mains, visage et lumiere
+   gardes dans le cadre 4/5), selecteurs exacts common-points__img--story-1 a 3
+   presents dans mon-histoire.html, section #nos-points-communs. ===== */
+#nos-points-communs .common-points__img--story-1 {
+  object-position: 50% 35%;
+}
+#nos-points-communs .common-points__img--story-2 {
+  object-position: 50% 30%;
+}
+#nos-points-communs .common-points__img--story-3 {
+  object-position: 50% 35%;
+}
