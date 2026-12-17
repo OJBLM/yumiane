@@ -4218,3 +4218,50 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   background: #FF1577;
   color: #FFFFFF;
 }
+
+/* ===== Yumiane 17 decembre 2026 : annuaire boutons SOS rose vif =====
+   Modifie uniquement les trois boutons entoures par Oriane dans la
+   carte Localisation de annuaire.html : link-sos-around SOS Medecins
+   a proximite, link-maps-pharmacies Pharmacies a proximite et
+   link-pharmacie-garde Pharmacie de garde Resogardes 3237. Fond rose
+   vif #FF2E88 de la palette, titre, petit texte et fleche dir-arrow
+   en blanc, survol et focus #FF1577. La carte Pharmacie de garde,
+   qui se confondait avec le fond rose clair, retrouve bordure,
+   arrondi et ombre comme les deux autres boutons. Les autres liens
+   dir-link-btn de l'annuaire, la navigation et la localisation ne
+   sont pas touches. */
+#link-sos-around,
+#link-maps-pharmacies,
+#link-pharmacie-garde {
+  background: #FF2E88;
+  border: 2px solid #FFFFFF;
+  border-radius: 1.2rem;
+  color: #FFFFFF;
+  box-shadow: 0 12px 24px -12px rgba(255, 46, 136, 0.65);
+}
+#link-sos-around strong,
+#link-maps-pharmacies strong,
+#link-pharmacie-garde strong {
+  color: #FFFFFF;
+}
+#link-sos-around small,
+#link-maps-pharmacies small,
+#link-pharmacie-garde small {
+  color: rgba(255, 255, 255, 0.94);
+}
+#link-sos-around .dir-arrow,
+#link-maps-pharmacies .dir-arrow,
+#link-pharmacie-garde .dir-arrow {
+  color: #FFFFFF;
+}
+#link-sos-around:hover,
+#link-maps-pharmacies:hover,
+#link-pharmacie-garde:hover,
+#link-sos-around:focus-visible,
+#link-maps-pharmacies:focus-visible,
+#link-pharmacie-garde:focus-visible {
+  background: #FF1577;
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 16px 28px -12px rgba(255, 21, 119, 0.7);
+}
