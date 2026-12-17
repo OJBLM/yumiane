@@ -139,7 +139,7 @@
   var rayonStatus = document.getElementById("rayon-status");
   if (rayonStatus && window.URLSearchParams) {
     var rayonLabels = {
-      "app-sante": "App santé",
+      "app-sante": "Applications",
       "beaute-bien-etre": "Beauté bien-être",
       "accessoires-therapeutiques-connectes": "Accessoires thérapeutiques et connectés",
       "hygiene-bien-etre": "Hygiène bien-être",
@@ -181,8 +181,8 @@
         subtitle: "Électroménager vie facile pour soulager les journées épuisantes, trié selon le gain de temps, le bruit, le poids, l’entretien, les prix, les avis et les vetos Yumiane."
       },
       "app-sante": {
-        title: "App santé",
-        subtitle: "Applications santé des femmes triées selon le besoin, les données personnelles, le prix, les avis et les vetos Yumiane, sans diagnostic posé."
+        title: "Applications",
+        subtitle: "Applications pour les femmes : santé, cycle, santé mentale, sexualité et détente, triées selon le besoin, les données personnelles, le prix, les avis et les vetos Yumiane, sans diagnostic posé ni promesse thérapeutique."
       },
       "hygiene-bien-etre": {
         title: "Hygiène bien-être",
