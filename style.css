@@ -4161,18 +4161,29 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   }
 }
 
-/* ===== Yumiane 18 decembre 2026 : slogan descendu hero accueil =====
+/* ===== Yumiane 18 decembre 2026 : Votre comparateur hero accueil =====
    Modifie uniquement le formulaire besoin-form--hero de index.html :
-   Exprimez votre besoin retire a la demande d'Oriane, le slogan
-   Yumiane trie, vous decidez descend a sa place grace a la marge
-   haute, puis Votre besoin, la case, le bouton, le titre et le
-   sous-titre gardent leur ordre. Libelles blancs lisibles sur
-   l'image du hero, lien En savoir plus conserve a cote du bouton.
-   Selecteurs exacts du HTML : besoin-form--hero, besoin-form__kicker,
-   besoin-form__label, besoin-form__input, besoin-form__actions,
-   besoin-form__btn, besoin-form__more. */
+   Votre comparateur en gros au-dessus du slogan Yumiane trie, vous
+   decidez, pour dire tout de suite ce qu'est Yumiane, puis Votre
+   besoin, la case, le bouton, le titre et le sous-titre gardent
+   leur ordre. Libelles blancs lisibles sur l'image du hero, lien
+   En savoir plus conserve a cote du bouton.
+   Selecteurs exacts du HTML : besoin-form--hero,
+   besoin-form__comparateur, besoin-form__kicker, besoin-form__label,
+   besoin-form__input, besoin-form__actions, besoin-form__btn,
+   besoin-form__more. */
+.besoin-form--hero .besoin-form__comparateur {
+  margin: clamp(2.2rem, 4vw, 3rem) 0 .55rem;
+  color: #FFFFFF;
+  font-family: Alata, Inter, sans-serif;
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: .01em;
+  text-shadow: 0 .14rem .6rem rgba(17, 24, 39, .75);
+}
 .besoin-form--hero .besoin-form__kicker {
-  margin: clamp(2.2rem, 4vw, 3rem) 0 .8rem;
+  margin: 0 0 .8rem;
   color: #FFFFFF;
   font-family: Alata, Inter, sans-serif;
   font-size: .95rem;
