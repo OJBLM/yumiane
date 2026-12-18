@@ -417,9 +417,9 @@
     '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
     '<label>Mot de passe <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>' +
     '<label class="account-check"><input type="checkbox" name="age15" required /> <span>J’ai 15 ans ou plus, ou j’ai l’accord d’un parent *</span></label>' +
-    '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je m’inscris aussi à la newsletter Yumiane, désinscription possible à tout moment.</span></label>' +
-    '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je veux des alertes sur les produits référencés et mes favoris.</span></label>' +
-    '<p class="account-note">Compte uniquement sur cet appareil : le mot de passe sert seulement à l’ouvrir ici, il ne chiffre pas vos données et Yumiane ne peut pas le renvoyer. Choisissez-en un que vous n’utilisez nulle part ailleurs. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
+    '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je note sur cet appareil mon souhait de recevoir la newsletter Yumiane (préférence locale, sans envoi : l’inscription réelle se fait par le formulaire Brevo séparé, avec confirmation par e-mail).</span></label>' +
+    '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je note sur cet appareil mon souhait d’alertes sur les produits référencés et mes favoris (préférence locale : les alertes par e-mail ne sont pas actives et aucun e-mail n’est envoyé).</span></label>' +
+    '<p class="account-note">Compte uniquement sur cet appareil : le mot de passe sert seulement à l’ouvrir ici, il ne chiffre pas vos données et Yumiane ne peut pas le renvoyer. Les cases newsletter et alertes ci-dessus sont de simples préférences gardées sur cet appareil : elles ne sont transmises ni à Yumiane ni à Brevo et ne déclenchent aucun e-mail. Choisissez-en un que vous n’utilisez nulle part ailleurs. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
     '<button class="btn" type="submit">Créer mon compte</button></form>' +
     '<form class="auth-form" id="auth-login-form" hidden>' +
     '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
@@ -547,11 +547,11 @@
   if (prefForm) { prefForm.addEventListener("submit", function (e) {
     e.preventDefault(); var account = read(ACCOUNT_KEY, null);
     if (!account) { document.getElementById("preferences-status").textContent = "Créez ou connectez votre compte avant d’enregistrer vos choix."; openAuth("signup"); return; }
-    if (document.getElementById("pref-newsletter").checked && !document.getElementById("pref-age15").checked) { document.getElementById("preferences-status").textContent = "Cochez la case 15 ans ou accord d’un parent pour vous inscrire à la newsletter."; return; }
+    if ((document.getElementById("pref-newsletter").checked || document.getElementById("pref-product-alerts").checked) && !document.getElementById("pref-age15").checked) { document.getElementById("preferences-status").textContent = "Cochez la case 15 ans ou accord d’un parent pour enregistrer ces préférences d’envoi."; return; }
     account.newsletter = document.getElementById("pref-newsletter").checked;
     account.productAlerts = document.getElementById("pref-product-alerts").checked;
     write(ACCOUNT_KEY, account);
-    document.getElementById("preferences-status").textContent = "Choix enregistrés. Newsletter : " + (account.newsletter ? "oui" : "non") + ". Alertes produit référencé : " + (account.productAlerts ? "oui" : "non") + ".";
+    document.getElementById("preferences-status").textContent = "Préférences locales enregistrées sur cet appareil. Newsletter souhaitée : " + (account.newsletter ? "oui" : "non") + ". Alertes produit souhaitées : " + (account.productAlerts ? "oui" : "non") + ". Aucun e-mail n’est envoyé et rien n’est transmis à Brevo par ces cases : l’inscription réelle à la newsletter se fait par le formulaire Brevo séparé, et les alertes par e-mail ne sont pas actives.";
   }); }
   var logoutBtn = document.getElementById("account-logout");
   if (logoutBtn) { logoutBtn.addEventListener("click", function () { localStorage.removeItem(SESSION_KEY); renderAccount(); }); }
@@ -565,13 +565,13 @@
     if (!window.confirm("Effacer vos favoris, vos listes et vos choix sur cet appareil ?")) { return; }
     localStorage.removeItem(FAVORITES_KEY); var account = read(ACCOUNT_KEY, null);
     if (account) { account.newsletter = false; account.productAlerts = false; write(ACCOUNT_KEY, account); }
-    document.getElementById("account-danger-status").textContent = "Données locales effacées : favoris, listes et choix d’envoi."; renderAccount();
+    document.getElementById("account-danger-status").textContent = "Données locales effacées : favoris, listes et préférences locales. Cela ne désinscrit pas d’une newsletter Brevo déjà confirmée par e-mail."; renderAccount();
   }); }
   var deleteBtn = document.getElementById("account-delete");
   if (deleteBtn) { deleteBtn.addEventListener("click", function () {
     if (!window.confirm("Supprimer définitivement votre compte Yumiane sur cet appareil, avec vos favoris et vos données locales ?")) { return; }
     localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(SESSION_KEY); localStorage.removeItem(FAVORITES_KEY);
-    document.getElementById("account-danger-status").textContent = "Compte supprimé sur cet appareil. Pour une suppression côté Yumiane, écrivez à support@yumiane.com.";
+    document.getElementById("account-danger-status").textContent = "Compte supprimé sur cet appareil. Cela ne supprime pas une inscription Brevo déjà confirmée par e-mail : désinscrivez-vous par le lien présent dans chaque e-mail ou écrivez à support@yumiane.com.";
     renderAccount();
   }); }
   renderAccount();
