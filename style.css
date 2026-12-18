@@ -1031,7 +1031,10 @@ body {
     gap: 0.15rem;
     padding: 0.65rem 0.95rem;
     border-radius: 1rem;
-    background: rgba(255,228,241, 0.18) !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1;
+    z-index: 210;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255,228,241, 0.28);
@@ -2653,7 +2656,10 @@ body {
     gap: 0.3rem;
     padding: 0.65rem 0.95rem;
     border-radius: 1rem;
-    background: rgba(255,228,241, 0.88) !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1;
+    z-index: 210;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -3458,7 +3464,10 @@ body { background: #FFFFFF; color: #111827; }
 ::selection { background: #FFE4F1; color: #111827; }
 @media (max-width: 760px) {
   .nav-logo { width: 38px; height: 30px; }
-  .home-page .main-nav .nav-links, .menu-accueil .main-nav .nav-links { background: rgba(255,255,255,.96) !important; border-color: #E5E7EB; }
+  .home-page .main-nav .nav-links, .menu-accueil .main-nav .nav-links { background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1;
+    z-index: 210; border-color: #E5E7EB; }
 }
 
 /* ===== Yumiane 17 décembre 2026 : loupe, compte client, menu déroulant =====
@@ -3477,7 +3486,8 @@ body { background: #FFFFFF; color: #111827; }
 .nav-icon-btn--menu { background: #FF2E88; border-color: #FF2E88; color: #FFFFFF; }
 .nav-icon-btn--menu:hover, .nav-icon-btn--menu[aria-expanded="true"] { background: #FF1577; border-color: #FF1577; color: #FFFFFF; }
 .nav-panel {
-  position: absolute; top: calc(100% + .55rem); right: 0; z-index: 80;
+  position: absolute; top: calc(100% + .55rem); right: 0; z-index: 220;
+  opacity: 1;
   width: min(19rem, calc(100vw - 2rem)); padding: 1rem;
   background: #FFFFFF; color: #111827; border: 1px solid #E5E7EB;
   border-radius: 1rem; box-shadow: 0 18px 40px -18px rgba(17,24,39,.35);
@@ -3501,7 +3511,7 @@ body { background: #FFFFFF; color: #111827; }
   .nav-tools { order: 2; margin-left: auto; }
   .nav-links { order: 3; }
   .nav-icon-btn { width: 40px; height: 40px; }
-  .nav-panel { position: fixed; top: auto; right: .75rem; left: .75rem; width: auto; margin-top: .55rem; }
+  .nav-panel { position: fixed; top: 4.25rem; right: .75rem; left: .75rem; width: auto; max-height: calc(100dvh - 5rem); overflow-y: auto; margin-top: 0; }
 }
 
 /* ===== Yumiane 17 décembre 2026 : recherche du blog sous le titre =====
@@ -5686,7 +5696,10 @@ body.blog-index-page .blog-page-hero .btn:focus-visible {
     position: absolute; top: calc(100% + .5rem); right: 1rem; left: auto;
     width: auto; min-width: min(19rem, calc(100vw - 2rem));
     padding: .8rem 1rem; border-radius: 1rem;
-    background: rgba(255,255,255,.97) !important; border: 1px solid #E5E7EB;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1;
+    z-index: 210; border: 1px solid #E5E7EB;
     box-shadow: 0 18px 40px -18px rgba(17,24,39,.35);
   }
   .home-page .main-nav .nav-links:not(.open), .menu-accueil .main-nav .nav-links:not(.open) { display: none; }
@@ -5753,7 +5766,10 @@ body.marketplace-page .page-hero.has-photo.produits-hero #produits-hero-title {
     position: absolute; top: calc(100% + .5rem); right: 1rem; left: auto;
     width: auto; min-width: min(19rem, calc(100vw - 2rem));
     padding: .8rem 1rem; border-radius: 1rem;
-    background: rgba(255,255,255,.97) !important; border: 1px solid #E5E7EB;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1;
+    z-index: 210; border: 1px solid #E5E7EB;
     box-shadow: 0 18px 40px -18px rgba(17,24,39,.35);
   }
   .home-page .main-nav .nav-links:not(.open), .menu-accueil .main-nav .nav-links:not(.open) { display: none; }
@@ -5781,7 +5797,10 @@ body.marketplace-page .page-hero.has-photo.produits-hero #produits-hero-title {
     position: absolute; top: calc(100% + .5rem); right: 1rem; left: auto;
     width: auto; min-width: min(19rem, calc(100vw - 2rem));
     padding: .8rem 1rem; border-radius: 1rem;
-    background: rgba(255,255,255,.97) !important; border: 1px solid #E5E7EB;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    opacity: 1;
+    z-index: 210; border: 1px solid #E5E7EB;
     box-shadow: 0 18px 40px -18px rgba(17,24,39,.35);
   }
   .home-page .main-nav .nav-links:not(.open), .menu-accueil .main-nav .nav-links:not(.open) { display: none; }
@@ -6693,7 +6712,8 @@ body.contact-page .contact-hero > * {
   top: 50%;
   right: .75rem;
   left: auto;
-  z-index: 90;
+  z-index: 230;
+  opacity: 1;
   width: min(16rem, calc(100vw - 1.5rem));
   max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
@@ -7057,6 +7077,7 @@ body.contact-page:not(.temoignages-page) .contact-hero__text {
 }
 .nav-account-action:hover, .nav-account-action:focus-visible { background: #FFE4F1; color: #D6006D; }
 .auth-dialog {
+  z-index: 240;
   width: min(92vw, 30rem); max-height: 92vh; overflow: auto; border: 0;
   border-radius: 1.5rem; padding: 0; color: #111827; background: #FFFFFF;
   box-shadow: 0 1.5rem 4rem rgba(17,24,39,.35);
