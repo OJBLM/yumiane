@@ -6783,3 +6783,79 @@ body.contact-page .contact-hero > * {
 @media (prefers-reduced-motion: reduce) {
   #nav-menu-panel { animation: none; }
 }
+
+/* ===== Yumiane 18 decembre 2026 : Tous les produits a cote du logo sur telephone =====
+   Modifie uniquement la navigation quand les onglets produits sont replies :
+   le libelle Menu a cote de yumiane.com devient Tous les produits, le texte
+   ouvre directement marketplace.html et le chevron affiche les categories
+   deja presentes dans nav-links. Le menu lateral droit des pages principales,
+   la loupe, le compte et le bouton menu rose vif restent inchanges.
+   Selecteurs exacts du HTML : main-nav, nav-brand, nav-products-mobile,
+   nav-products-link, nav-toggle, nav-products-toggle, nav-links, nav-tools. */
+.main-nav .nav-products-mobile { display: none; }
+@media (max-width: 1400px) {
+  .main-nav .nav-products-mobile {
+    display: inline-flex;
+    order: 2;
+    align-items: center;
+    gap: .15rem;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .main-nav .nav-products-link {
+    color: #D6006D;
+    font-family: Alata, Inter, sans-serif;
+    font-size: .92rem;
+    font-weight: 700;
+    line-height: 1.05;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .main-nav .nav-products-link:hover { color: #FF1577; }
+  .main-nav .nav-products-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.15rem;
+    height: 2.625rem;
+    padding: 0;
+    background: #FFFFFF;
+    border: 1px solid #FF407F;
+    border-radius: 999px;
+    color: #D6006D;
+  }
+  .main-nav .nav-products-toggle svg { transition: transform .18s ease; }
+  .main-nav .nav-products-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .main-nav .nav-products-link:focus-visible,
+  .main-nav .nav-products-toggle:focus-visible {
+    outline: 3px solid #FF2E88;
+    outline-offset: 2px;
+  }
+}
+@media (max-width: 760px) {
+  .main-nav { gap: .35rem; padding-left: .65rem; padding-right: .65rem; }
+  .main-nav .nav-brand { gap: .4rem; font-size: .98rem; }
+  .main-nav .nav-logo { width: 28px; height: 28px; }
+  .main-nav .nav-products-link {
+    max-width: 5.9rem;
+    font-size: .8rem;
+    text-align: center;
+    white-space: normal;
+  }
+  .main-nav .nav-products-toggle { width: 1.95rem; height: 2.5rem; }
+  .main-nav .nav-tools { gap: .25rem; }
+  .main-nav .nav-icon-btn { width: 2.5rem; height: 2.5rem; }
+}
+@media (max-width: 430px) {
+  .main-nav { gap: .25rem; padding-left: .5rem; padding-right: .5rem; }
+  .main-nav .nav-brand { gap: .3rem; font-size: .86rem; }
+  .main-nav .nav-logo { width: 25px; height: 25px; }
+  .main-nav .nav-products-link { max-width: 4.7rem; font-size: .74rem; }
+  .main-nav .nav-products-toggle { width: 1.75rem; height: 2.35rem; }
+  .main-nav .nav-tools { gap: .18rem; }
+  .main-nav .nav-icon-btn { width: 2.3rem; height: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main-nav .nav-products-toggle svg { transition: none; }
+}
+
