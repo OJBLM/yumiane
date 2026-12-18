@@ -7038,3 +7038,76 @@ body.contact-page:not(.temoignages-page) .contact-hero__text {
     background-position: center, center, 50% 50%;
   }
 }
+
+/* ===== Yumiane 18 decembre 2026 : compte, favoris et marque =====
+   Modifie Tous les produits en noir avec halo blanc comme yumiane.com,
+   popup inscription et connexion, interface Mon compte avec favoris,
+   listes a partager, newsletter, alertes, donnees RGPD, suppression,
+   et page Proposer sa marque. Selecteurs exacts du HTML et du JS :
+   nav-products-link, nav-account-action, auth-dialog, account-page,
+   favorite-lists, brand-form, favorite-add-btn. */
+.main-nav .nav-products-link {
+  color: #111827;
+  text-shadow: 0 0 .35rem #FFFFFF, 0 0 .7rem #FFFFFF, 0 .08rem .2rem #FFFFFF;
+}
+.main-nav .nav-products-link:hover { color: #111827; }
+.nav-account-action {
+  width: 100%; padding: .65rem .8rem; border: 0; background: transparent;
+  color: #111827; font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+}
+.nav-account-action:hover, .nav-account-action:focus-visible { background: #FFE4F1; color: #D6006D; }
+.auth-dialog {
+  width: min(92vw, 30rem); max-height: 92vh; overflow: auto; border: 0;
+  border-radius: 1.5rem; padding: 0; color: #111827; background: #FFFFFF;
+  box-shadow: 0 1.5rem 4rem rgba(17,24,39,.35);
+}
+.auth-dialog::backdrop { background: rgba(17,24,39,.62); }
+.auth-dialog__inner { padding: 1.5rem; }
+.auth-dialog__close { float: right; border: 0; background: #FFE4F1; color: #D6006D; width: 2.5rem; height: 2.5rem; border-radius: 999px; font-size: 1.3rem; cursor: pointer; }
+.auth-dialog__kicker { color: #D6006D; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+.auth-dialog h2 { margin: .2rem 0 1rem; }
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1rem; }
+.auth-tabs button { padding: .8rem; border: 2px solid #FF2E88; border-radius: 999px; background: #FFFFFF; color: #D6006D; font-weight: 800; cursor: pointer; }
+.auth-tabs button[aria-selected="true"] { background: #FF2E88; color: #FFFFFF; }
+.auth-form, .brand-form, .account-preferences { display: grid; gap: 1rem; }
+.auth-form label, .brand-form label, .account-inline-form label { display: grid; gap: .4rem; font-weight: 700; }
+.auth-form input, .brand-form input, .brand-form select, .brand-form textarea,
+.account-inline-form input {
+  width: 100%; box-sizing: border-box; padding: .85rem 1rem; border: 1px solid #E5E7EB;
+  border-radius: 1rem; font: inherit; background: #FFFFFF; color: #111827;
+}
+.auth-form input:focus, .brand-form input:focus, .brand-form select:focus,
+.brand-form textarea:focus, .account-inline-form input:focus {
+  outline: 3px solid #FFE4F1; border-color: #FF2E88;
+}
+.account-check { display: flex !important; gap: .7rem; align-items: flex-start; font-weight: 600; line-height: 1.45; }
+.account-check input { width: 1.25rem; height: 1.25rem; flex: 0 0 auto; margin-top: .15rem; accent-color: #FF2E88; }
+.account-note { color: #64748B; line-height: 1.55; }
+.account-hero, .brand-hero { background: #111827; }
+.account-page .card, .brand-page .card { margin-bottom: 2rem; }
+.account-inline-form { display: grid; gap: .8rem; margin: 1rem 0; }
+.favorite-lists { display: grid; gap: 1rem; }
+.favorite-list { border: 1px solid #E5E7EB; border-radius: 1.25rem; padding: 1rem; background: #F8FAFC; }
+.favorite-list h3 { margin-top: 0; }
+.favorite-list ul { padding-left: 1.2rem; }
+.favorite-list li { margin: .55rem 0; }
+.favorite-list .links-row { flex-wrap: wrap; }
+.favorite-remove { margin-left: .6rem; border: 0; background: transparent; color: #D6006D; font-weight: 800; cursor: pointer; }
+.favorite-add-btn {
+  display: inline-flex; margin-top: .8rem; padding: .65rem 1rem; border: 2px solid #FF2E88;
+  border-radius: 999px; background: #FFFFFF; color: #D6006D; font-weight: 800; cursor: pointer;
+}
+.favorite-add-btn:hover, .favorite-add-btn:focus-visible { background: #FF2E88; color: #FFFFFF; }
+.account-danger { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #E5E7EB; }
+.account-delete { background: #111827; color: #FFFFFF; }
+.brand-criteria { line-height: 1.7; padding-left: 1.3rem; }
+.brand-form fieldset { display: grid; gap: 1rem; border: 1px solid #E5E7EB; border-radius: 1.25rem; padding: 1.2rem; }
+.brand-form legend { font-weight: 900; padding: 0 .5rem; }
+.brand-cta { margin-top: 2rem; }
+@media (min-width: 760px) {
+  .account-inline-form { grid-template-columns: 1fr auto; align-items: end; }
+  .account-inline-form label { grid-column: 1 / -1; }
+  .favorite-lists { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .brand-form fieldset { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .brand-form fieldset label:has(textarea) { grid-column: 1 / -1; }
+}

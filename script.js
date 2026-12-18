@@ -364,3 +364,211 @@
   show(0);
   start();
 })();
+
+/* --- Compte Yumiane : popup, favoris, listes, donnees, marque --- */
+(function () {
+  "use strict";
+  var ACCOUNT_KEY = "yumiane_account_v1";
+  var SESSION_KEY = "yumiane_session_v1";
+  var FAVORITES_KEY = "yumiane_favorites_v1";
+  function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } }
+  function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+  function esc(t) { return String(t || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function favorites() {
+    var data = read(FAVORITES_KEY, null);
+    if (!data || !Array.isArray(data.lists) || !data.lists.length) {
+      data = { lists: [{ id: "mes-favoris", name: "Mes favoris", items: [] }] };
+      write(FAVORITES_KEY, data);
+    }
+    return data;
+  }
+  function hash(text) {
+    if (window.crypto && crypto.subtle) {
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
+        return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      });
+    }
+    return Promise.resolve("local-" + text.length);
+  }
+  var dialog = document.createElement("dialog");
+  dialog.className = "auth-dialog";
+  dialog.setAttribute("aria-labelledby", "auth-title");
+  dialog.innerHTML =
+    '<div class="auth-dialog__inner">' +
+    '<button class="auth-dialog__close" type="button" aria-label="Fermer">×</button>' +
+    '<p class="auth-dialog__kicker">Mon compte Yumiane</p><h2 id="auth-title">S’inscrire</h2>' +
+    '<div class="auth-tabs" role="tablist"><button type="button" data-auth-tab="signup" aria-selected="true">S’inscrire</button><button type="button" data-auth-tab="login" aria-selected="false">Se connecter</button></div>' +
+    '<form class="auth-form" id="auth-signup-form">' +
+    '<label>Prénom <input name="name" autocomplete="given-name" required /></label>' +
+    '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
+    '<label>Mot de passe <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>' +
+    '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je m’inscris aussi à la newsletter Yumiane, désinscription possible à tout moment.</span></label>' +
+    '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je veux des alertes sur les produits référencés et mes favoris.</span></label>' +
+    '<p class="account-note">Données : prénom, e-mail, favoris et choix cochés servent à votre compte. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
+    '<button class="btn" type="submit">Créer mon compte</button></form>' +
+    '<form class="auth-form" id="auth-login-form" hidden>' +
+    '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
+    '<label>Mot de passe <input name="password" type="password" autocomplete="current-password" required /></label>' +
+    '<button class="btn" type="submit">Se connecter</button></form>' +
+    '<p id="auth-status" role="status" aria-live="polite"></p></div>';
+  document.body.appendChild(dialog);
+  function setTab(mode) {
+    dialog.querySelectorAll("[data-auth-tab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-auth-tab") === mode)); });
+    dialog.querySelector("#auth-signup-form").hidden = mode !== "signup";
+    dialog.querySelector("#auth-login-form").hidden = mode !== "login";
+    dialog.querySelector("#auth-title").textContent = mode === "signup" ? "S’inscrire" : "Se connecter";
+  }
+  function openAuth(mode) { setTab(mode || "signup"); if (typeof dialog.showModal === "function") { dialog.showModal(); } else { dialog.setAttribute("open", ""); } }
+  document.querySelectorAll("[data-auth-open]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openAuth(btn.getAttribute("data-auth-open")); });
+  });
+  dialog.querySelectorAll("[data-auth-tab]").forEach(function (btn) { btn.addEventListener("click", function () { setTab(btn.getAttribute("data-auth-tab")); }); });
+  dialog.querySelector(".auth-dialog__close").addEventListener("click", function () { dialog.close(); });
+  dialog.addEventListener("click", function (e) { if (e.target === dialog) { dialog.close(); } });
+  function authStatus(message) { dialog.querySelector("#auth-status").textContent = message; }
+  dialog.querySelector("#auth-signup-form").addEventListener("submit", function (e) {
+    e.preventDefault(); var f = e.target;
+    hash(f.password.value).then(function (passHash) {
+      write(ACCOUNT_KEY, { name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(), passHash: passHash, newsletter: f.newsletter.checked, productAlerts: f.productAlerts.checked, createdAt: new Date().toISOString() });
+      write(SESSION_KEY, { email: f.email.value.trim().toLowerCase() });
+      authStatus("Compte créé sur cet appareil. Bienvenue sur Yumiane."); renderAccount();
+      setTimeout(function () { dialog.close(); }, 700);
+    });
+  });
+  dialog.querySelector("#auth-login-form").addEventListener("submit", function (e) {
+    e.preventDefault(); var f = e.target; var account = read(ACCOUNT_KEY, null);
+    if (!account) { authStatus("Aucun compte sur cet appareil. Créez d’abord votre compte."); setTab("signup"); return; }
+    hash(f.password.value).then(function (passHash) {
+      if (account.email !== f.email.value.trim().toLowerCase() || account.passHash !== passHash) { authStatus("E-mail ou mot de passe incorrect."); return; }
+      write(SESSION_KEY, { email: account.email }); authStatus("Vous êtes connectée."); renderAccount();
+      setTimeout(function () { dialog.close(); }, 500);
+    });
+  });
+
+  /* Favoris depuis les cartes produits */
+  document.querySelectorAll(".mini-card").forEach(function (card) {
+    var title = card.querySelector("h3"); if (!title || card.querySelector(".favorite-add-btn")) { return; }
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "favorite-add-btn"; btn.textContent = "♡ Ajouter aux favoris";
+    btn.addEventListener("click", function () {
+      var data = favorites();
+      var choices = data.lists.map(function (l, i) { return (i + 1) + ". " + l.name; }).join("\n");
+      var answer = window.prompt("Dans quelle liste ?\n" + choices + "\n\nOu écrivez le nom d’une nouvelle liste.", "1");
+      if (!answer) { return; }
+      var list = data.lists[parseInt(answer, 10) - 1];
+      if (!list) { list = { id: "liste-" + Date.now(), name: answer.trim().slice(0, 60), items: [] }; data.lists.push(list); }
+      var item = { title: title.textContent.trim(), url: window.location.pathname.split("/").pop() + window.location.search };
+      if (!list.items.some(function (i) { return i.title === item.title; })) { list.items.push(item); }
+      write(FAVORITES_KEY, data); btn.textContent = "♥ Dans " + list.name;
+    });
+    card.appendChild(btn);
+  });
+
+  function shareList(list) {
+    var payload = btoa(unescape(encodeURIComponent(JSON.stringify(list))));
+    var url = window.location.origin + window.location.pathname.replace(/[^/]*$/, "") + "mon-compte.html#liste-partagee=" + payload;
+    if (navigator.share) { navigator.share({ title: list.name + " : Yumiane", text: "Ma liste Yumiane : " + list.name, url: url }); return; }
+    if (navigator.clipboard) { navigator.clipboard.writeText(url); }
+    window.prompt("Copiez le lien de partage de votre liste :", url);
+  }
+  function renderFavorites() {
+    var box = document.getElementById("favorite-lists"); if (!box) { return; }
+    var data = favorites();
+    box.innerHTML = data.lists.map(function (list) {
+      var items = list.items.length ? "<ul>" + list.items.map(function (item, i) {
+        return '<li><a href="' + esc(item.url || "marketplace.html") + '">' + esc(item.title) + '</a><button class="favorite-remove" type="button" data-remove-item="' + esc(list.id) + ":" + i + '">Retirer</button></li>';
+      }).join("") + "</ul>" : "<p>Aucun favori pour l’instant. Ajoutez-en depuis la page Produits.</p>";
+      return '<article class="favorite-list"><h3>' + esc(list.name) + '</h3>' + items +
+        '<div class="links-row"><button class="btn btn-secondary" type="button" data-share-list="' + esc(list.id) + '">Partager la liste</button>' +
+        '<button class="btn btn-secondary" type="button" data-rename-list="' + esc(list.id) + '">Renommer</button>' +
+        '<button class="btn btn-secondary" type="button" data-delete-list="' + esc(list.id) + '">Supprimer la liste</button></div></article>';
+    }).join("");
+    box.querySelectorAll("[data-share-list]").forEach(function (b) { b.addEventListener("click", function () { shareList(favorites().lists.find(function (l) { return l.id === b.getAttribute("data-share-list"); })); }); });
+    box.querySelectorAll("[data-rename-list]").forEach(function (b) { b.addEventListener("click", function () {
+      var data2 = favorites(); var list = data2.lists.find(function (l) { return l.id === b.getAttribute("data-rename-list"); });
+      var name = window.prompt("Nouveau nom de la liste :", list.name); if (name) { list.name = name.trim().slice(0, 60); write(FAVORITES_KEY, data2); renderFavorites(); }
+    }); });
+    box.querySelectorAll("[data-delete-list]").forEach(function (b) { b.addEventListener("click", function () {
+      if (!window.confirm("Supprimer cette liste de favoris ?")) { return; }
+      var data2 = favorites(); data2.lists = data2.lists.filter(function (l) { return l.id !== b.getAttribute("data-delete-list"); });
+      if (!data2.lists.length) { data2.lists = [{ id: "mes-favoris", name: "Mes favoris", items: [] }]; }
+      write(FAVORITES_KEY, data2); renderFavorites();
+    }); });
+    box.querySelectorAll("[data-remove-item]").forEach(function (b) { b.addEventListener("click", function () {
+      var parts = b.getAttribute("data-remove-item").split(":"); var data2 = favorites();
+      var list = data2.lists.find(function (l) { return l.id === parts[0]; }); if (list) { list.items.splice(Number(parts[1]), 1); }
+      write(FAVORITES_KEY, data2); renderFavorites();
+    }); });
+  }
+  function renderAccount() {
+    var status = document.getElementById("account-session-status"); if (!status) { return; }
+    var account = read(ACCOUNT_KEY, null); var session = read(SESSION_KEY, null);
+    var logout = document.getElementById("account-logout");
+    if (account && session && session.email === account.email) {
+      status.textContent = "Connectée : " + account.name + " (" + account.email + "). Vos favoris et vos choix sont sur cet appareil.";
+      if (logout) { logout.hidden = false; }
+    } else {
+      status.textContent = "Connectez-vous ou créez votre compte pour retrouver vos favoris sur cet appareil.";
+      if (logout) { logout.hidden = true; }
+    }
+    var nl = document.getElementById("pref-newsletter"); var alerts = document.getElementById("pref-product-alerts");
+    if (account && nl && alerts) { nl.checked = !!account.newsletter; alerts.checked = !!account.productAlerts; }
+    renderFavorites();
+  }
+  var listForm = document.getElementById("favorite-list-form");
+  if (listForm) { listForm.addEventListener("submit", function (e) {
+    e.preventDefault(); var name = document.getElementById("favorite-list-name").value.trim(); if (!name) { return; }
+    var data = favorites(); data.lists.push({ id: "liste-" + Date.now(), name: name.slice(0, 60), items: [] });
+    write(FAVORITES_KEY, data); listForm.reset(); document.getElementById("favorites-status").textContent = "Liste créée : " + name; renderFavorites();
+  }); }
+  if (window.location.hash.indexOf("#liste-partagee=") === 0) {
+    try {
+      var shared = JSON.parse(decodeURIComponent(escape(atob(window.location.hash.slice(16)))));
+      var dataShared = favorites(); shared.id = "partagee-" + Date.now(); shared.name = (shared.name || "Liste partagée") + " (partagée)";
+      dataShared.lists.push(shared); write(FAVORITES_KEY, dataShared);
+      history.replaceState(null, "", window.location.pathname);
+    } catch (e) {}
+  }
+  var prefForm = document.getElementById("account-preferences-form");
+  if (prefForm) { prefForm.addEventListener("submit", function (e) {
+    e.preventDefault(); var account = read(ACCOUNT_KEY, null);
+    if (!account) { document.getElementById("preferences-status").textContent = "Créez ou connectez votre compte avant d’enregistrer vos choix."; openAuth("signup"); return; }
+    account.newsletter = document.getElementById("pref-newsletter").checked;
+    account.productAlerts = document.getElementById("pref-product-alerts").checked;
+    write(ACCOUNT_KEY, account);
+    document.getElementById("preferences-status").textContent = "Choix enregistrés. Newsletter : " + (account.newsletter ? "oui" : "non") + ". Alertes produit référencé : " + (account.productAlerts ? "oui" : "non") + ".";
+  }); }
+  var logoutBtn = document.getElementById("account-logout");
+  if (logoutBtn) { logoutBtn.addEventListener("click", function () { localStorage.removeItem(SESSION_KEY); renderAccount(); }); }
+  var exportBtn = document.getElementById("account-export");
+  if (exportBtn) { exportBtn.addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify({ compte: read(ACCOUNT_KEY, null), favoris: favorites() }, null, 2)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "yumiane-mes-donnees.json"; a.click(); URL.revokeObjectURL(a.href);
+  }); }
+  var eraseBtn = document.getElementById("account-erase-data");
+  if (eraseBtn) { eraseBtn.addEventListener("click", function () {
+    if (!window.confirm("Effacer vos favoris, vos listes et vos choix sur cet appareil ?")) { return; }
+    localStorage.removeItem(FAVORITES_KEY); var account = read(ACCOUNT_KEY, null);
+    if (account) { account.newsletter = false; account.productAlerts = false; write(ACCOUNT_KEY, account); }
+    document.getElementById("account-danger-status").textContent = "Données locales effacées : favoris, listes et choix d’envoi."; renderAccount();
+  }); }
+  var deleteBtn = document.getElementById("account-delete");
+  if (deleteBtn) { deleteBtn.addEventListener("click", function () {
+    if (!window.confirm("Supprimer définitivement votre compte Yumiane sur cet appareil, avec vos favoris et vos données locales ?")) { return; }
+    localStorage.removeItem(ACCOUNT_KEY); localStorage.removeItem(SESSION_KEY); localStorage.removeItem(FAVORITES_KEY);
+    document.getElementById("account-danger-status").textContent = "Compte supprimé sur cet appareil. Pour une suppression côté Yumiane, écrivez à support@yumiane.com.";
+    renderAccount();
+  }); }
+  renderAccount();
+
+  var brandForm = document.getElementById("brand-form");
+  if (brandForm) { brandForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!brandForm.checkValidity()) { brandForm.reportValidity(); return; }
+    var lines = ["Proposition de marque Yumiane", ""];
+    new FormData(brandForm).forEach(function (value, key) { lines.push(key + " : " + value); });
+    var subject = encodeURIComponent("Proposition de marque Yumiane : " + brandForm.marque.value);
+    var body = encodeURIComponent(lines.join("\n"));
+    document.getElementById("brand-form-status").textContent = "Votre dossier est prêt : vérifiez l’e-mail dans votre messagerie avant de l’envoyer à contact@yumiane.com.";
+    window.location.href = "mailto:contact@yumiane.com?subject=" + subject + "&body=" + body;
+  }); }
+})();
