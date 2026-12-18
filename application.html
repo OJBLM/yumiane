@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-menu-lateral-droit" />
+  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-tous-produits-mobile" />
 </head>
  <body class="home-page menu-accueil accueil-page">
   <div class="meno-splash" id="splash" role="status" aria-live="polite">
@@ -67,7 +67,12 @@
       <img src="./logo-yumiane.svg" alt="" class="nav-logo" width="30" height="30" />
       <span>yumiane.com</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <div class="nav-products-mobile">
+      <a class="nav-products-link" href="marketplace.html">Tous les produits</a>
+      <button class="nav-toggle nav-products-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Afficher les catégories de produits">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
     <ul class="nav-links" id="nav-links">
       <li><a href="marketplace.html">Tous les produits</a></li>
       <li><a href="marketplace.html?rayon=produits-menstruels">Produits menstruels</a></li>
