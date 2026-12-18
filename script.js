@@ -210,6 +210,8 @@
       }
     };
     var rayon = new URLSearchParams(window.location.search).get("rayon");
+    var produitsHeroTous = document.querySelector(".produits-hero--tous");
+    if (rayon && produitsHeroTous) { produitsHeroTous.classList.remove("produits-hero--tous"); }
     var produitsHeroTitle = document.getElementById("produits-hero-title");
     var produitsHeroSubtitle = document.getElementById("produits-hero-subtitle");
     if (rayon === "produits-menstruels") {
