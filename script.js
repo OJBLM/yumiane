@@ -452,13 +452,81 @@
     write(FAVORITES_KEY, data);
     return data;
   }
-  function hash(text) {
-    if (window.crypto && crypto.subtle) {
-      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
-        return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  /* Mot de passe du compte local, 18 décembre 2026 : jamais gardé en
+     clair, jamais en simple encodage, jamais en hachage rapide.
+     Seule une empreinte PBKDF2-HMAC-SHA-256 calculée par WebCrypto
+     est enregistrée sur l'appareil, avec un sel aléatoire propre à
+     chaque compte et 600000 itérations. Anciens comptes : l'ancienne
+     empreinte SHA-256 sans sel ne sert qu'une seule fois, à vérifier
+     le mot de passe saisi à la connexion, puis elle est remplacée
+     aussitôt par PBKDF2 et effacée. L'ancien repli fondé sur la seule
+     longueur du mot de passe ne prouve rien : il est invalidé, la
+     personne recrée son compte sur le même appareil et ses favoris,
+     gardés à part, sont conservés. Sans WebCrypto, par exemple hors
+     connexion sécurisée, on refuse plutôt que de retomber sur un
+     procédé faible. Si un compte serveur arrive un jour, il reposera
+     sur un service d'authentification éprouvé, pas sur un système
+     maison, et les textes légaux seront mis à jour avant. */
+  var PBKDF2_ITERATIONS = 600000;
+  var PBKDF2_MAX_ITERATIONS = 2000000;
+  function webCryptoAvailable() {
+    return !!(window.crypto && crypto.subtle && crypto.getRandomValues && window.TextEncoder);
+  }
+  function bytesToHex(bytes) {
+    return Array.prototype.map.call(bytes, function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+  function hexToBytes(hex) {
+    if (typeof hex !== "string" || !hex.length || hex.length % 2 || !/^[0-9a-f]+$/i.test(hex)) { return null; }
+    var bytes = new Uint8Array(hex.length / 2);
+    for (var i = 0; i < bytes.length; i++) { bytes[i] = parseInt(hex.substr(i * 2, 2), 16); }
+    return bytes;
+  }
+  function constantTimeEqual(a, b) {
+    if (!a || !b || a.length !== b.length) { return false; }
+    var diff = 0;
+    for (var i = 0; i < a.length; i++) { diff |= a[i] ^ b[i]; }
+    return diff === 0;
+  }
+  function derivePbkdf2(password, saltBytes, iterations) {
+    return crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]).then(function (key) {
+      return crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: saltBytes, iterations: iterations }, key, 256);
+    }).then(function (bits) { return new Uint8Array(bits); });
+  }
+  function createPassVerifier(password) {
+    var salt = new Uint8Array(32);
+    crypto.getRandomValues(salt);
+    return derivePbkdf2(password, salt, PBKDF2_ITERATIONS).then(function (hashBytes) {
+      return { v: 2, algo: "PBKDF2-HMAC-SHA-256", iterations: PBKDF2_ITERATIONS, salt: bytesToHex(salt), hash: bytesToHex(hashBytes) };
+    });
+  }
+  function validPassVerifier(verifier) {
+    return !!(verifier && typeof verifier === "object" && verifier.v === 2 &&
+      verifier.algo === "PBKDF2-HMAC-SHA-256" &&
+      Number.isInteger(verifier.iterations) && verifier.iterations >= 1 &&
+      verifier.iterations <= PBKDF2_MAX_ITERATIONS &&
+      typeof verifier.salt === "string" && verifier.salt.length >= 32 && verifier.salt.length <= 128 &&
+      hexToBytes(verifier.salt) &&
+      typeof verifier.hash === "string" && verifier.hash.length === 64 && hexToBytes(verifier.hash));
+  }
+  function verifyPassword(account, password) {
+    if (validPassVerifier(account.passVerifier)) {
+      var verifier = account.passVerifier;
+      return derivePbkdf2(password, hexToBytes(verifier.salt), verifier.iterations).then(function (hashBytes) {
+        return { ok: constantTimeEqual(hashBytes, hexToBytes(verifier.hash)), needsUpgrade: verifier.iterations < PBKDF2_ITERATIONS };
       });
     }
-    return Promise.resolve("local-" + text.length);
+    if (typeof account.passHash === "string" && /^[0-9a-f]{64}$/.test(account.passHash)) {
+      /* Migration seulement : vérification unique de l'ancienne
+         empreinte, immédiatement suivie d'un remplacement PBKDF2
+         quand le mot de passe est le bon. */
+      return crypto.subtle.digest("SHA-256", new TextEncoder().encode(password)).then(function (buf) {
+        return { ok: constantTimeEqual(new Uint8Array(buf), hexToBytes(account.passHash)), needsUpgrade: true };
+      });
+    }
+    if (typeof account.passHash === "string" && account.passHash.indexOf("local-") === 0) {
+      return Promise.resolve({ ok: false, invalidLegacy: true });
+    }
+    return Promise.resolve({ ok: false, invalid: true });
   }
   var dialog = document.createElement("dialog");
   dialog.className = "auth-dialog";
@@ -476,7 +544,7 @@
     '<label class="account-check"><input type="checkbox" name="age15" required /> <span>J’ai 15 ans ou plus, ou j’ai l’accord d’un parent *</span></label>' +
     '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je note sur cet appareil mon souhait de recevoir la newsletter Yumiane (préférence locale, sans envoi : l’inscription réelle se fait par le formulaire Brevo séparé, avec confirmation par e-mail).</span></label>' +
     '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je note sur cet appareil mon souhait d’alertes sur les produits référencés et mes favoris (préférence locale : les alertes par e-mail ne sont pas actives et aucun e-mail n’est envoyé).</span></label>' +
-    '<p class="account-note">Compte uniquement sur cet appareil : le mot de passe sert seulement à l’ouvrir ici, il ne chiffre pas vos données et Yumiane ne peut pas le renvoyer. Les cases newsletter et alertes ci-dessus sont de simples préférences gardées sur cet appareil : elles ne sont transmises ni à Yumiane ni à Brevo et ne déclenchent aucun e-mail. Choisissez-en un que vous n’utilisez nulle part ailleurs. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
+    '<p class="account-note">Compte uniquement sur cet appareil : le mot de passe sert seulement à l’ouvrir ici, il n’est jamais enregistré en clair, seule une empreinte renforcée (PBKDF2, sel aléatoire propre à votre compte, 600 000 itérations) est gardée sur cet appareil, il ne chiffre pas vos données et Yumiane ne peut pas le renvoyer. Les cases newsletter et alertes ci-dessus sont de simples préférences gardées sur cet appareil : elles ne sont transmises ni à Yumiane ni à Brevo et ne déclenchent aucun e-mail. Choisissez-en un que vous n’utilisez nulle part ailleurs. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
     '<button class="btn" type="submit">Créer mon compte</button></form>' +
     '<form class="auth-form" id="auth-login-form" hidden>' +
     '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
@@ -500,21 +568,71 @@
   function authStatus(message) { dialog.querySelector("#auth-status").textContent = message; }
   dialog.querySelector("#auth-signup-form").addEventListener("submit", function (e) {
     e.preventDefault(); var f = e.target;
-    hash(f.password.value).then(function (passHash) {
-      write(ACCOUNT_KEY, { name: f.name.value.trim(), email: f.email.value.trim().toLowerCase(), passHash: passHash, newsletter: f.newsletter.checked, productAlerts: f.productAlerts.checked, createdAt: new Date().toISOString() });
-      write(SESSION_KEY, { email: f.email.value.trim().toLowerCase() });
+    if (!webCryptoAvailable()) { authStatus("Votre navigateur ne permet pas de sécuriser le mot de passe sur cet appareil. Ouvrez Yumiane en connexion sécurisée (https), puis réessayez."); return; }
+    var password = f.password.value;
+    var name = f.name.value.trim();
+    var email = f.email.value.trim().toLowerCase();
+    var newsletter = f.newsletter.checked;
+    var productAlerts = f.productAlerts.checked;
+    var submitBtn = f.querySelector('[type="submit"]');
+    f.password.value = "";
+    if (submitBtn) { submitBtn.disabled = true; }
+    authStatus("Sécurisation de votre mot de passe sur cet appareil, un instant...");
+    createPassVerifier(password).then(function (passVerifier) {
+      password = null;
+      write(ACCOUNT_KEY, { name: name, email: email, passVerifier: passVerifier, newsletter: newsletter, productAlerts: productAlerts, createdAt: new Date().toISOString() });
+      write(SESSION_KEY, { email: email });
       authStatus("Compte créé sur cet appareil. Bienvenue sur Yumiane."); renderAccount();
       setTimeout(function () { dialog.close(); }, 700);
-    });
+    }).catch(function () {
+      password = null;
+      authStatus("La création du compte a échoué sur cet appareil. Réessayez dans un navigateur à jour, en connexion sécurisée.");
+    }).then(function () { if (submitBtn) { submitBtn.disabled = false; } });
   });
   dialog.querySelector("#auth-login-form").addEventListener("submit", function (e) {
     e.preventDefault(); var f = e.target; var account = read(ACCOUNT_KEY, null);
     if (!account) { authStatus("Aucun compte sur cet appareil. Créez d’abord votre compte."); setTab("signup"); return; }
-    hash(f.password.value).then(function (passHash) {
-      if (account.email !== f.email.value.trim().toLowerCase() || account.passHash !== passHash) { authStatus("E-mail ou mot de passe incorrect."); return; }
+    if (account.email !== f.email.value.trim().toLowerCase()) { authStatus("E-mail ou mot de passe incorrect."); return; }
+    if (!webCryptoAvailable()) { authStatus("Votre navigateur ne permet pas de vérifier le mot de passe en sécurité sur cet appareil. Ouvrez Yumiane en connexion sécurisée (https), puis réessayez."); return; }
+    var password = f.password.value;
+    var submitBtn = f.querySelector('[type="submit"]');
+    f.password.value = "";
+    if (submitBtn) { submitBtn.disabled = true; }
+    authStatus("Vérification de votre mot de passe sur cet appareil, un instant...");
+    function finishLogin() {
+      password = null;
       write(SESSION_KEY, { email: account.email }); authStatus("Vous êtes connectée."); renderAccount();
       setTimeout(function () { dialog.close(); }, 500);
-    });
+    }
+    verifyPassword(account, password).then(function (result) {
+      if (result.invalidLegacy) {
+        password = null;
+        var signupForm = dialog.querySelector("#auth-signup-form");
+        if (signupForm) {
+          if (account.name) { signupForm.name.value = account.name; }
+          if (account.email) { signupForm.email.value = account.email; }
+        }
+        setTab("signup");
+        authStatus("Cet ancien compte utilisait une protection trop faible et ne peut plus être ouvert. Recréez votre compte sur cet appareil, avec le même e-mail si vous le souhaitez : vos favoris et vos listes, gardés à part, seront conservés.");
+        return null;
+      }
+      if (!result.ok) { password = null; authStatus("E-mail ou mot de passe incorrect."); return null; }
+      if (result.needsUpgrade || account.passHash) {
+        /* Migration : nouvelle empreinte PBKDF2 avec sel neuf, puis
+           effacement de toute ancienne empreinte du compte. */
+        return createPassVerifier(password).then(function (passVerifier) {
+          account.passVerifier = passVerifier;
+          delete account.passHash;
+          write(ACCOUNT_KEY, account);
+          finishLogin();
+        });
+      }
+      finishLogin();
+      return null;
+    }).catch(function () {
+      password = null;
+      authStatus("La vérification a échoué sur cet appareil. Réessayez dans un navigateur à jour, en connexion sécurisée.");
+    }).then(function () { if (submitBtn) { submitBtn.disabled = false; } });
   });
 
   /* Favoris depuis les cartes produits */
@@ -700,7 +818,18 @@
   if (logoutBtn) { logoutBtn.addEventListener("click", function () { localStorage.removeItem(SESSION_KEY); renderAccount(); }); }
   var exportBtn = document.getElementById("account-export");
   if (exportBtn) { exportBtn.addEventListener("click", function () {
-    var blob = new Blob([JSON.stringify({ compte: read(ACCOUNT_KEY, null), favoris: favorites() }, null, 2)], { type: "application/json" });
+    /* Export sans l'empreinte du mot de passe : elle ne sert qu'à
+       ouvrir le compte sur cet appareil et n'a rien à faire dans un
+       fichier que l'on peut partager ou perdre. */
+    var accountExport = read(ACCOUNT_KEY, null);
+    if (accountExport && typeof accountExport === "object") {
+      var cleanAccount = {};
+      Object.keys(accountExport).forEach(function (key) {
+        if (key !== "passHash" && key !== "passVerifier") { cleanAccount[key] = accountExport[key]; }
+      });
+      accountExport = cleanAccount;
+    }
+    var blob = new Blob([JSON.stringify({ compte: accountExport, favoris: favorites() }, null, 2)], { type: "application/json" });
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "yumiane-mes-donnees.json"; a.click(); URL.revokeObjectURL(a.href);
   }); }
   var eraseBtn = document.getElementById("account-erase-data");
