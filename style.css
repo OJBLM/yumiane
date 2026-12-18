@@ -6616,3 +6616,48 @@ body.menu-accueil > header.page-hero.has-photo.legal-hero .btn:focus-visible {
     background-position: center, center, 50% 50% !important;
   }
 }
+
+
+/* ===== Yumiane 18 decembre 2026 : degrade voile commun tous headers sauf application et preinscription =====
+   Demande d'Oriane apres le header blog rouge : mettre le meme degrade
+   en voile sur tous les headers, sauf application.html et
+   preinscription.html, dont les couleurs violettes sont parfaites et
+   restent donc intactes, sans ce bloc et sans nouvelle version CSS.
+   Le voile commun se pose en ::after, au-dessus de la photo portee
+   par ::before ou par le fond, mais sous les textes, avec
+   pointer-events none pour ne bloquer aucun clic, aucun bouton,
+   aucune case et aucun lien. Cadrages ordinateur et telephone,
+   photos, titres et contenus restent inchanges. Regle fond fonce :
+   titre et descriptif en blanc, petit titre et guillemets en rose vif
+   #FF407F et #FF2E88, boutons en fond rose vif #FF2E88 avec texte
+   blanc et survol #FF1577, deja appliquee dans les blocs de chaque
+   header et rappelee ici pour les headers touches. Selecteurs exacts
+   du HTML : accueil, annuaire-hero, produits-hero, blog-page-hero,
+   tests-quiz-page, mon-histoire, contact-hero, legal-hero,
+   article-hero--dore. Application et preinscription exclues :
+   application-page-hero et preinscription-hero absents de ce bloc. */
+#accueil.site-header.hero.hero--hinge::after,
+.page-hero.has-photo.annuaire-hero::after,
+body.marketplace-page .page-hero.has-photo.produits-hero::after,
+body.blog-index-page .blog-page-hero.page-hero--editorial.has-photo::after,
+body.tout-savoir-page.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-photo::after,
+#mon-histoire.site-header.hero.hero--hinge::after,
+body.contact-page .contact-hero::after,
+body.menu-accueil > header.page-hero.has-photo.legal-hero::after,
+.site-header.hero.hero--hinge.page-hero--editorial.has-photo.article-hero--dore::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to top, rgba(17,24,39,0.34) 0%, rgba(17,24,39,0.12) 44%, rgba(17,24,39,0) 70%),
+    linear-gradient(95deg, rgba(17,24,39,0.26) 0%, rgba(17,24,39,0.10) 52%, rgba(17,24,39,0.16) 100%);
+}
+body.contact-page .contact-hero {
+  position: relative;
+}
+body.contact-page .contact-hero > * {
+  position: relative;
+  z-index: 1;
+}
