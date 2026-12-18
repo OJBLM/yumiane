@@ -581,3 +581,148 @@
     window.location.href = "mailto:contact@yumiane.com?subject=" + subject + "&body=" + body;
   }); }
 })();
+
+/* ===== Pop-up cookies Yumiane : aucun traceur non essentiel avant choix =====
+   Tout accepter, Tout refuser et Personnaliser au même niveau.
+   Le choix est gardé 6 mois dans le stockage local, traceur strictement
+   nécessaire. Aucun outil d'audience, de publicité ou de contenu tiers
+   n'est chargé par ce bloc : les futurs outils devront vérifier
+   window.YumianeCookies.get() avant tout dépôt. */
+(function () {
+  "use strict";
+  var KEY = "yumiane_cookie_consent_v1";
+  var VERSION = 1;
+  var MAX_AGE = 6 * 30 * 24 * 60 * 60 * 1000;
+
+  function readChoice() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) { return null; }
+      var data = JSON.parse(raw);
+      if (!data || data.version !== VERSION || !data.date) { return null; }
+      if (Date.now() - new Date(data.date).getTime() > MAX_AGE) { return null; }
+      return data;
+    } catch (e) { return null; }
+  }
+  function saveChoice(choices) {
+    var data = {
+      version: VERSION,
+      date: new Date().toISOString(),
+      essentiels: true,
+      audience: !!choices.audience,
+      affiliation: !!choices.affiliation,
+      tiers: !!choices.tiers
+    };
+    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("yumiane:consent", { detail: data }));
+    return data;
+  }
+
+
+  /* Styles du pop-up cookies, injectés par le script pour couvrir aussi
+     les pages sans style.css, comme resultat-profil-a.html. */
+  var style = document.createElement("style");
+  style.textContent =
+    ".cookie-overlay{position:fixed;inset:0;z-index:10000;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;padding:1rem;overflow-y:auto}" +
+    ".cookie-popup{background:#FFFFFF;color:#111827;border-radius:1.5rem;max-width:620px;width:100%;padding:clamp(1.4rem,4vw,2.2rem);box-shadow:0 24px 60px rgba(17,24,39,.35);font-family:Nunito,system-ui,sans-serif;max-height:calc(100vh - 2rem);overflow-y:auto}" +
+    ".cookie-kicker{color:#D6006D;font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin:0 0 .4rem}" +
+    ".cookie-popup h2{margin:0 0 .8rem;font-size:clamp(1.5rem,4vw,2rem);line-height:1.15;color:#111827}" +
+    ".cookie-popup p{line-height:1.55;margin:.6rem 0}" +
+    ".cookie-popup a{color:#D6006D;font-weight:800}" +
+    ".cookie-settings{display:grid;gap:.7rem;margin:1rem 0}" +
+    ".cookie-row{display:flex;justify-content:space-between;gap:1rem;align-items:flex-start;border:1px solid #E5E7EB;border-radius:1rem;padding:.9rem 1rem;background:#F8FAFC;cursor:pointer}" +
+    ".cookie-row small{display:block;color:#64748B;line-height:1.45;margin-top:.25rem}" +
+    ".cookie-row input{width:1.4rem;height:1.4rem;flex:0 0 auto;accent-color:#FF2E88;margin-top:.2rem}" +
+    ".cookie-actions{display:grid;gap:.6rem;margin-top:1.1rem}" +
+    ".cookie-btn{width:100%;padding:.95rem 1rem;border-radius:999px;border:2px solid #111827;background:#FFFFFF;color:#111827;font-weight:900;font-size:1rem;cursor:pointer;font-family:inherit}" +
+    ".cookie-btn:hover,.cookie-btn:focus-visible{outline:3px solid #FFE4F1;outline-offset:2px}" +
+    ".cookie-btn--accept{background:#FF2E88;border-color:#FF2E88;color:#FFFFFF}" +
+    ".cookie-btn--accept:hover{background:#FF1577}" +
+    ".cookie-note{color:#64748B;font-size:.88rem;text-align:center}" +
+    ".footer-cookie-btn{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}" +
+    "@media (min-width:640px){.cookie-actions{grid-template-columns:1fr 1fr 1fr}.cookie-btn--accept[data-cookie-action=save]{grid-column:1/-1}}";
+  document.head.appendChild(style);
+
+  var overlay = null;
+  function close() {
+    if (overlay) { overlay.remove(); overlay = null; }
+    document.removeEventListener("keydown", onKey);
+  }
+  function onKey(e) {
+    if (e.key === "Escape" && readChoice()) { close(); }
+  }
+
+  function open(personalize) {
+    close();
+    var current = readChoice() || { audience: false, affiliation: false, tiers: false };
+    overlay = document.createElement("div");
+    overlay.className = "cookie-overlay";
+    overlay.innerHTML =
+      '<div class="cookie-popup" role="dialog" aria-modal="true" aria-labelledby="cookie-title">' +
+        '<p class="cookie-kicker">Yumiane trie, vous décidez</p>' +
+        '<h2 id="cookie-title">Nous respectons votre vie privée</h2>' +
+        '<p>Yumiane utilise des traceurs strictement nécessaires au fonctionnement du site, par exemple pour mémoriser ce choix, votre compte local et vos favoris. Aucun cookie de mesure d’audience, de publicité ou de contenu tiers n’est déposé avant votre accord. Aujourd’hui, aucun outil de ce type n’est installé sur Yumiane.</p>' +
+        '<p>Vous pouvez tout accepter, tout refuser ou personnaliser, avec la même simplicité. Refuser ne bloque pas le site. Détail dans la <a href="confidentialite.html">politique de confidentialité</a> et les <a href="cgu.html">CGU</a>.</p>' +
+        '<div class="cookie-settings" hidden>' +
+          '<label class="cookie-row"><span><strong>Strictement nécessaires</strong><small>Choix cookies, compte local, favoris, session de résultat. Toujours actifs, car le site ne peut pas fonctionner sans eux.</small></span><input type="checkbox" checked disabled aria-label="Strictement nécessaires, toujours actifs" /></label>' +
+          '<label class="cookie-row"><span><strong>Mesure d’audience</strong><small>Comprendre quelles pages sont consultées pour améliorer Yumiane. Aucun outil installé à ce jour.</small></span><input type="checkbox" data-cookie-choice="audience" /></label>' +
+          '<label class="cookie-row"><span><strong>Affiliation et publicité</strong><small>Attribuer un achat à un lien partenaire. Aucun cookie publicitaire déposé par Yumiane à ce jour.</small></span><input type="checkbox" data-cookie-choice="affiliation" /></label>' +
+          '<label class="cookie-row"><span><strong>Contenus et réseaux tiers</strong><small>Vidéos, cartes ou boutons de partage tiers. Rien de ce type n’est chargé avant votre accord.</small></span><input type="checkbox" data-cookie-choice="tiers" /></label>' +
+        '</div>' +
+        '<div class="cookie-actions">' +
+          '<button type="button" class="cookie-btn cookie-btn--accept" data-cookie-action="accept">Tout accepter</button>' +
+          '<button type="button" class="cookie-btn" data-cookie-action="refuse">Tout refuser</button>' +
+          '<button type="button" class="cookie-btn" data-cookie-action="personalize">Personnaliser</button>' +
+          '<button type="button" class="cookie-btn cookie-btn--accept" data-cookie-action="save" hidden>Enregistrer mes choix</button>' +
+        '</div>' +
+        '<p class="cookie-note">Votre choix est gardé 6 mois sur cet appareil. Vous pourrez le changer à tout moment par le lien Cookies en bas de chaque page.</p>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    document.addEventListener("keydown", onKey);
+
+    var settings = overlay.querySelector(".cookie-settings");
+    var saveBtn = overlay.querySelector('[data-cookie-action="save"]');
+    var personalizeBtn = overlay.querySelector('[data-cookie-action="personalize"]');
+    ["audience", "affiliation", "tiers"].forEach(function (name) {
+      overlay.querySelector('[data-cookie-choice="' + name + '"]').checked = !!current[name];
+    });
+    function showSettings() {
+      settings.hidden = false;
+      saveBtn.hidden = false;
+      personalizeBtn.hidden = true;
+    }
+    if (personalize) { showSettings(); }
+
+    overlay.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-cookie-action]");
+      if (!btn) { return; }
+      var action = btn.getAttribute("data-cookie-action");
+      if (action === "accept") { saveChoice({ audience: true, affiliation: true, tiers: true }); close(); }
+      if (action === "refuse") { saveChoice({ audience: false, affiliation: false, tiers: false }); close(); }
+      if (action === "personalize") { showSettings(); }
+      if (action === "save") {
+        saveChoice({
+          audience: overlay.querySelector('[data-cookie-choice="audience"]').checked,
+          affiliation: overlay.querySelector('[data-cookie-choice="affiliation"]').checked,
+          tiers: overlay.querySelector('[data-cookie-choice="tiers"]').checked
+        });
+        close();
+      }
+    });
+    var first = overlay.querySelector('[data-cookie-action="accept"]');
+    if (first) { first.focus(); }
+  }
+
+  window.YumianeCookies = {
+    get: readChoice,
+    open: function () { open(true); },
+    reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} open(false); }
+  };
+
+  document.addEventListener("click", function (e) {
+    var trigger = e.target.closest("[data-cookie-settings]");
+    if (trigger) { e.preventDefault(); open(true); }
+  });
+
+  if (!readChoice()) { open(false); }
+})();

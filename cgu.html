@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Conditions générales d’utilisation : Yumiane</title>
+  <meta name="description" content="Conditions générales d’utilisation de Yumiane : comparateur, compte, favoris, témoignages, affiliation, santé et responsabilités." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" type="image/svg+xml" href="./favicon-yumiane-v3.svg" />
+  <link rel="alternate icon" href="./favicon-yumiane-v3.svg" />
+  <link rel="apple-touch-icon" href="./favicon-yumiane-v3.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-cookies-cgu" />
+</head>
+<body class="home-page menu-accueil">
+  <div class="meno-splash" id="splash" role="status" aria-live="polite">
+    <div class="meno-splash__bg" aria-hidden="true"></div>
+    <div class="meno-splash__veil" aria-hidden="true"></div>
+    <div class="meno-splash__inner">
+      <img src="./logo-yumiane.svg" alt="" class="meno-splash__mark" width="132" height="132" />
+      <div class="meno-splash__bar" aria-hidden="true"><span></span></div>
+      <p class="meno-splash__hint">Yumiane le comparateur…</p>
+    </div>
+  </div>
+  <noscript><style>.meno-splash{display:none}</style></noscript>
+  <script>
+    (function () {
+      var splash = document.getElementById("splash");
+      if (!splash) return;
+      var startedAt = Date.now();
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var minHold = reduced ? 700 : 2400;
+      var maxWait = 3200;
+      function hideSplash() {
+        if (!splash || splash.dataset.closing) return;
+        splash.dataset.closing = "1";
+        splash.classList.add("meno-splash--out");
+        setTimeout(function () {
+          if (splash && splash.parentNode) splash.remove();
+        }, 500);
+      }
+      var ready = Promise.race([
+        new Promise(function (resolve) {
+          if (document.readyState === "complete") resolve();
+          else window.addEventListener("load", resolve, { once: true });
+        }),
+        new Promise(function (resolve) {
+          setTimeout(resolve, maxWait);
+        })
+      ]);
+      ready.then(function () {
+        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
+        setTimeout(hideSplash, remaining);
+      });
+    })();
+  </script>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <nav class="main-nav" aria-label="Navigation principale">
+    <a href="index.html" class="nav-brand">
+      <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="nav-logo" width="30" height="30" />
+      <span>yumiane.com</span>
+    </a>
+    <div class="nav-products-mobile">
+      <a class="nav-products-link" href="marketplace.html">Tous les produits</a>
+      <button class="nav-toggle nav-products-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Afficher les catégories de produits">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="marketplace.html">Tous les produits</a></li>
+      <li><a href="marketplace.html?rayon=produits-menstruels">Produits menstruels</a></li>
+      <li><a href="marketplace.html?rayon=beaute-bien-etre">Beauté &amp; bien-être</a></li>
+      <li><a href="marketplace.html?rayon=lingeries-vetements-confort">Mode &amp; confort</a></li>
+      <li><a href="marketplace.html?rayon=accessoires-therapeutiques-connectes">Accessoires &amp; connectés</a></li>
+      <li><a href="marketplace.html?rayon=literie-mobilier-confort">Mobilier confort &amp; intérieur</a></li>
+      <li><a href="marketplace.html?rayon=accessoires-electromenager-vie-facile">Electroménager</a></li>
+      <li><a href="marketplace.html?rayon=app-sante">Applications</a></li>
+    </ul>
+      <div class="nav-tools">
+      <div class="nav-tool">
+        <button class="nav-icon-btn" type="button" aria-label="Rechercher" aria-expanded="false" aria-controls="nav-search-panel" data-nav-panel-btn="nav-search-panel">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+        <div class="nav-panel nav-panel--search" id="nav-search-panel" hidden>
+          <form class="nav-search-form" role="search">
+            <label class="nav-panel__label" for="nav-search-input">Rechercher sur Yumiane</label>
+            <input id="nav-search-input" type="search" placeholder="Application, produit, ménopause…" autocomplete="off" />
+          </form>
+          <ul class="nav-panel__links nav-search-results">
+            <li data-search="produits comparateur applications prix rayons"><a href="marketplace.html">Produits et applications</a></li>
+            <li data-search="accessoires therapeutiques connectes electroniques reeducation perinee electrostimulation apres accouchement postpartum"><a href="marketplace.html?rayon=reeducation-perinee-electrostimulation">Rééducation du périnée, électrostimulation</a></li>
+            <li data-search="accessoires therapeutiques connectes electroniques sexostimulation ethique therapeutique sextoys plaisir sexualite apres accouchement douleurs pelviennes consentement hygiene materiaux surs"><a href="marketplace.html?rayon=sexostimulation-ethique">Sexostimulation éthique thérapeutique</a></li>
+            <li data-search="complements alimentaires sains collagene vitamine d composition dosage origine transparence allegations autorisees interactions contre indications avis professionnel"><a href="marketplace.html?rayon=complements-alimentaires-sains">Compléments alimentaires sains</a></li>
+            <li data-search="tout savoir tests quiz hormones cycle"><a href="tout-savoir.html">Tests &amp; Quiz</a></li>
+            <li data-search="annuaire medecin allies numeros utiles"><a href="annuaire.html">Annuaire d’alliés</a></li>
+            <li data-search="blog articles hormones sucre cuisses types femmes"><a href="blog.html">Blog</a></li>
+            <li data-search="application Meno mon cycle assistant"><a href="application.html">L’application Meno mon cycle</a></li>
+            <li data-search="mon histoire temoignage oriane"><a href="mon-histoire.html">Mon histoire</a></li>
+            <li data-search="preinscription inscription compte gratuit"><a href="preinscription.html">Préinscription gratuite</a></li>
+            <li data-search="temoignages temoignage histoire vecu voix femmes"><a href="temoignages.html">Témoignages</a></li>
+            <li data-search="mon compte favoris listes partager parametres donnees"><a href="mon-compte.html">Mon compte et mes favoris</a></li>
+            <li data-search="proposer marque entreprise produit reference formulaire"><a href="proposer-marque.html">Proposer sa marque</a></li>
+          </ul>
+          <p class="nav-search-empty" hidden>Aucun résultat, essayez « comparateur » ou « hormones ».</p>
+        </div>
+      </div>
+      <div class="nav-tool">
+        <button class="nav-icon-btn" type="button" aria-label="Compte client" aria-expanded="false" aria-controls="nav-account-panel" data-nav-panel-btn="nav-account-panel">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.4 4.1-5 7.5-5s6.1 1.6 7.5 5"/></svg>
+        </button>
+        <div class="nav-panel" id="nav-account-panel" hidden>
+          <p class="nav-panel__label">Mon compte</p>
+          <ul class="nav-panel__links">
+            <li><button class="nav-account-action" type="button" data-auth-open="signup">S’inscrire</button></li>
+            <li><button class="nav-account-action" type="button" data-auth-open="login">Se connecter</button></li>
+            <li><a href="mon-compte.html">Mes favoris</a></li>
+            <li><a href="mon-compte.html#parametres-donnees">Paramètres et données</a></li>
+            <li><a href="preinscription.html">Préinscription gratuite</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="nav-tool">
+        <button class="nav-icon-btn nav-icon-btn--menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu-panel" data-nav-panel-btn="nav-menu-panel">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="nav-panel" id="nav-menu-panel" hidden>
+          <p class="nav-panel__label">Menu</p>
+          <ul class="nav-panel__links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="marketplace.html">Produits</a></li>
+            <li><a href="tout-savoir.html">Tests &amp; Quiz</a></li>
+            <li><a href="annuaire.html">Annuaire</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="mon-histoire.html">Mon histoire</a></li>
+            <li><a href="application.html">L’application</a></li>
+            <li><a href="preinscription.html">Préinscription gratuite</a></li>
+            <li><a href="temoignages.html">Témoignages</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero has-photo legal-hero"><h1 class="title-brute">Conditions générales d’utilisation</h1><p>Les règles du jeu de Yumiane, en phrases claires.</p></header>
+
+  <main class="container" id="contenu">
+    <section class="card">
+      <p><em>Dernière mise à jour : 18 décembre 2026.</em></p>
+      <h2>1. Objet</h2>
+      <p>Les présentes conditions générales d’utilisation, dites CGU, encadrent l’accès et l’utilisation du site <strong>yumiane.com</strong>, édité par Oriane Jasmin Laroche. Yumiane est un comparateur et un espace d’information dédié aux solutions, produits et applications pour les femmes : sélection par critères, blog, tests et quiz, annuaire, témoignages et présentation de l’application Meno mon cycle en préparation.</p>
+      <p>En naviguant sur le site, vous acceptez les présentes CGU. Si vous ne les acceptez pas, vous pouvez quitter le site à tout moment. Les informations sur l’éditrice et l’hébergement figurent dans les <a href="mentions-legales.html">mentions légales</a>. Le traitement de vos données est décrit dans la <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+      <h2>2. Accès au site</h2>
+      <p>L’accès au site est gratuit, hors coûts de connexion à internet à votre charge. Yumiane peut interrompre, modifier ou faire évoluer tout ou partie du site, notamment pour maintenance, sans préavis ni indemnité. Aucune vente n’est réalisée directement sur Yumiane à ce jour : si une offre payante est proposée un jour, des conditions générales de vente distinctes seront présentées avant tout paiement.</p>
+
+      <h2>3. Informations, comparateur et liens d’affiliation</h2>
+      <p>Yumiane trie et présente des solutions selon des critères éditoriaux : composition, usage, prix indicatifs, avis, limites et points de vigilance. Les prix, disponibilités, compositions et conditions des produits et applications peuvent changer chez les marchands et éditeurs tiers : vérifiez toujours ces informations sur leur page avant de décider ou d’acheter.</p>
+      <p>Certains liens peuvent être des liens d’affiliation : Yumiane peut alors percevoir une commission, sans surcoût pour vous, lorsqu’ils sont signalés comme tels à proximité du lien ou de la sélection. Cette rémunération éventuelle ne doit pas modifier les critères de tri affichés. Yumiane n’est ni vendeuse, ni fabricante, ni éditrice des produits et applications tiers présentés, sauf mention contraire explicite.</p>
+
+      <h2>4. Santé : information, pas diagnostic</h2>
+      <p>Les contenus, tests, quiz, pistes et témoignages de Yumiane ont une visée informative et de partage d’expériences. Ils ne constituent ni un avis médical, ni un diagnostic, ni une prescription, et ne remplacent pas une consultation avec un professionnel de santé. Les résultats de tests décrivent des profils de fonctionnement et des pistes à explorer, jamais des causes de maladie.</p>
+      <p>En cas de douleur intense, de fièvre, de saignement important ou de symptôme inquiétant, contactez un professionnel de santé ou appelez le 15. En cas d’urgence vitale, appelez le 15 ou le 112.</p>
+
+      <h2>5. Compte, favoris et listes</h2>
+      <p>La fonction Mon compte permet, à ce stade, de créer un compte local sur votre appareil, de conserver des favoris et des listes, de les partager par lien et d’enregistrer vos choix de newsletter et d’alertes. Tant qu’un serveur de compte n’est pas annoncé sur le site, ces informations restent stockées dans votre navigateur : elles peuvent disparaître si vous effacez les données du navigateur ou changez d’appareil.</p>
+      <p>Choisissez un mot de passe que vous n’utilisez pas ailleurs. Vous êtes responsable de l’usage fait depuis votre appareil. Un lien de partage de liste contient les éléments de la liste partagée : ne le transmettez qu’aux personnes de votre choix. Vous pouvez exporter, effacer vos données locales et supprimer votre compte local depuis la page Mon compte.</p>
+
+      <h2>6. Préinscription, newsletter et alertes</h2>
+      <p>La préinscription, la newsletter et les alertes sur un produit référencé reposent sur votre consentement, recueilli par des cases séparées et jamais pré-cochées, avec confirmation par e-mail lorsque le double opt-in est activé. Vous pouvez vous désinscrire à tout moment par le lien présent dans chaque e-mail ou en écrivant à <a href="mailto:support@yumiane.com">support@yumiane.com</a>.</p>
+
+      <h2>7. Témoignages et contenus que vous envoyez</h2>
+      <p>En envoyant un témoignage, un retour produit ou un message via le formulaire Je veux témoigner, vous garantissez que vos propos sont sincères, que vous disposez des droits sur les textes et images transmis et qu’ils ne portent pas atteinte aux droits de tiers. Rien n’est publié sans votre accord explicite et séparé. Vous pouvez demander la modification ou le retrait d’un témoignage publié à tout moment via <a href="mailto:contact@yumiane.com">contact@yumiane.com</a>.</p>
+      <p>Les marques qui proposent un produit via la page Proposer sa marque garantissent l’exactitude des informations fournies, notamment prix, composition, sécurité, allégations et conditions d’affiliation, et s’engagent à signaler tout changement.</p>
+
+      <h2>8. Usages interdits</h2>
+      <p>Il est interdit d’utiliser le site pour diffuser des contenus illicites, trompeurs, diffamatoires ou portant atteinte à la vie privée, d’usurper l’identité d’une autre personne, de tenter d’accéder sans autorisation aux systèmes du site ou de ses prestataires, de perturber son fonctionnement, ou d’extraire massivement ses contenus et sa base de fiches sans autorisation écrite préalable.</p>
+
+      <h2>9. Propriété intellectuelle</h2>
+      <p>Les textes, visuels, logos, identité graphique, structure, critères et fiches du site sont protégés par le droit d’auteur et, le cas échéant, le droit des marques. Toute reproduction, représentation ou réutilisation, même partielle, sans autorisation préalable est interdite, hors usage privé et citation courte avec mention de la source et lien vers la page d’origine. Les marques, produits et applications de tiers restent la propriété de leurs titulaires respectifs.</p>
+
+      <h2>10. Sites et services tiers</h2>
+      <p>Le site contient des liens vers des sites tiers, marchands, applications, annuaires et services de santé. Yumiane ne contrôle ni leur contenu, ni leurs prix, ni leurs pratiques en matière de données personnelles. Leur consultation et tout achat chez eux relèvent de leurs propres conditions.</p>
+
+      <h2>11. Responsabilité</h2>
+      <p>Yumiane s’efforce de fournir des informations exactes, sourcées et datées lorsque c’est possible, sans garantie d’exhaustivité ni d’actualité permanente. Les décisions que vous prenez à partir des informations du site restent les vôtres. Yumiane ne saurait être tenue responsable d’un dommage résultant d’une information tierce erronée, d’un produit acheté chez un tiers ou d’une indisponibilité du site, dans les limites prévues par la loi. Si vous repérez une erreur, signalez-la à <a href="mailto:support@yumiane.com">support@yumiane.com</a> : elle sera examinée et corrigée si elle est avérée.</p>
+
+      <h2>12. Données personnelles et cookies</h2>
+      <p>Le traitement de vos données personnelles est décrit dans la <a href="confidentialite.html">politique de confidentialité</a>, qui détaille aussi les cookies et traceurs. Aucun cookie non essentiel n’est déposé avant votre choix dans le pop-up cookies. Vous pouvez modifier votre choix à tout moment par le lien Cookies en bas de chaque page.</p>
+
+      <h2>13. Modification des CGU</h2>
+      <p>Les présentes CGU peuvent évoluer avec le site, par exemple au lancement de l’application, d’un compte serveur ou d’une offre payante. La date de mise à jour figure en haut de page. La version applicable est celle en ligne lors de votre visite.</p>
+
+      <h2>14. Droit applicable et contact</h2>
+      <p>Les présentes CGU sont soumises au droit français. En cas de difficulté, écrivez d’abord à <a href="mailto:support@yumiane.com">support@yumiane.com</a> pour chercher une solution amiable. À défaut, les tribunaux français compétents pourront être saisis, dans le respect des règles de compétence applicables aux consommatrices et consommateurs.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="footer-logo" width="30" height="30" />
+    <p>Yumiane : Espace informatif, préinscription gratuite, application, tout savoir, blog, produits et annuaire.</p>
+    <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookies</button></p>
+  </footer>
+  <script src="./script.js?v=yumiane-20261218-cookies-cgu" defer></script>
+</body>
+</html>
