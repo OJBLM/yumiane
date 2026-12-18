@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@800;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-temoignages" />
+  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-compte-favoris-marque" />
   <style>
     /* ===== Article hormones : photo hero encre violette entière, sans recadrage ===== */
     .page-hero--editorial.has-photo::before {
@@ -175,6 +175,8 @@
             <li data-search="mon histoire temoignage oriane"><a href="mon-histoire.html">Mon histoire</a></li>
             <li data-search="preinscription inscription compte gratuit"><a href="preinscription.html">Préinscription gratuite</a></li>
             <li data-search="temoignages temoignage histoire vecu voix femmes"><a href="temoignages.html">Témoignages</a></li>
+            <li data-search="mon compte favoris listes partager parametres donnees"><a href="mon-compte.html">Mon compte et mes favoris</a></li>
+            <li data-search="proposer marque entreprise produit reference formulaire"><a href="proposer-marque.html">Proposer sa marque</a></li>
           </ul>
           <p class="nav-search-empty" hidden>Aucun résultat, essayez « comparateur » ou « hormones ».</p>
         </div>
@@ -186,9 +188,10 @@
         <div class="nav-panel" id="nav-account-panel" hidden>
           <p class="nav-panel__label">Mon compte</p>
           <ul class="nav-panel__links">
-            <li><a href="preinscription.html">S’inscrire</a></li>
-            <li><a href="preinscription.html">Se connecter</a></li>
-            <li><a href="preinscription.html#signup-form">Paramètres</a></li>
+            <li><button class="nav-account-action" type="button" data-auth-open="signup">S’inscrire</button></li>
+            <li><button class="nav-account-action" type="button" data-auth-open="login">Se connecter</button></li>
+            <li><a href="mon-compte.html">Mes favoris</a></li>
+            <li><a href="mon-compte.html#parametres-donnees">Paramètres et données</a></li>
             <li><a href="preinscription.html">Préinscription gratuite</a></li>
           </ul>
         </div>
@@ -685,6 +688,6 @@
     <p>Yumiane : espace informatif, préinscription gratuite, application, tout savoir, blog, produits et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
   </footer>
-  <script src="./script.js?v=yumiane-20261217-navtools" defer></script>
+  <script src="./script.js?v=yumiane-20261218-compte-favoris-marque" defer></script>
 </body>
 </html>
