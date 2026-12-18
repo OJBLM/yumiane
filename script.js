@@ -733,3 +733,24 @@
 
   if (!readChoice()) { open(false); }
 })();
+
+/* Liens affiliés : mention et attributs imposés (point 6, transparence).
+   Tout lien marqué data-affiliate ou class="lien-affilie" reçoit
+   rel="sponsored nofollow noopener" et la mention visible « Lien affilié ». */
+(function () {
+  function markAffiliateLinks(scope) {
+    (scope || document).querySelectorAll('a[data-affiliate], a.lien-affilie').forEach(function (a) {
+      a.setAttribute('rel', 'sponsored nofollow noopener');
+      if (!a.getAttribute('target')) a.setAttribute('target', '_blank');
+      if (!a.querySelector('.lien-affilie__mention')) {
+        var tag = document.createElement('span');
+        tag.className = 'lien-affilie__mention';
+        tag.textContent = ' Lien affilié';
+        a.appendChild(tag);
+      }
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { markAffiliateLinks(document); });
+  } else { markAffiliateLinks(document); }
+})();
