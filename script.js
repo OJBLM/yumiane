@@ -593,9 +593,25 @@
 /* ===== Pop-up cookies Yumiane : aucun traceur non essentiel avant choix =====
    Tout accepter, Tout refuser et Personnaliser au même niveau.
    Le choix est gardé 6 mois dans le stockage local, traceur strictement
-   nécessaire. Aucun outil d'audience, de publicité ou de contenu tiers
-   n'est chargé par ce bloc : les futurs outils devront vérifier
-   window.YumianeCookies.get() avant tout dépôt. */
+   nécessaire. Choix assumé le 18 décembre 2026 : le bandeau est gardé
+   pour l'avenir, car une mesure d'audience est prévue, alors qu'aucun
+   outil non essentiel n'est installé à ce jour. Tout accepter ne
+   déclenche donc rien aujourd'hui : il enregistre seulement l'accord.
+   Le bandeau pilote vraiment les futurs outils, de deux façons.
+   1. Tout futur outil s'enregistre avec
+      window.YumianeCookies.register(categorie, fonction), categorie
+      valant audience, affiliation ou tiers. La fonction ne s'exécute
+      que si l'accord de cette catégorie est donné, jamais avant, et
+      une seule fois. Si l'accord est retiré, l'outil déjà chargé ne
+      peut pas être déchargé de la page, mais il reçoit l'événement
+      yumiane:consent et doit cesser tout dépôt, et il ne se chargera
+      plus aux visites suivantes.
+   2. Tout contenu tiers en attente porte data-consent-category et
+      data-consent-src : son adresse n'est posée qu'après accord de sa
+      catégorie, et elle est retirée si l'accord est retiré.
+   Quand un premier outil ou une nouvelle finalité arrivera, augmenter
+   VERSION ci-dessous : l'ancien choix devient invalide et le
+   consentement est redemandé avant tout chargement. */
 (function () {
   "use strict";
   var KEY = "yumiane_cookie_consent_v1";
@@ -623,7 +639,43 @@
     };
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {}
     document.dispatchEvent(new CustomEvent("yumiane:consent", { detail: data }));
+    applyConsent(data);
     return data;
+  }
+
+  /* Pilotage des futurs outils : rien ne se charge avant l'accord de
+     sa catégorie, et le retrait bloque les chargements suivants. */
+  var CATEGORIES = ["audience", "affiliation", "tiers"];
+  var pendingTools = { audience: [], affiliation: [], tiers: [] };
+  function hasConsent(category) {
+    var choice = readChoice();
+    return !!(choice && choice[category]);
+  }
+  function runTool(tool) {
+    if (tool.done) { return; }
+    tool.done = true;
+    try { tool.load(); } catch (e) {}
+  }
+  function applyConsent(choice) {
+    if (!choice) { return; }
+    CATEGORIES.forEach(function (category) {
+      if (choice[category]) {
+        pendingTools[category].forEach(runTool);
+      }
+      document.querySelectorAll('[data-consent-category="' + category + '"][data-consent-src]').forEach(function (el) {
+        if (choice[category]) {
+          if (!el.getAttribute("src")) { el.setAttribute("src", el.getAttribute("data-consent-src")); }
+        } else if (el.getAttribute("src")) {
+          el.removeAttribute("src");
+        }
+      });
+    });
+  }
+  function registerTool(category, load) {
+    if (CATEGORIES.indexOf(category) === -1 || typeof load !== "function") { return; }
+    var tool = { load: load, done: false };
+    pendingTools[category].push(tool);
+    if (hasConsent(category)) { runTool(tool); }
   }
 
 
@@ -669,7 +721,7 @@
       '<div class="cookie-popup" role="dialog" aria-modal="true" aria-labelledby="cookie-title">' +
         '<p class="cookie-kicker">Yumiane trie, vous décidez</p>' +
         '<h2 id="cookie-title">Nous respectons votre vie privée</h2>' +
-        '<p>Yumiane utilise des traceurs strictement nécessaires au fonctionnement du site, par exemple pour mémoriser ce choix, votre compte local et vos favoris. Aucun cookie de mesure d’audience, de publicité ou de contenu tiers n’est déposé avant votre accord. Aujourd’hui, aucun outil de ce type n’est installé sur Yumiane.</p>' +
+        '<p>Yumiane utilise des traceurs strictement nécessaires au fonctionnement du site, par exemple pour mémoriser ce choix, votre compte local et vos favoris. Les trois catégories ci-dessous sont prévues pour l’avenir : aujourd’hui, aucun outil de mesure d’audience, de publicité ou de contenu tiers n’est installé sur Yumiane, donc Tout accepter ne déclenche aucun outil pour le moment, il enregistre seulement votre accord. Quand un outil arrivera, il ne se chargera qu’avec l’accord de sa catégorie, et votre consentement vous sera redemandé avant son premier chargement.</p>' +
         '<p>Vous pouvez tout accepter, tout refuser ou personnaliser, avec la même simplicité. Refuser ne bloque pas le site. Détail dans la <a href="confidentialite.html">politique de confidentialité</a> et les <a href="cgu.html">CGU</a>.</p>' +
         '<div class="cookie-settings" hidden>' +
           '<label class="cookie-row"><span><strong>Strictement nécessaires</strong><small>Choix cookies, compte local, favoris, session de résultat. Toujours actifs, car le site ne peut pas fonctionner sans eux.</small></span><input type="checkbox" checked disabled aria-label="Strictement nécessaires, toujours actifs" /></label>' +
@@ -723,6 +775,8 @@
 
   window.YumianeCookies = {
     get: readChoice,
+    has: hasConsent,
+    register: registerTool,
     open: function () { open(true); },
     reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} open(false); }
   };
@@ -732,7 +786,8 @@
     if (trigger) { e.preventDefault(); open(true); }
   });
 
-  if (!readChoice()) { open(false); }
+  var existingChoice = readChoice();
+  if (existingChoice) { applyConsent(existingChoice); } else { open(false); }
 })();
 
 /* Liens affiliés : mention et attributs imposés (point 6, transparence).
