@@ -538,7 +538,12 @@
   function shareList(list) {
     if (!list) { return; }
     /* Le lien ne contient que des identifiants du catalogue, aucun
-       nom de liste, aucun titre, aucune adresse en texte libre. */
+       nom de liste, aucun titre, aucune adresse en texte libre.
+       Ces identifiants sont placés après le signe # dans l'adresse :
+       la partie après le # n'est jamais envoyée aux serveurs de
+       GitHub, contrairement à un paramètre d'URL après le signe ?,
+       qui partirait vers le serveur. Seule la personne qui possède
+       le lien peut donc lire la liste, dans son navigateur. */
     var ids = sanitizeItems(list.items).map(function (item) { return item.id; });
     if (!ids.length) {
       window.alert("Cette liste ne contient encore aucun produit du catalogue Yumiane à partager.");
@@ -641,6 +646,22 @@
     var data = favorites(); data.lists.push({ id: "liste-" + Date.now(), name: name.slice(0, 60), items: [] });
     write(FAVORITES_KEY, data); listForm.reset(); document.getElementById("favorites-status").textContent = "Liste créée : " + name; renderFavorites();
   }); }
+  /* Refus de l'ancien format en paramètre d'URL : un paramètre
+     nommé liste-partagee, placé après le signe ?, serait envoyé
+     aux serveurs de GitHub, donc il n'est jamais importé. On le retire de l'adresse en gardant
+     les autres paramètres éventuels. L'import se fait uniquement
+     depuis le fragment après le #, qui n'est jamais envoyé aux
+     serveurs de GitHub. */
+  var cleanedSearch = window.location.search;
+  try {
+    var searchParams = new URLSearchParams(window.location.search);
+    if (searchParams.has("liste-partagee")) {
+      searchParams.delete("liste-partagee");
+      var remainingSearch = searchParams.toString();
+      cleanedSearch = remainingSearch ? "?" + remainingSearch : "";
+      history.replaceState(null, "", window.location.pathname + cleanedSearch + window.location.hash);
+    }
+  } catch (e) {}
   if (window.location.hash.indexOf("#liste-partagee=") === 0) {
     try {
       var payloadShared = window.location.hash.slice(16);
@@ -663,7 +684,7 @@
         }
       }
     } catch (e) {}
-    history.replaceState(null, "", window.location.pathname);
+    history.replaceState(null, "", window.location.pathname + cleanedSearch);
   }
   var prefForm = document.getElementById("account-preferences-form");
   if (prefForm) { prefForm.addEventListener("submit", function (e) {
