@@ -12,11 +12,19 @@
   /* --- Menu mobile --- */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");
+  function closeProducts() {
+    if (links) { links.classList.remove("open"); }
+    if (toggle) { toggle.setAttribute("aria-expanded", "false"); }
+  }
   if (toggle && links) {
-    toggle.addEventListener("click", function () {
-      var open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var willOpen = !links.classList.contains("open");
+      closePanels(null);
+      links.classList.toggle("open", willOpen);
+      toggle.setAttribute("aria-expanded", String(willOpen));
     });
+    links.addEventListener("click", function (e) { e.stopPropagation(); });
   }
 
 
@@ -35,6 +43,7 @@
     btn.addEventListener("click", function (e) {
       e.stopPropagation();
       var willOpen = panel.hidden;
+      closeProducts();
       closePanels(panel.id);
       panel.hidden = !willOpen;
       btn.setAttribute("aria-expanded", String(willOpen));
@@ -45,9 +54,9 @@
     });
     panel.addEventListener("click", function (e) { e.stopPropagation(); });
   });
-  document.addEventListener("click", function () { closePanels(null); });
+  document.addEventListener("click", function () { closeProducts(); closePanels(null); });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") { closePanels(null); }
+    if (e.key === "Escape") { closeProducts(); closePanels(null); }
   });
   var searchInput = document.getElementById("nav-search-input");
   if (searchInput) {
@@ -418,7 +427,7 @@
     dialog.querySelector("#auth-login-form").hidden = mode !== "login";
     dialog.querySelector("#auth-title").textContent = mode === "signup" ? "S’inscrire" : "Se connecter";
   }
-  function openAuth(mode) { setTab(mode || "signup"); if (typeof dialog.showModal === "function") { dialog.showModal(); } else { dialog.setAttribute("open", ""); } }
+  function openAuth(mode) { document.querySelectorAll(".nav-panel").forEach(function (panel) { panel.hidden = true; }); document.querySelectorAll("[data-nav-panel-btn]").forEach(function (btn) { btn.setAttribute("aria-expanded", "false"); }); var navLinks = document.getElementById("nav-links"); if (navLinks) { navLinks.classList.remove("open"); } var navToggle = document.querySelector(".nav-toggle"); if (navToggle) { navToggle.setAttribute("aria-expanded", "false"); } setTab(mode || "signup"); if (typeof dialog.showModal === "function") { dialog.showModal(); } else { dialog.setAttribute("open", ""); } }
   document.querySelectorAll("[data-auth-open]").forEach(function (btn) {
     btn.addEventListener("click", function () { openAuth(btn.getAttribute("data-auth-open")); });
   });
