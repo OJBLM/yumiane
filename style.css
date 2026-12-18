@@ -5222,7 +5222,7 @@ main.container.annuaire-page > .meno-hub-card {
 }
 main.container.annuaire-page .sos-links,
 main.container.annuaire-page .dir-links-grid {
-  gap: 1rem;
+  gap: 1.35rem;
 }
 main.container.annuaire-page .meno-hub-card--dark .dir-link-btn {
   background: #FF2E88;
@@ -5399,11 +5399,12 @@ body.contact-page .contact-submit:focus-visible {
   }
 }
 
-/* ===== Yumiane 17 decembre 2026 : annuaire padding cartes =====
+/* ===== Yumiane 18 decembre 2026 : annuaire padding cartes =====
    Modifie uniquement les cartes de annuaire.html : padding interieur
    genereux en haut, en bas, a gauche et a droite pour la carte
    Localisation et pour chaque grande carte, titre entier avec
-   interligne degage, ecart net entre les cartes. Alternance fond
+   interligne degage, ecart tres net entre les cartes sur fond blanc.
+   Alternance fond
    fonce et fond clair rose pale avec bordure conservee. Navigation,
    header et pied de page inchanges. Selecteurs exacts du HTML :
    container, annuaire-page, meno-sos-card, meno-hub-card,
@@ -5413,14 +5414,17 @@ body.contact-page .contact-submit:focus-visible {
 main.container.annuaire-page {
   display: flex;
   flex-direction: column;
-  gap: 2.75rem;
+  gap: 3.75rem;
+  background: #FFFFFF;
 }
 main.container.annuaire-page > .meno-sos-card {
   padding: clamp(2rem, 4vw, 2.75rem);
   scroll-margin-top: 6rem;
 }
 main.container.annuaire-page > .meno-hub-card {
+  margin: 0;
   scroll-margin-top: 6rem;
+  box-shadow: 0 22px 44px -24px rgba(17, 24, 39, 0.38);
 }
 main.container.annuaire-page .meno-hub-card--psy,
 main.container.annuaire-page .meno-hub-card--plum {
@@ -5453,7 +5457,7 @@ main.container.annuaire-page .dir-link-btn {
 }
 @media (max-width: 760px) {
   main.container.annuaire-page {
-    gap: 2rem;
+    gap: 2.75rem;
   }
   main.container.annuaire-page > .meno-sos-card {
     padding: 1.85rem 1.4rem;
