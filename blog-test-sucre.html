@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://e2e63281.sibforms.com; form-action 'self' mailto: https://e2e63281.sibforms.com; base-uri 'self'; object-src 'none'; frame-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; worker-src 'self'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Le test sucre : Yumiane</title>
   <meta name="description" content="Êtes-vous dépendante au sucre ?" />
@@ -24,45 +25,12 @@
     </div>
   </div>
   <noscript><style>.meno-splash{display:none}</style></noscript>
-  <script>
-    (function () {
-      var splash = document.getElementById("splash");
-      if (!splash) return;
-      var startedAt = Date.now();
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var minHold = reduced ? 700 : 2400;
-      var maxWait = 3200;
-
-      function hideSplash() {
-        if (!splash || splash.dataset.closing) return;
-        splash.dataset.closing = "1";
-        splash.classList.add("meno-splash--out");
-        setTimeout(function () {
-          if (splash && splash.parentNode) splash.remove();
-        }, 500);
-      }
-
-      var ready = Promise.race([
-        new Promise(function (resolve) {
-          if (document.readyState === "complete") resolve();
-          else window.addEventListener("load", resolve, { once: true });
-        }),
-        new Promise(function (resolve) {
-          setTimeout(resolve, maxWait);
-        })
-      ]);
-
-      ready.then(function () {
-        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
-        setTimeout(hideSplash, remaining);
-      });
-    })();
-  </script>
+  <script src="./scripts-pages/application-0.js?v=yumiane-20261218-csp"></script>
 
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <nav class="main-nav" aria-label="Navigation principale">
     <a href="index.html" class="nav-brand">
-      <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="nav-logo" width="30" height="30" />
+      <img src="./logo-yumiane.svg" alt="" class="nav-logo" width="30" height="30" />
       <span>yumiane.com</span>
     </a>
     <div class="nav-products-mobile">
@@ -204,101 +172,7 @@
         <a href="./tout-savoir.html" class="story-band__cta">Faire le test ou le quiz</a>
       </div>
     </div>
-    <script>
-    (function () {
-      function initMonParcours() {
-        var band = document.querySelector(".story-band");
-        if (!band) return;
-
-        var slides = band.querySelectorAll("[data-slide]");
-        var dots = band.querySelectorAll("[data-dot]");
-        var prevBtn = band.querySelector("[data-prev]");
-        var nextBtn = band.querySelector("[data-next]");
-        if (!slides.length) return;
-
-        var current = 0;
-        var timer = null;
-        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        function goTo(index) {
-          current = (index + slides.length) % slides.length;
-
-          for (var i = 0; i < slides.length; i++) {
-            if (i === current) {
-              slides[i].classList.add("is-active");
-            } else {
-              slides[i].classList.remove("is-active");
-            }
-          }
-
-          for (var j = 0; j < dots.length; j++) {
-            var isCurrent = j === current;
-            dots[j].classList.toggle("is-active", isCurrent);
-            dots[j].setAttribute("aria-selected", isCurrent ? "true" : "false");
-          }
-        }
-
-        function startTimer() {
-          if (timer) {
-            clearInterval(timer);
-            timer = null;
-          }
-          if (!reducedMotion) {
-            timer = setInterval(function () {
-              goTo(current + 1);
-            }, 6500);
-          }
-        }
-
-        if (prevBtn) {
-          prevBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            goTo(current - 1);
-            startTimer();
-          });
-        }
-
-        if (nextBtn) {
-          nextBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            goTo(current + 1);
-            startTimer();
-          });
-        }
-
-        for (var d = 0; d < dots.length; d++) {
-          (function (btn) {
-            btn.addEventListener("click", function (e) {
-              e.preventDefault();
-              var targetIndex = parseInt(btn.getAttribute("data-dot"), 10);
-              if (!isNaN(targetIndex)) {
-                goTo(targetIndex);
-                startTimer();
-              }
-            });
-          })(dots[d]);
-        }
-
-        band.addEventListener("mouseenter", function () {
-          if (timer) {
-            clearInterval(timer);
-            timer = null;
-          }
-        });
-
-        band.addEventListener("mouseleave", startTimer);
-
-        goTo(0);
-        startTimer();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMonParcours);
-      } else {
-        initMonParcours();
-      }
-    })();
-  </script>
+    <script src="./scripts-pages/blog-cuisses-coeur-1.js?v=yumiane-20261218-csp"></script>
   </section>
 
   <section class="common-points" aria-labelledby="article-points-title" data-common-points>
@@ -340,102 +214,7 @@
       </figure>
       </div>
     </div>
-    <script>
-    (function () {
-      function initCommonPointsSpinner() {
-        var section = document.querySelector("[data-common-points]");
-        if (!section) return;
-
-        var slides = section.querySelectorAll("[data-point-slide]");
-        var copies = section.querySelectorAll("[data-point-copy]");
-        var dots = section.querySelectorAll("[data-point-dot]");
-        var prevBtn = section.querySelector("[data-point-prev]");
-        var nextBtn = section.querySelector("[data-point-next]");
-        var statusEl = section.querySelector("[data-point-status]");
-        var total = Math.min(slides.length, copies.length);
-        if (!total) return;
-
-        var current = 0;
-        var timer = null;
-        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        function render(index) {
-          current = (index + total) % total;
-
-          for (var i = 0; i < copies.length; i++) {
-            copies[i].classList.toggle("is-active", i === current);
-          }
-
-          for (var j = 0; j < slides.length; j++) {
-            slides[j].classList.toggle("is-active", j === current);
-          }
-
-          for (var d = 0; d < dots.length; d++) {
-            var active = d === current;
-            dots[d].classList.toggle("is-active", active);
-            dots[d].setAttribute("aria-selected", active ? "true" : "false");
-          }
-
-          if (statusEl) {
-            statusEl.textContent = (current + 1) + " / " + total;
-          }
-        }
-
-        function startTimer() {
-          stopTimer();
-          if (reducedMotion || total < 2) return;
-          timer = setInterval(function () {
-            render(current + 1);
-          }, 5500);
-        }
-
-        function stopTimer() {
-          if (timer) {
-            clearInterval(timer);
-            timer = null;
-          }
-        }
-
-        if (prevBtn) {
-          prevBtn.addEventListener("click", function () {
-            render(current - 1);
-            startTimer();
-          });
-        }
-
-        if (nextBtn) {
-          nextBtn.addEventListener("click", function () {
-            render(current + 1);
-            startTimer();
-          });
-        }
-
-        for (var m = 0; m < dots.length; m++) {
-          (function (dot) {
-            var idx = parseInt(dot.getAttribute("data-point-dot"), 10);
-            dot.addEventListener("click", function () {
-              if (!isNaN(idx)) {
-                render(idx);
-                startTimer();
-              }
-            });
-          })(dots[m]);
-        }
-
-        section.addEventListener("mouseenter", stopTimer);
-        section.addEventListener("mouseleave", startTimer);
-
-        render(0);
-        startTimer();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initCommonPointsSpinner);
-      } else {
-        initCommonPointsSpinner();
-      }
-    })();
-  </script>
+    <script src="./scripts-pages/blog-cuisses-coeur-2.js?v=yumiane-20261218-csp"></script>
   </section>
 
   <section class="observations observations--violet" aria-labelledby="article-observations-title" data-observations>
@@ -470,104 +249,7 @@
         <div class="blog-img-placeholder blog-img-placeholder--observations" role="img" aria-label="Image d’Oriane à venir : observations"><span>Image d’Oriane à venir : observations</span></div>
       </div>
     </div>
-    <script>
-    (function () {
-      function initObservationsSpinner() {
-        var sections = document.querySelectorAll("[data-observations]");
-        if (!sections.length) return;
-
-        for (var s = 0; s < sections.length; s++) {
-          (function (section) {
-            if (section.getAttribute("data-obs-initialized") === "true") return;
-            section.setAttribute("data-obs-initialized", "true");
-
-            var copies = section.querySelectorAll("[data-obs-copy]");
-            var dots = section.querySelectorAll("[data-obs-dot]");
-            var prevBtn = section.querySelector("[data-obs-prev]");
-            var nextBtn = section.querySelector("[data-obs-next]");
-            var statusEl = section.querySelector("[data-obs-status]");
-            var total = copies.length;
-            if (!total) return;
-
-            var current = 0;
-            var timer = null;
-            var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-            function render(index) {
-              current = (index + total) % total;
-
-              for (var i = 0; i < copies.length; i++) {
-                copies[i].classList.toggle("is-active", i === current);
-              }
-
-              for (var d = 0; d < dots.length; d++) {
-                var active = d === current;
-                dots[d].classList.toggle("is-active", active);
-                dots[d].setAttribute("aria-selected", active ? "true" : "false");
-              }
-
-              if (statusEl) {
-                statusEl.textContent = (current + 1) + " / " + total;
-              }
-            }
-
-            function startTimer() {
-              stopTimer();
-              if (reducedMotion || total < 2) return;
-              timer = setInterval(function () {
-                render(current + 1);
-              }, 5500);
-            }
-
-            function stopTimer() {
-              if (timer) {
-                clearInterval(timer);
-                timer = null;
-              }
-            }
-
-            if (prevBtn) {
-              prevBtn.addEventListener("click", function () {
-                render(current - 1);
-                startTimer();
-              });
-            }
-
-            if (nextBtn) {
-              nextBtn.addEventListener("click", function () {
-                render(current + 1);
-                startTimer();
-              });
-            }
-
-            for (var m = 0; m < dots.length; m++) {
-              (function (dot) {
-                var idx = parseInt(dot.getAttribute("data-obs-dot"), 10);
-                dot.addEventListener("click", function () {
-                  if (!isNaN(idx)) {
-                    render(idx);
-                    startTimer();
-                  }
-                });
-              })(dots[m]);
-            }
-
-            section.addEventListener("mouseenter", stopTimer);
-            section.addEventListener("mouseleave", startTimer);
-
-            render(0);
-            startTimer();
-          })(sections[s]);
-        }
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initObservationsSpinner);
-      } else {
-        initObservationsSpinner();
-      }
-    })();
-  </script>
+    <script src="./scripts-pages/blog-cuisses-coeur-3.js?v=yumiane-20261218-csp"></script>
   </section>
 
   <section class="blog-spotlight story-conviction" aria-labelledby="article-cta-title">
@@ -593,7 +275,7 @@
   </section>
 
   <footer class="site-footer">
-    <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="footer-logo" width="30" height="30" />
+    <img src="./logo-yumiane.svg" alt="" class="footer-logo" width="30" height="30" />
     <p>Yumiane : site comparateur et d’information, préinscription gratuite, application, Tests &amp; Quiz, blog, produits et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="comment-yumiane-trie.html">Comment Yumiane trie</a> · <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookies</button></p>
   </footer>

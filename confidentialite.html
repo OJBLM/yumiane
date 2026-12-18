@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://e2e63281.sibforms.com; form-action 'self' mailto: https://e2e63281.sibforms.com; base-uri 'self'; object-src 'none'; frame-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; worker-src 'self'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Confidentialité : Yumiane</title>
   <meta name="description" content="Politique de confidentialité de Yumiane : données collectées, finalités, droits RGPD et désinscription." />
@@ -24,42 +25,12 @@
     </div>
   </div>
   <noscript><style>.meno-splash{display:none}</style></noscript>
-  <script>
-    (function () {
-      var splash = document.getElementById("splash");
-      if (!splash) return;
-      var startedAt = Date.now();
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var minHold = reduced ? 700 : 2400;
-      var maxWait = 3200;
-      function hideSplash() {
-        if (!splash || splash.dataset.closing) return;
-        splash.dataset.closing = "1";
-        splash.classList.add("meno-splash--out");
-        setTimeout(function () {
-          if (splash && splash.parentNode) splash.remove();
-        }, 500);
-      }
-      var ready = Promise.race([
-        new Promise(function (resolve) {
-          if (document.readyState === "complete") resolve();
-          else window.addEventListener("load", resolve, { once: true });
-        }),
-        new Promise(function (resolve) {
-          setTimeout(resolve, maxWait);
-        })
-      ]);
-      ready.then(function () {
-        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
-        setTimeout(hideSplash, remaining);
-      });
-    })();
-  </script>
+  <script src="./scripts-pages/cgu-0.js?v=yumiane-20261218-csp"></script>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <nav class="main-nav" aria-label="Navigation principale">
     <a href="index.html" class="nav-brand">
-      <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="nav-logo" width="30" height="30" />
+      <img src="./logo-yumiane.svg" alt="" class="nav-logo" width="30" height="30" />
       <span>yumiane.com</span>
     </a>
     <div class="nav-products-mobile">
@@ -209,7 +180,7 @@
       <p>Pour les données locales du compte, l’export, l’effacement et la suppression se font directement dans la page Mon compte, sur votre appareil. Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la Commission nationale de l’informatique et des libertés (CNIL), 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07, ou utiliser son <a href="https://www.cnil.fr/fr/adresser-une-plainte?ref=bodyblue" target="_blank" rel="noopener">formulaire de plainte en ligne sur cnil.fr</a>.</p>
 
       <h2>Sécurité</h2>
-      <p>Nous limitons la collecte au strict nécessaire, séparons les consentements et choisissons des prestataires offrant des garanties de sécurité adaptées. Aucune donnée bancaire n’est collectée sur ce site. Le mot de passe du compte local n’est jamais stocké en clair : seule son empreinte renforcée (PBKDF2 avec SHA-256, sel aléatoire propre à chaque compte, 600 000 itérations) est gardée dans votre navigateur, et l’export de vos données ne la contient pas. Elle ne chiffre pas vos données et ne les protège pas sur un appareil partagé : choisissez-en un que vous n’utilisez nulle part ailleurs.</p>
+      <p>Nous limitons la collecte au strict nécessaire, séparons les consentements et choisissons des prestataires offrant des garanties de sécurité adaptées. Aucune donnée bancaire n’est collectée sur ce site. Le mot de passe du compte local n’est jamais stocké en clair : seule son empreinte renforcée (PBKDF2 avec SHA-256, sel aléatoire propre à chaque compte, 600 000 itérations) est gardée dans votre navigateur, et l’export de vos données ne la contient pas. Elle ne chiffre pas vos données et ne les protège pas sur un appareil partagé : choisissez-en un que vous n’utilisez nulle part ailleurs. Chaque page déclare aussi une politique de sécurité de contenu (Content-Security-Policy) qui limite les scripts au site lui-même, les envois de formulaire au site, à votre messagerie et à Brevo, et les images au site, aux images intégrées et, temporairement, aux anciennes images encore hébergées sur raw.githubusercontent.com en attendant leur rapatriement sur yumiane.com. La protection contre l’encapsulation du site dans un autre site (clickjacking) exige de vrais en-têtes HTTP de l’hébergeur : elle est prévue avec le plan B d’hébergement, car GitHub Pages ne permet pas de les régler.</p>
 
       <h2>Modifications</h2>
       <p>Cette politique peut évoluer avec le projet, lancement de l’application, compte serveur, nouvel outil de mesure ou changement de prestataire. La date de dernière mise à jour figure en haut de page. En cas de changement important, les personnes inscrites en seront informées par e-mail et, pour les cookies, un nouveau choix sera demandé.</p>
@@ -217,7 +188,7 @@
   </main>
 
   <footer class="site-footer">
-    <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="footer-logo" width="30" height="30" />
+    <img src="./logo-yumiane.svg" alt="" class="footer-logo" width="30" height="30" />
     <p>Yumiane : site comparateur et d’information, préinscription gratuite, application, Tests &amp; Quiz, blog, produits et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="comment-yumiane-trie.html">Comment Yumiane trie</a> · <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookies</button></p>
   </footer>

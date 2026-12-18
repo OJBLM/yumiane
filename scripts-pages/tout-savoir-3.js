@@ -1,0 +1,3 @@
+/* Yumiane : script sorti du HTML pour la politique de securite de contenu (CSP).
+   Meme code, meme place dans la page, aucun script inline. */
+window.MENO_BREVO_URL="https://e2e63281.sibforms.com/serve/MUIFAOl5t8fFUEwX6CRnhhellXdQQqMfDyAg_aedOzR67ZVDh882_TQmaNQioPLOJk5jznN7S-7gv30q5cTl860_YWU7nSmGpmMKDkPZFTWUfuWRxyXS6M7G9X4qzQpDpC6sOTtRsH59FJuXU4d814yTiAUgsaZl1PbAcB8hjHqIA0fgqp0pCBg5Iu0pJ-rNBHGhFeMaBuJT3FCd9A==";window.menoBrevo=function(mail){try{var fd=new FormData();fd.append("EMAIL",mail);fd.append("email_address_check","");fd.append("locale","fr");fetch(window.MENO_BREVO_URL,{method:"POST",mode:"no-cors",body:fd});}catch(e){}};

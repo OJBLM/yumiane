@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="fr"><head><meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://e2e63281.sibforms.com; form-action 'self' mailto: https://e2e63281.sibforms.com; base-uri 'self'; object-src 'none'; frame-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; worker-src 'self'; upgrade-insecure-requests" /><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="./favicon-yumiane-v3.svg"><title>Votre résultat : Profil A pur, Le Moteur en Surchauffe | Yumiane</title>
 <link href="./fonts.css?v=yumiane-20261218-polices-locales" rel="stylesheet" />
 <style>
@@ -44,15 +45,6 @@ img.type{display:block;margin:14px auto;max-width:300px;width:72%;border-radius:
 <div class="nav"><button id="prev" type="button">Précédent</button><div class="dots" id="dots"></div><button id="next" type="button">Suivant</button></div>
 <p class="small" id="counter"></p>
 </section>
-<script>
-(function(){var gate=document.getElementById('gate'),box=document.getElementById('slides'),slides=[].slice.call(document.querySelectorAll('.slide')),dots=document.getElementById('dots'),counter=document.getElementById('counter'),i=0;
-slides.forEach(function(_,n){var s=document.createElement('span');if(n===0)s.className='on';dots.appendChild(s);});
-function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('active',k===i);dots.children[k].classList.toggle('on',k===i);});counter.textContent=(i+1)+' / '+slides.length;window.scrollTo({top:0,behavior:'smooth'});}
-document.getElementById('prev').onclick=function(){show(i-1);};
-document.getElementById('next').onclick=function(){show(i+1);};
-document.getElementById('gateForm').addEventListener('submit',function(e){e.preventDefault();try{sessionStorage.setItem('meno_resultat_a','1');}catch(_){}gate.style.display='none';box.style.display='block';show(0);});
-try{if(sessionStorage.getItem('meno_resultat_a')==='1'){gate.style.display='none';box.style.display='block';show(0);}}catch(_){}
-})();
-</script><footer class="small"><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="comment-yumiane-trie.html">Comment Yumiane trie</a> · <button type="button" data-cookie-settings>Cookies</button></p></footer>
+<script src="./scripts-pages/resultat-profil-a-0.js?v=yumiane-20261218-csp"></script><footer class="small"><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="comment-yumiane-trie.html">Comment Yumiane trie</a> · <button type="button" data-cookie-settings>Cookies</button></p></footer>
 <script src="./script.js?v=yumiane-20261218-compte-pbkdf2" defer></script>
 </body></html>

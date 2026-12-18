@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://e2e63281.sibforms.com; form-action 'self' mailto: https://e2e63281.sibforms.com; base-uri 'self'; object-src 'none'; frame-src 'self'; manifest-src 'self'; media-src 'self' data: blob:; worker-src 'self'; upgrade-insecure-requests" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Témoignages : Yumiane</title>
   <meta name="description" content="Les témoignages vrais et incarnés de Yumiane, publiés avec l’accord des femmes qui les partagent. Votre voix compte." />
@@ -24,45 +25,12 @@
     </div>
   </div>
   <noscript><style>.meno-splash{display:none}</style></noscript>
-  <script>
-    (function () {
-      var splash = document.getElementById("splash");
-      if (!splash) return;
-      var startedAt = Date.now();
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      var minHold = reduced ? 700 : 2400;
-      var maxWait = 3200;
-
-      function hideSplash() {
-        if (!splash || splash.dataset.closing) return;
-        splash.dataset.closing = "1";
-        splash.classList.add("meno-splash--out");
-        setTimeout(function () {
-          if (splash && splash.parentNode) splash.remove();
-        }, 500);
-      }
-
-      var ready = Promise.race([
-        new Promise(function (resolve) {
-          if (document.readyState === "complete") resolve();
-          else window.addEventListener("load", resolve, { once: true });
-        }),
-        new Promise(function (resolve) {
-          setTimeout(resolve, maxWait);
-        })
-      ]);
-
-      ready.then(function () {
-        var remaining = Math.max(minHold - (Date.now() - startedAt), 0);
-        setTimeout(hideSplash, remaining);
-      });
-    })();
-  </script>
+  <script src="./scripts-pages/application-0.js?v=yumiane-20261218-csp"></script>
  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
   <nav class="main-nav" aria-label="Navigation principale">
     <a href="index.html" class="nav-brand">
-      <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="nav-logo" width="30" height="30" />
+      <img src="./logo-yumiane.svg" alt="" class="nav-logo" width="30" height="30" />
       <span>yumiane.com</span>
     </a>
     <div class="nav-products-mobile">
@@ -193,7 +161,7 @@
   </main>
 
   <footer class="site-footer">
-    <img src="./logo-yumiane.svg" onerror="this.onerror=null;this.src='./logo-yumiane.svg';" alt="" class="footer-logo" width="30" height="30" />
+    <img src="./logo-yumiane.svg" alt="" class="footer-logo" width="30" height="30" />
     <p>Yumiane : site comparateur et d’information, préinscription gratuite, application, Tests &amp; Quiz, blog, produits et annuaire.</p>
     <p><a href="#pinterest">Pinterest</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <a href="comment-yumiane-trie.html">Comment Yumiane trie</a> · <button type="button" class="footer-cookie-btn" data-cookie-settings>Cookies</button></p>
   </footer>
