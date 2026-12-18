@@ -4161,17 +4161,18 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   }
 }
 
-/* ===== Yumiane 17 decembre 2026 : textes du hero accueil =====
+/* ===== Yumiane 18 decembre 2026 : slogan descendu hero accueil =====
    Modifie uniquement le formulaire besoin-form--hero de index.html :
-   ordre garde par Oriane, Yumiane trie, vous decidez, puis
-   Exprimez votre besoin, puis Votre besoin, puis la case, puis le
-   bouton. Libelles blancs lisibles sur l'image du hero, lien
-   En savoir plus discret conserve a cote du bouton.
+   Exprimez votre besoin retire a la demande d'Oriane, le slogan
+   Yumiane trie, vous decidez descend a sa place grace a la marge
+   haute, puis Votre besoin, la case, le bouton, le titre et le
+   sous-titre gardent leur ordre. Libelles blancs lisibles sur
+   l'image du hero, lien En savoir plus conserve a cote du bouton.
    Selecteurs exacts du HTML : besoin-form--hero, besoin-form__kicker,
-   besoin-form__title, besoin-form__label, besoin-form__input,
-   besoin-form__actions, besoin-form__btn, besoin-form__more. */
+   besoin-form__label, besoin-form__input, besoin-form__actions,
+   besoin-form__btn, besoin-form__more. */
 .besoin-form--hero .besoin-form__kicker {
-  margin: 0 0 .35rem;
+  margin: clamp(2.2rem, 4vw, 3rem) 0 .8rem;
   color: #FFFFFF;
   font-family: Alata, Inter, sans-serif;
   font-size: .95rem;
@@ -4179,14 +4180,6 @@ body.tests-quiz-page .site-header.hero.hero--hinge.page-hero--editorial.has-phot
   letter-spacing: .14em;
   text-transform: uppercase;
   text-shadow: 0 .12rem .5rem rgba(17, 24, 39, .75);
-}
-.besoin-form--hero .besoin-form__title {
-  margin: 0 0 .8rem;
-  color: #FFFFFF;
-  font-family: Alata, Inter, sans-serif;
-  font-size: clamp(1.55rem, 3vw, 2.2rem);
-  line-height: 1.12;
-  text-shadow: 0 .14rem .6rem rgba(17, 24, 39, .75);
 }
 .besoin-form--hero .besoin-form__label {
   display: block;
@@ -6215,7 +6208,6 @@ body.accueil-page .site-header.hero.hero--hinge::before {
   background-repeat: no-repeat, no-repeat, no-repeat;
 }
 body.accueil-page .besoin-form--hero .besoin-form__kicker,
-body.accueil-page .besoin-form--hero .besoin-form__title,
 body.accueil-page .besoin-form--hero .besoin-form__label,
 body.accueil-page .besoin-form__more,
 body.accueil-page .site-header.hero.hero--hinge h1.title-brute,
