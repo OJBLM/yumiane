@@ -419,7 +419,7 @@
     '<label class="account-check"><input type="checkbox" name="age15" required /> <span>J’ai 15 ans ou plus, ou j’ai l’accord d’un parent *</span></label>' +
     '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je m’inscris aussi à la newsletter Yumiane, désinscription possible à tout moment.</span></label>' +
     '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je veux des alertes sur les produits référencés et mes favoris.</span></label>' +
-    '<p class="account-note">Données : prénom, e-mail, favoris et choix cochés servent à votre compte. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
+    '<p class="account-note">Compte uniquement sur cet appareil : le mot de passe sert seulement à l’ouvrir ici, il ne chiffre pas vos données et Yumiane ne peut pas le renvoyer. Choisissez-en un que vous n’utilisez nulle part ailleurs. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
     '<button class="btn" type="submit">Créer mon compte</button></form>' +
     '<form class="auth-form" id="auth-login-form" hidden>' +
     '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
@@ -483,7 +483,7 @@
     var url = window.location.origin + window.location.pathname.replace(/[^/]*$/, "") + "mon-compte.html#liste-partagee=" + payload;
     if (navigator.share) { navigator.share({ title: list.name + " : Yumiane", text: "Ma liste Yumiane : " + list.name, url: url }); return; }
     if (navigator.clipboard) { navigator.clipboard.writeText(url); }
-    window.prompt("Copiez le lien de partage de votre liste :", url);
+    window.prompt("Le lien contient la liste : toute personne qui le possède peut la lire. Une liste peut en dire long sur votre santé, ne la partagez qu’avec des personnes de confiance. Copiez le lien :", url);
   }
   function renderFavorites() {
     var box = document.getElementById("favorite-lists"); if (!box) { return; }
