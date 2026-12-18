@@ -234,6 +234,14 @@
       var produitsHeroAccessoires = document.querySelector(".produits-hero");
       if (produitsHeroAccessoires) { produitsHeroAccessoires.classList.add("produits-hero--accessoires"); }
     }
+    if (rayon === "literie-mobilier-confort") {
+      var produitsHeroMobilier = document.querySelector(".produits-hero");
+      if (produitsHeroMobilier) { produitsHeroMobilier.classList.add("produits-hero--mobilier"); }
+    }
+    if (rayon === "accessoires-electromenager-vie-facile") {
+      var produitsHeroElectromenager = document.querySelector(".produits-hero");
+      if (produitsHeroElectromenager) { produitsHeroElectromenager.classList.add("produits-hero--electromenager"); }
+    }
     if (rayon && rayonHeaders[rayon] && produitsHeroTitle && produitsHeroSubtitle) {
       produitsHeroTitle.textContent = rayonHeaders[rayon].title;
       produitsHeroSubtitle.textContent = rayonHeaders[rayon].subtitle;
