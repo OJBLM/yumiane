@@ -6859,3 +6859,142 @@ body.contact-page .contact-hero > * {
   .main-nav .nav-products-toggle svg { transition: none; }
 }
 
+
+/* ===== Yumiane 18 decembre 2026 : page principale Temoignages =====
+   Cree temoignages.html, page principale independante des articles de
+   blog, ajoutee au menu lateral droit des pages principales et a la
+   recherche. Header dore plein ecran repris de contact-hero, voile
+   degrade deja pose sur contact-hero, petit titre en rose vif, titre
+   et descriptif en blanc. Tous les temoignages au meme endroit : Mon
+   histoire, premier temoignage en cours, votre temoignage, bouton Je
+   veux temoigner vers contact.html en fond rose vif texte blanc.
+   Section foncee selon la regle : petit titre et guillemets en rose
+   vif, titre et descriptif en blanc, bouton rose vif. Icone coeur
+   pour la neuvieme ligne du menu lateral droit. Selecteurs exacts du
+   HTML : temoignages-page, temoignages-main, contact-hero,
+   temoignages-hero__cta, temoignages-btn, temoignages-section,
+   temoignages-inner, temoignages-eyebrow, temoignages-title,
+   temoignages-grid, temoignages-card, temoignages-card__eyebrow,
+   temoignages-card__title, temoignages-card__text,
+   temoignages-card__link, temoignages-dark,
+   temoignages-dark__eyebrow, temoignages-dark__title,
+   temoignages-dark__text, temoignages-dark__cta, quote-mark,
+   nav-menu-panel, nav-panel__links. */
+body.temoignages-page .temoignages-hero__cta { margin: 1.75rem 0 0; }
+body.temoignages-page .temoignages-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: .85rem 1.6rem;
+  border-radius: 999px;
+  background: #FF2E88;
+  color: #FFFFFF;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 16px 36px rgba(214,0,109,.32);
+}
+body.temoignages-page .temoignages-btn:hover,
+body.temoignages-page .temoignages-btn:focus-visible {
+  background: #FF1577;
+  color: #FFFFFF;
+}
+body.temoignages-page .temoignages-btn:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 3px;
+}
+body.temoignages-page .temoignages-section {
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: #FFFFFF;
+}
+body.temoignages-page .temoignages-inner {
+  width: min(72rem, 100%);
+  margin: 0 auto;
+}
+body.temoignages-page .temoignages-eyebrow {
+  margin: 0 0 .85rem;
+  color: #D6006D;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+body.temoignages-page .temoignages-title {
+  margin: 0 0 2rem;
+  color: #111827;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.08;
+}
+body.temoignages-page .temoignages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+body.temoignages-page .temoignages-card {
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid #E5E7EB;
+  border-radius: 28px;
+  background: #F8FAFC;
+  box-shadow: 0 18px 44px rgba(17,24,39,.08);
+}
+body.temoignages-page .temoignages-card__eyebrow {
+  margin: 0 0 .7rem;
+  color: #D6006D;
+  font-weight: 800;
+}
+body.temoignages-page .temoignages-card__title {
+  margin: 0 0 .85rem;
+  color: #111827;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+body.temoignages-page .temoignages-card__text {
+  margin: 0;
+  color: #334155;
+  line-height: 1.65;
+}
+body.temoignages-page .temoignages-card__link { margin: 1.25rem 0 0; }
+body.temoignages-page .temoignages-card__link a {
+  color: #D6006D;
+  font-weight: 800;
+  text-decoration: none;
+}
+body.temoignages-page .temoignages-card__link a:hover,
+body.temoignages-page .temoignages-card__link a:focus-visible {
+  color: #FF1577;
+  text-decoration: underline;
+}
+body.temoignages-page .temoignages-dark {
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+  background: #111827;
+}
+body.temoignages-page .temoignages-dark__eyebrow {
+  margin: 0 0 .85rem;
+  color: #FF407F;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+body.temoignages-page .temoignages-dark__title {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.12;
+}
+body.temoignages-page .temoignages-dark__title .quote-mark { color: #FF2E88; }
+body.temoignages-page .temoignages-dark__text {
+  margin: 1.25rem 0 0;
+  max-width: 46rem;
+  color: #FFFFFF;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.65;
+}
+body.temoignages-page .temoignages-dark__cta { margin: 1.75rem 0 0; }
+#nav-menu-panel .nav-panel__links li:nth-child(9) a::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23D6006D%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%2020s-7-4.6-9.3-9A5.2%205.2%200%200%201%2012%206.4%205.2%205.2%200%200%201%2021.3%2011C19%2015.4%2012%2020%2012%2020z%27%2F%3E%3C%2Fsvg%3E"); }
+@media (max-width: 900px) {
+  body.temoignages-page .temoignages-grid { grid-template-columns: 1fr; }
+  body.temoignages-page .temoignages-btn { width: 100%; box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.temoignages-page .temoignages-btn { transition: none; }
+}
