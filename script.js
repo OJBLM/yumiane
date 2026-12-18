@@ -385,15 +385,71 @@
   var ACCOUNT_KEY = "yumiane_account_v1";
   var SESSION_KEY = "yumiane_session_v1";
   var FAVORITES_KEY = "yumiane_favorites_v1";
-  function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } }
+  /* Catalogue de référence des favoris et des listes partagées.
+     Sécurité XSS, 18 décembre 2026 : un lien de partage ne contient
+     jamais de texte libre, seulement des identifiants présents ici.
+     Tout identifiant inconnu est ignoré, et l'affichage se fait en
+     textContent, jamais en innerHTML avec ces données. Quand une
+     vraie fiche produit arrive, ajouter son identifiant stable ici
+     et le même data-product-id sur sa carte. */
+  var PRODUCT_CATALOG = {
+    "produits-menstruels": { title: "Produits menstruels", url: "marketplace.html?rayon=produits-menstruels" },
+    "bien-etre-solutions-tens": { title: "Bien-être & solutions TENS", url: "marketplace.html#produits-tens" },
+    "selections-du-moment": { title: "Sélections du moment", url: "marketplace.html#selections" },
+    "reeducation-perinee-electrostimulation": { title: "Rééducation périnée, électrostimulation", url: "marketplace.html?rayon=reeducation-perinee-electrostimulation" },
+    "sexostimulation-ethique": { title: "Sexostimulation éthique thérapeutique", url: "marketplace.html?rayon=sexostimulation-ethique" },
+    "complements-alimentaires-sains": { title: "Compléments alimentaires sains", url: "marketplace.html?rayon=complements-alimentaires-sains" }
+  };
+  var MAX_SHARED_PAYLOAD = 2000;
+  var MAX_LISTS = 50;
+  var MAX_ITEMS_PER_LIST = 100;
+  function read(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw || raw.length > 100000) { return fallback; }
+      return JSON.parse(raw) || fallback;
+    } catch (e) { return fallback; }
+  }
   function write(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
-  function esc(t) { return String(t || "").replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function catalogId(value) {
+    return (typeof value === "string" && /^[a-z0-9-]{1,80}$/.test(value) &&
+      Object.prototype.hasOwnProperty.call(PRODUCT_CATALOG, value)) ? value : null;
+  }
+  function sanitizeItems(items) {
+    var seen = {}, clean = [];
+    if (!Array.isArray(items)) { return clean; }
+    items.slice(0, MAX_ITEMS_PER_LIST).forEach(function (item) {
+      var id = null;
+      if (item && typeof item === "object") {
+        id = catalogId(item.id);
+        if (!id && typeof item.title === "string") {
+          /* Anciens favoris locaux, titre et adresse : migration vers
+             l'identifiant du catalogue, le reste est abandonné. */
+          Object.keys(PRODUCT_CATALOG).forEach(function (key) {
+            if (PRODUCT_CATALOG[key].title === item.title.trim()) { id = key; }
+          });
+        }
+      } else {
+        id = catalogId(item);
+      }
+      if (id && !seen[id]) { seen[id] = true; clean.push({ id: id }); }
+    });
+    return clean;
+  }
   function favorites() {
     var data = read(FAVORITES_KEY, null);
     if (!data || !Array.isArray(data.lists) || !data.lists.length) {
       data = { lists: [{ id: "mes-favoris", name: "Mes favoris", items: [] }] };
-      write(FAVORITES_KEY, data);
+    } else {
+      data = { lists: data.lists.slice(0, MAX_LISTS).map(function (list, index) {
+        var safeList = (list && typeof list === "object") ? list : {};
+        var id = (typeof safeList.id === "string" && /^[a-z0-9-]{1,80}$/.test(safeList.id)) ? safeList.id : "liste-" + index;
+        var name = (typeof safeList.name === "string" && safeList.name.trim()) ? safeList.name.trim().slice(0, 60) : "Mes favoris";
+        return { id: id, name: name, items: sanitizeItems(safeList.items) };
+      }) };
+      if (!data.lists.length) { data.lists = [{ id: "mes-favoris", name: "Mes favoris", items: [] }]; }
     }
+    write(FAVORITES_KEY, data);
     return data;
   }
   function hash(text) {
@@ -463,7 +519,8 @@
 
   /* Favoris depuis les cartes produits */
   document.querySelectorAll(".mini-card").forEach(function (card) {
-    var title = card.querySelector("h3"); if (!title || card.querySelector(".favorite-add-btn")) { return; }
+    var productId = catalogId(card.getAttribute("data-product-id"));
+    if (!productId || card.querySelector(".favorite-add-btn")) { return; }
     var btn = document.createElement("button"); btn.type = "button"; btn.className = "favorite-add-btn"; btn.textContent = "♡ Ajouter aux favoris";
     btn.addEventListener("click", function () {
       var data = favorites();
@@ -472,32 +529,80 @@
       if (!answer) { return; }
       var list = data.lists[parseInt(answer, 10) - 1];
       if (!list) { list = { id: "liste-" + Date.now(), name: answer.trim().slice(0, 60), items: [] }; data.lists.push(list); }
-      var item = { title: title.textContent.trim(), url: window.location.pathname.split("/").pop() + window.location.search };
-      if (!list.items.some(function (i) { return i.title === item.title; })) { list.items.push(item); }
+      if (!list.items.some(function (i) { return i.id === productId; })) { list.items.push({ id: productId }); }
       write(FAVORITES_KEY, data); btn.textContent = "♥ Dans " + list.name;
     });
     card.appendChild(btn);
   });
 
   function shareList(list) {
-    var payload = btoa(unescape(encodeURIComponent(JSON.stringify(list))));
+    if (!list) { return; }
+    /* Le lien ne contient que des identifiants du catalogue, aucun
+       nom de liste, aucun titre, aucune adresse en texte libre. */
+    var ids = sanitizeItems(list.items).map(function (item) { return item.id; });
+    if (!ids.length) {
+      window.alert("Cette liste ne contient encore aucun produit du catalogue Yumiane à partager.");
+      return;
+    }
+    var payload = btoa(JSON.stringify({ v: 2, ids: ids }));
+    if (payload.length > MAX_SHARED_PAYLOAD) {
+      window.alert("Cette liste est trop longue pour être partagée par lien.");
+      return;
+    }
     var url = window.location.origin + window.location.pathname.replace(/[^/]*$/, "") + "mon-compte.html#liste-partagee=" + payload;
-    if (navigator.share) { navigator.share({ title: list.name + " : Yumiane", text: "Ma liste Yumiane : " + list.name, url: url }); return; }
+    if (navigator.share) { navigator.share({ title: "Liste Yumiane", text: "Ma liste Yumiane", url: url }); return; }
     if (navigator.clipboard) { navigator.clipboard.writeText(url); }
-    window.prompt("Le lien contient la liste : toute personne qui le possède peut la lire. Une liste peut en dire long sur votre santé, ne la partagez qu’avec des personnes de confiance. Copiez le lien :", url);
+    window.prompt("Le lien contient les identifiants des produits de la liste : toute personne qui le possède peut la lire. Une liste peut en dire long sur votre santé, ne la partagez qu’avec des personnes de confiance. Copiez le lien :", url);
   }
   function renderFavorites() {
     var box = document.getElementById("favorite-lists"); if (!box) { return; }
     var data = favorites();
-    box.innerHTML = data.lists.map(function (list) {
-      var items = list.items.length ? "<ul>" + list.items.map(function (item, i) {
-        return '<li><a href="' + esc(item.url || "marketplace.html") + '">' + esc(item.title) + '</a><button class="favorite-remove" type="button" data-remove-item="' + esc(list.id) + ":" + i + '">Retirer</button></li>';
-      }).join("") + "</ul>" : "<p>Aucun favori pour l’instant. Ajoutez-en depuis la page Produits.</p>";
-      return '<article class="favorite-list"><h3>' + esc(list.name) + '</h3>' + items +
-        '<div class="links-row"><button class="btn btn-secondary" type="button" data-share-list="' + esc(list.id) + '">Partager la liste</button>' +
-        '<button class="btn btn-secondary" type="button" data-rename-list="' + esc(list.id) + '">Renommer</button>' +
-        '<button class="btn btn-secondary" type="button" data-delete-list="' + esc(list.id) + '">Supprimer la liste</button></div></article>';
-    }).join("");
+    /* Affichage construit en DOM et textContent uniquement : aucun
+       nom de liste ni produit ne passe par innerHTML. */
+    box.textContent = "";
+    data.lists.forEach(function (list) {
+      var article = document.createElement("article");
+      article.className = "favorite-list";
+      var heading = document.createElement("h3");
+      heading.textContent = list.name;
+      article.appendChild(heading);
+      if (list.items.length) {
+        var ul = document.createElement("ul");
+        list.items.forEach(function (item, i) {
+          var product = PRODUCT_CATALOG[item.id];
+          if (!product) { return; }
+          var li = document.createElement("li");
+          var link = document.createElement("a");
+          link.href = product.url;
+          link.textContent = product.title;
+          var remove = document.createElement("button");
+          remove.className = "favorite-remove";
+          remove.type = "button";
+          remove.textContent = "Retirer";
+          remove.setAttribute("data-remove-item", list.id + ":" + i);
+          li.appendChild(link);
+          li.appendChild(remove);
+          ul.appendChild(li);
+        });
+        article.appendChild(ul);
+      } else {
+        var empty = document.createElement("p");
+        empty.textContent = "Aucun favori pour l’instant. Ajoutez-en depuis la page Produits.";
+        article.appendChild(empty);
+      }
+      var row = document.createElement("div");
+      row.className = "links-row";
+      [["data-share-list", "Partager la liste"], ["data-rename-list", "Renommer"], ["data-delete-list", "Supprimer la liste"]].forEach(function (action) {
+        var button = document.createElement("button");
+        button.className = "btn btn-secondary";
+        button.type = "button";
+        button.textContent = action[1];
+        button.setAttribute(action[0], list.id);
+        row.appendChild(button);
+      });
+      article.appendChild(row);
+      box.appendChild(article);
+    });
     box.querySelectorAll("[data-share-list]").forEach(function (b) { b.addEventListener("click", function () { shareList(favorites().lists.find(function (l) { return l.id === b.getAttribute("data-share-list"); })); }); });
     box.querySelectorAll("[data-rename-list]").forEach(function (b) { b.addEventListener("click", function () {
       var data2 = favorites(); var list = data2.lists.find(function (l) { return l.id === b.getAttribute("data-rename-list"); });
@@ -538,11 +643,27 @@
   }); }
   if (window.location.hash.indexOf("#liste-partagee=") === 0) {
     try {
-      var shared = JSON.parse(decodeURIComponent(escape(atob(window.location.hash.slice(16)))));
-      var dataShared = favorites(); shared.id = "partagee-" + Date.now(); shared.name = (shared.name || "Liste partagée") + " (partagée)";
-      dataShared.lists.push(shared); write(FAVORITES_KEY, dataShared);
-      history.replaceState(null, "", window.location.pathname);
+      var payloadShared = window.location.hash.slice(16);
+      /* Longueur limitée avant décodage et JSON.parse en try/catch.
+         Format accepté : {"v":2,"ids":[...]} avec des identifiants
+         du catalogue seulement. L'ancien format en texte libre est
+         refusé, il ne peut plus entrer dans le stockage local. */
+      if (payloadShared.length <= MAX_SHARED_PAYLOAD && /^[A-Za-z0-9+/=]+$/.test(payloadShared)) {
+        var decodedShared = atob(payloadShared);
+        if (decodedShared.length <= MAX_SHARED_PAYLOAD) {
+          var shared = JSON.parse(decodedShared);
+          if (shared && shared.v === 2 && Array.isArray(shared.ids)) {
+            var sharedItems = sanitizeItems(shared.ids.map(function (id) { return { id: id }; }));
+            if (sharedItems.length) {
+              var dataShared = favorites();
+              dataShared.lists.push({ id: "partagee-" + Date.now(), name: "Liste partagée", items: sharedItems });
+              write(FAVORITES_KEY, dataShared);
+            }
+          }
+        }
+      }
     } catch (e) {}
+    history.replaceState(null, "", window.location.pathname);
   }
   var prefForm = document.getElementById("account-preferences-form");
   if (prefForm) { prefForm.addEventListener("submit", function (e) {
