@@ -297,6 +297,11 @@
       choiceError.textContent = "Cochez au moins une option pour valider votre préinscription.";
       return;
     }
+    if (!form.age15.checked) {
+      document.getElementById("age15-error").textContent = "Cochez la case 15 ans ou accord d’un parent pour continuer.";
+      form.age15.focus();
+      return;
+    }
     if (!FORM_ENDPOINT) {
       setStatus("info", "Les préinscriptions ouvrent très bientôt. Revenez dans quelques jours : votre adresse n'a pas été enregistrée.");
       return;
@@ -411,6 +416,7 @@
     '<label>Prénom <input name="name" autocomplete="given-name" required /></label>' +
     '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
     '<label>Mot de passe <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>' +
+    '<label class="account-check"><input type="checkbox" name="age15" required /> <span>J’ai 15 ans ou plus, ou j’ai l’accord d’un parent *</span></label>' +
     '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je m’inscris aussi à la newsletter Yumiane, désinscription possible à tout moment.</span></label>' +
     '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je veux des alertes sur les produits référencés et mes favoris.</span></label>' +
     '<p class="account-note">Données : prénom, e-mail, favoris et choix cochés servent à votre compte. Aucune case pré-cochée. Droits RGPD : <a href="mailto:support@yumiane.com">support@yumiane.com</a>, <a href="confidentialite.html">confidentialité</a>.</p>' +
@@ -541,6 +547,7 @@
   if (prefForm) { prefForm.addEventListener("submit", function (e) {
     e.preventDefault(); var account = read(ACCOUNT_KEY, null);
     if (!account) { document.getElementById("preferences-status").textContent = "Créez ou connectez votre compte avant d’enregistrer vos choix."; openAuth("signup"); return; }
+    if (document.getElementById("pref-newsletter").checked && !document.getElementById("pref-age15").checked) { document.getElementById("preferences-status").textContent = "Cochez la case 15 ans ou accord d’un parent pour vous inscrire à la newsletter."; return; }
     account.newsletter = document.getElementById("pref-newsletter").checked;
     account.productAlerts = document.getElementById("pref-product-alerts").checked;
     write(ACCOUNT_KEY, account);

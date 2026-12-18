@@ -27,6 +27,7 @@ img.type{display:block;margin:14px auto;max-width:300px;width:72%;border-radius:
 <p style="text-align:center">Votre profil est prêt. Laissez votre e-mail pour le débloquer.</p>
 <form id="gateForm">
 <input type="email" required autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail">
+<label style="display:flex;gap:10px;align-items:flex-start;text-align:left;margin:12px 0"><input type="checkbox" name="age15" required style="width:auto;margin-top:4px"><span>J’ai 15 ans ou plus, ou j’ai l’accord d’un parent *</span></label>
 <button class="cta" type="submit">Accédez à vos résultats</button>
 <p class="small">Vos réponses au quiz restent dans votre navigateur.</p>
 </form></section>
@@ -53,5 +54,5 @@ document.getElementById('gateForm').addEventListener('submit',function(e){e.prev
 try{if(sessionStorage.getItem('meno_resultat_a')==='1'){gate.style.display='none';box.style.display='block';show(0);}}catch(_){}
 })();
 </script><footer class="small"><p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · <a href="cgu.html">CGU</a> · <button type="button" data-cookie-settings>Cookies</button></p></footer>
-<script src="./script.js?v=yumiane-20261218-cookies-cgu" defer></script>
+<script src="./script.js?v=yumiane-20261218-age15" defer></script>
 </body></html>
