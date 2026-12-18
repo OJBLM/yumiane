@@ -200,8 +200,13 @@
           </div>
 
           <label class="checkbox-item contact-consent">
-            <input id="contact-consent" name="consentement" type="checkbox" value="oui" required />
-            <span>J’accepte que Yumiane utilise mon prénom, mon adresse e-mail et mon message uniquement pour traiter ma demande et me répondre. Je comprends que rien ne sera publié sans mon accord explicite et séparé. <a href="confidentialite.html">Politique de confidentialité</a></span>
+            <input id="contact-consent-traitement" name="consentement_traitement_sante" type="checkbox" value="oui" required />
+            <span>Je consens expressément à ce que Yumiane lise mon message, y compris les informations de santé qu’il peut contenir, uniquement pour traiter ma demande et me répondre. * <a href="confidentialite.html">Politique de confidentialité</a></span>
+          </label>
+
+          <label class="checkbox-item contact-consent">
+            <input id="contact-consent-publication" name="consentement_publication" type="checkbox" value="oui" />
+            <span>Je suis d’accord pour que Yumiane me recontacte au sujet d’une éventuelle publication de mon témoignage. Je comprends que rien ne sera publié sans mon accord écrit, explicite et distinct, que je pourrai retirer à tout moment.</span>
           </label>
 
           <label class="checkbox-item contact-consent">
@@ -239,6 +244,7 @@
         var email = String(data.get("email") || "").trim();
         var sujet = String(data.get("sujet") || "").trim();
         var message = String(data.get("message") || "").trim();
+        var publication = data.get("consentement_publication") ? "oui, Yumiane peut me recontacter au sujet d’une éventuelle publication, sans rien publier sans mon accord écrit, explicite et distinct" : "non";
         var subject = "Yumiane, " + sujet;
         var body = [
           "Prénom : " + prenom,
@@ -248,7 +254,8 @@
           "Message :",
           message,
           "",
-          "Consentement : j’accepte que Yumiane utilise mon prénom, mon adresse e-mail et mon message uniquement pour traiter ma demande et me répondre. Je comprends que rien ne sera publié sans mon accord explicite et séparé."
+          "Consentement traitement : je consens expressément à ce que Yumiane lise mon message, y compris les informations de santé qu’il peut contenir, uniquement pour traiter ma demande et me répondre.",
+          "Accord pour être recontactée au sujet d’une publication : " + publication + "."
         ].join("\n");
         status.textContent = "Votre messagerie va s’ouvrir avec le message préparé. Vérifiez-le, puis cliquez sur Envoyer dans votre messagerie.";
         window.location.href = "mailto:contact@yumiane.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
