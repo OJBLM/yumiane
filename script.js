@@ -416,6 +416,7 @@
     '<label>Prénom <input name="name" autocomplete="given-name" required /></label>' +
     '<label>E-mail <input name="email" type="email" autocomplete="email" required /></label>' +
     '<label>Mot de passe <input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>' +
+    '<label class="account-check"><input type="checkbox" name="cgu" required /> <span>J’ai lu les <a href="cgu.html" target="_blank" rel="noopener">CGU</a> *</span></label>' +
     '<label class="account-check"><input type="checkbox" name="age15" required /> <span>J’ai 15 ans ou plus, ou j’ai l’accord d’un parent *</span></label>' +
     '<label class="account-check"><input type="checkbox" name="newsletter" /> <span>Je note sur cet appareil mon souhait de recevoir la newsletter Yumiane (préférence locale, sans envoi : l’inscription réelle se fait par le formulaire Brevo séparé, avec confirmation par e-mail).</span></label>' +
     '<label class="account-check"><input type="checkbox" name="productAlerts" /> <span>Je note sur cet appareil mon souhait d’alertes sur les produits référencés et mes favoris (préférence locale : les alertes par e-mail ne sont pas actives et aucun e-mail n’est envoyé).</span></label>' +
