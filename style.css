@@ -7349,3 +7349,63 @@ body.blog-index-page .intro-sobre .blog-search { margin: 1.25rem 0 0; }
 @media (max-width: 430px) {
   .main-nav .nav-logo { width: 38px; height: auto; }
 }
+
+/* ===== Yumiane 19 decembre 2026 : rayons en petites icones sous la recherche =====
+   Modifie uniquement l'accueil index.html : les 7 rayons passent en
+   petites icones libellees sous la barre de recherche, facon Kayak,
+   defilement horizontal sur telephone, premier rayon en rose vif.
+   Selecteurs exacts du HTML : rayons-rapides, rayon-rapide,
+   rayon-rapide--actif, rayon-rapide__icon, rayon-rapide__label. */
+.rayons-rapides {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.1rem 0.7rem;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rayons-rapides::-webkit-scrollbar { display: none; }
+.rayon-rapide {
+  display: flex;
+  flex: 0 0 auto;
+  width: 6.2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: #111827;
+  text-align: center;
+  text-decoration: none;
+}
+.rayon-rapide__icon {
+  display: grid;
+  width: 3.4rem;
+  height: 3.4rem;
+  place-items: center;
+  border: 1px solid #E5E7EB;
+  border-radius: 1rem;
+  background: #FFFFFF;
+  color: #111827;
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.08);
+}
+.rayon-rapide__icon svg { width: 1.7rem; height: 1.7rem; }
+.rayon-rapide__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.rayon-rapide--actif .rayon-rapide__icon {
+  border-color: #FF2E88;
+  background: #FF2E88;
+  color: #FFFFFF;
+}
+.rayon-rapide:hover .rayon-rapide__icon,
+.rayon-rapide:focus-visible .rayon-rapide__icon {
+  border-color: #FF2E88;
+  color: #D6006D;
+}
+.rayon-rapide--actif:hover .rayon-rapide__icon,
+.rayon-rapide--actif:focus-visible .rayon-rapide__icon { color: #FFFFFF; }
+@media (min-width: 761px) {
+  .rayons-rapides { flex-wrap: wrap; overflow-x: visible; }
+}
