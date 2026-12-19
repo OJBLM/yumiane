@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="./favicon-yumiane-v3.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link href="./fonts.css?v=yumiane-20261218-polices-locales" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-cookies-cgu" />
+  <link rel="stylesheet" href="./style.css?v=yumiane-20261219-headers-sobres" />
   <style>
     /* Blog : header deux colonnes, titre a gauche et accroche a droite, sans superposition avec la navigation fixe */
     .blog-page-hero.page-hero--editorial.has-photo { min-height: clamp(540px, 82vh, 760px) !important; padding: 0 !important; overflow: hidden !important; }
@@ -131,19 +131,23 @@
   </nav>
 
   <!-- IMAGE HERO : visuel lumiere d Oriane, defini dans style.css (hero-lumiere). -->
-  <header class="site-header hero hero--hinge page-hero--editorial has-photo blog-page-hero">
-  <div class="hero-inner page-hero__inner">
-    <div class="hero-content page-hero__left">
-      <h1 class="title-brute page-hero__title">Blog</h1>
-      <p class="page-hero__subtitle">Témoignages, articles santé, décryptage.</p>
-    </div>
-    <div class="page-hero__right">
-      <p class="page-hero__lead">
-        Parce qu’il m’a fallu 22 ans pour en apprendre un peu, vous trouverez ici tout ce que j’aurais aimé avoir plus tôt : des décryptages scientifiques fiables, des témoignages, l’actualité de la santé des femmes, ainsi que nos quiz et nos retours sur des produits sourcés et testés pour alléger votre quotidien.
-      </p>
-    </div>
+  <section class="intro-sobre" aria-labelledby="blog-page-title">
+  <div class="intro-sobre__inner">
+    <p class="intro-sobre__eyebrow">Décryptages et témoignages</p>
+    <h1 class="intro-sobre__title" id="blog-page-title">Blog</h1>
+    <p class="intro-sobre__lead">Témoignages, articles santé, décryptage.</p>
+    <form class="blog-search" id="blog-search-form" role="search">
+          <label class="blog-search__label" for="blog-search-input">Rechercher un sujet dans le blog</label>
+          <div class="blog-search__field">
+            <input class="blog-search__input" id="blog-search-input" type="search" placeholder="Recherchez un sujet" autocomplete="off" aria-describedby="blog-search-status" />
+            <button class="blog-search__button" type="submit" aria-label="Rechercher dans le blog">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+          <p class="blog-search__status" id="blog-search-status" aria-live="polite"></p>
+        </form>
   </div>
-</header>
+</section>
 
   <main id="contenu" class="hero-follow-up">
     <section class="approach-section" aria-labelledby="blog-title">
@@ -160,16 +164,7 @@
             </span> !
           </h2>
         </div>
-        <form class="blog-search" id="blog-search-form" role="search">
-          <label class="blog-search__label" for="blog-search-input">Rechercher un sujet dans le blog</label>
-          <div class="blog-search__field">
-            <input class="blog-search__input" id="blog-search-input" type="search" placeholder="Recherchez un sujet" autocomplete="off" aria-describedby="blog-search-status" />
-            <button class="blog-search__button" type="submit" aria-label="Rechercher dans le blog">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </button>
-          </div>
-          <p class="blog-search__status" id="blog-search-status" aria-live="polite"></p>
-        </form>
+        
       </div>
     </section>
 
