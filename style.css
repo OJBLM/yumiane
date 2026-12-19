@@ -7201,3 +7201,46 @@ body.blog-index-page .intro-sobre .blog-search { margin: 1.25rem 0 0; }
   .intro-sobre { padding: 6.5rem 1.25rem 2rem; }
   .intro-sobre__btn { width: 100%; justify-content: center; box-sizing: border-box; }
 }
+
+/* ===== Yumiane 19 décembre 2026 : panneaux de navigation séparés =====
+   Corrige l'affichage des menus après le retrait des headers refusés :
+   le dépliant des catégories produits s'ouvre sous « Tous les produits »,
+   à gauche, et le panneau des pages principales reste entier à droite.
+   Cause du panneau tronqué : l'animation de la barre fixe gardait un
+   transform, donc le panneau fixe se calait sur la barre au lieu de
+   l'écran. Sélecteurs exacts du HTML : main-nav, nav-products-mobile,
+   nav-products-toggle, nav-links, nav-tools, nav-panel, nav-menu-panel. */
+.home-page .main-nav,
+.menu-accueil .main-nav {
+  animation: none;
+  transform: none;
+}
+@media (max-width: 1400px) {
+  .home-page .main-nav .nav-links,
+  .menu-accueil .main-nav .nav-links {
+    position: absolute;
+    top: calc(100% + .5rem);
+    right: auto;
+    left: 1rem;
+    width: min(19rem, calc(100vw - 2rem));
+    min-width: 0;
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .home-page .main-nav .nav-links.open li,
+  .menu-accueil .main-nav .nav-links.open li,
+  .home-page .main-nav .nav-links.open a,
+  .menu-accueil .main-nav .nav-links.open a {
+    width: 100%;
+    text-align: left;
+  }
+}
+@media (max-width: 760px) {
+  .home-page .main-nav .nav-links,
+  .menu-accueil .main-nav .nav-links {
+    left: .65rem;
+    width: min(19rem, calc(100vw - 1.3rem));
+  }
+}
