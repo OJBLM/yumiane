@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="./favicon-yumiane-v3.svg" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link href="./fonts.css?v=yumiane-20261218-polices-locales" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=yumiane-20261218-cookies-cgu" />
+  <link rel="stylesheet" href="./style.css?v=yumiane-20261219-headers-sobres" />
 </head>
  <body class="home-page menu-accueil accueil-page">
   <div class="meno-splash" id="splash" role="status" aria-live="polite">
@@ -116,26 +116,21 @@
     </div>
   </nav>
 
-  <header id="accueil" class="site-header hero hero--hinge" style="--hero-img: url('index_photo.jpg?v=20261217-hero');">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <form class="besoin-form besoin-form--hero" id="besoin-form" novalidate>
-          <p class="besoin-form__comparateur">Votre comparateur</p>
-          <p class="besoin-form__kicker">Yumiane trie, vous décidez</p>
-          <label class="besoin-form__label" for="besoin-input">Votre besoin</label>
-          <textarea class="besoin-form__input" id="besoin-input" name="besoin" rows="2" placeholder="Ex. : je cherche une app pour suivre mes douleurs, un accessoire pour mieux dormir, quelque chose pour soulager mon quotidien…"></textarea>
-          <div class="besoin-form__actions">
-            <button class="besoin-form__btn" type="submit">Lancer ma recherche</button>
-            <a class="besoin-form__more" href="#approach-title">En savoir plus</a>
-          </div>
-          <p class="besoin-form__status" id="besoin-status" role="status" aria-live="polite"></p>
-        </form>
-        <h1 class="title-brute" style="font-size:clamp(1.7rem,3.6vw,3.4rem);line-height:1.05;max-width:92vw;width:92vw;">Toutes les solutions bien-être des femmes,<br />enfin au même endroit.</h1>
-        <p style="font-size:clamp(1.1rem,2.4vw,1.5rem);line-height:1.45;font-weight:700;max-width:52rem;color:#FFFFFF;text-shadow:0 .12rem .5rem rgba(17,24,39,.65);margin-top:1rem;">Comparateur d’apps et de produits, annuaire d’alliés, témoignages vrais, assistant qui vous écoute. Des premières règles à la ménopause.</p>
-      </div>
-      
+  <section class="intro-sobre intro-sobre--accueil" aria-labelledby="accueil-title">
+    <div class="intro-sobre__inner">
+      <p class="intro-sobre__eyebrow">Yumiane trie, vous décidez</p>
+      <h1 class="intro-sobre__title" id="accueil-title">Votre comparateur</h1>
+      <p class="intro-sobre__lead">Dites votre besoin, Yumiane trie les produits et applications pour vous.</p>
+      <form class="besoin-form besoin-form--sobre" id="besoin-form" novalidate>
+        <label class="besoin-form__label" for="besoin-input">Votre besoin</label>
+        <textarea class="besoin-form__input" id="besoin-input" name="besoin" rows="2" placeholder="Ex. : je cherche une app pour suivre mes douleurs, un accessoire pour mieux dormir, quelque chose pour soulager mon quotidien…"></textarea>
+        <div class="besoin-form__actions">
+          <button class="besoin-form__btn" type="submit">Lancer ma recherche</button>
+        </div>
+        <p class="besoin-form__status" id="besoin-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
-  </header>
+  </section>
 
   <main id="contenu" class="hero-follow-up">
     <section class="besoin-rayons" aria-label="Rayons Yumiane">
