@@ -7244,3 +7244,37 @@ body.blog-index-page .intro-sobre .blog-search { margin: 1.25rem 0 0; }
     width: min(19rem, calc(100vw - 1.3rem));
   }
 }
+
+/* ===== Yumiane 19 décembre 2026 : accueil gris clair façon Kayak =====
+   Modifie uniquement l'intro comparateur de l'accueil : grand panneau
+   gris clair arrondi sur page blanche, barre du besoin blanche avec
+   ombragé doux dessous, rose vif gardé en accent.
+   Sélecteurs exacts du HTML : intro-sobre--accueil, besoin-form--sobre,
+   besoin-form__input, besoin-form__btn. */
+.intro-sobre--accueil {
+  background: #F3F4F6;
+  border-bottom: 0;
+  border-radius: 1.5rem;
+  margin: 1rem;
+  padding: 2.75rem 2rem 3rem;
+}
+.intro-sobre--accueil .besoin-form--sobre .besoin-form__input {
+  background: #FFFFFF;
+  border-color: #E5E7EB;
+  box-shadow: 0 18px 38px rgba(17, 24, 39, 0.14), 0 5px 14px rgba(17, 24, 39, 0.08);
+}
+.intro-sobre--accueil .besoin-form--sobre .besoin-form__input:focus {
+  background: #FFFFFF;
+  border-color: #FF2E88;
+  box-shadow: 0 20px 42px rgba(17, 24, 39, 0.16), 0 6px 16px rgba(255, 46, 136, 0.16);
+}
+@media (max-width: 640px) {
+  .intro-sobre--accueil {
+    border-radius: 1.25rem;
+    margin: 0.75rem;
+    padding: 2rem 1.1rem 2.25rem;
+  }
+  .intro-sobre--accueil .besoin-form--sobre .besoin-form__input {
+    box-shadow: 0 14px 30px rgba(17, 24, 39, 0.14), 0 4px 12px rgba(17, 24, 39, 0.08);
+  }
+}
