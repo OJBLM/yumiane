@@ -7418,17 +7418,20 @@ body.blog-index-page .intro-sobre .blog-search { margin: 1.25rem 0 0; }
 }
 
 /* ===== Yumiane 19 decembre 2026 : defilement produits accueil facon Kayak =====
-   Modifie uniquement l'accueil index.html, en attendant les photos
-   d'Oriane : les images produits existantes des rayons defilent a
-   droite du comparateur sur ordinateur, sous la recherche et les
-   icones rayons sur telephone. Pause au survol, au toucher et au
-   focus, mouvement reduit respecte, images en cover sans deformation.
+   Modifie uniquement l'accueil index.html : trente photos produits
+   creees pour Yumiane, deux colonnes portrait 3:4 a droite du
+   comparateur comme la capture Kayak d'Oriane, colonnes decalees,
+   defilement vertical doux en sens opposes, pause au survol, au
+   toucher et au focus, mouvement reduit respecte, images en cover
+   sans deformation. Sur telephone, les deux colonnes passent sous
+   la recherche et les icones rayons.
    Selecteurs exacts du HTML : intro-sobre--accueil, intro-sobre__inner,
-   defilement-produits, defilement-produits__piste,
-   defilement-produits__carte, defilement-produits__label. */
+   defilement-produits, defilement-produits__colonne,
+   defilement-produits__piste, defilement-produits__carte,
+   defilement-produits__image, defilement-produits__label. */
 .intro-sobre--accueil .intro-sobre__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(17rem, 0.88fr);
+  grid-template-columns: minmax(0, 1.08fr) minmax(18rem, 0.92fr);
   column-gap: 2.5rem;
   align-items: start;
 }
@@ -7440,97 +7443,87 @@ body.blog-index-page .intro-sobre .blog-search { margin: 1.25rem 0 0; }
 .defilement-produits {
   grid-column: 2;
   grid-row: 1 / span 5;
-  height: min(34rem, 100%);
-  min-height: 30rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  height: min(36rem, 100%);
+  min-height: 32rem;
   overflow: hidden;
-  border-radius: 1.25rem;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
 }
+.defilement-produits__colonne { min-width: 0; overflow: hidden; }
 .defilement-produits__piste {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  animation: defilement-produits-vertical 42s linear infinite;
+  gap: 0.9rem;
+  animation: defilement-produits-vertical 95s linear infinite;
   will-change: transform;
+}
+.defilement-produits__colonne--2 .defilement-produits__piste {
+  animation-direction: reverse;
+  animation-delay: -34s;
 }
 .defilement-produits:hover .defilement-produits__piste,
 .defilement-produits:focus-within .defilement-produits__piste,
 .defilement-produits:active .defilement-produits__piste { animation-play-state: paused; }
 @keyframes defilement-produits-vertical {
   from { transform: translateY(0); }
-  to { transform: translateY(calc(-50% - 0.5rem)); }
+  to { transform: translateY(calc(-50% - 0.45rem)); }
 }
 .defilement-produits__carte {
   position: relative;
   display: block;
   flex: 0 0 auto;
-  height: 11.5rem;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
-  border-radius: 1.25rem;
-  background-color: #FF2E88;
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  border-radius: 1.15rem;
+  background: #FFE4F1;
   box-shadow: 0 14px 30px rgba(17, 24, 39, 0.16);
   text-decoration: none;
+}
+.defilement-produits__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 .defilement-produits__carte::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(17,24,39,0) 42%, rgba(17,24,39,0.58) 100%);
+  background: linear-gradient(180deg, rgba(17,24,39,0) 52%, rgba(17,24,39,0.62) 100%);
+  pointer-events: none;
 }
-.defilement-produits__carte--menstruels { background-image: var(--yumiane-img-menstruels); }
-.defilement-produits__carte--beaute { background-image: var(--yumiane-img-beaute); }
-.defilement-produits__carte--mode { background-image: var(--yumiane-img-mode); background-position: center 34%; }
-.defilement-produits__carte--accessoires { background-image: var(--yumiane-img-accessoires); }
-.defilement-produits__carte--mobilier { background-image: var(--yumiane-img-mobilier); }
-.defilement-produits__carte--electromenager { background-image: var(--yumiane-img-electromenager); }
-.defilement-produits__carte--applications { background-image: var(--yumiane-img-applications); }
 .defilement-produits__label {
   position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 0.9rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.75rem;
   z-index: 1;
   color: #FFFFFF;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   font-weight: 800;
-  line-height: 1.25;
-  text-shadow: 0 2px 12px rgba(17, 24, 39, 0.65);
+  line-height: 1.22;
+  text-shadow: 0 2px 12px rgba(17, 24, 39, 0.7);
 }
 .defilement-produits__carte:focus-visible {
   outline: 3px solid #FF2E88;
   outline-offset: 3px;
 }
 @media (max-width: 900px) {
-  .intro-sobre--accueil .intro-sobre__inner {
-    display: block;
-  }
+  .intro-sobre--accueil .intro-sobre__inner { display: block; }
   .defilement-produits {
-    height: auto;
-    min-height: 0;
+    height: 30rem;
+    min-height: 30rem;
     margin-top: 1.5rem;
-    border-radius: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    gap: 0.7rem;
   }
-  .defilement-produits__piste {
-    flex-direction: row;
-    width: max-content;
-    animation: defilement-produits-horizontal 38s linear infinite;
-  }
-  @keyframes defilement-produits-horizontal {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-50% - 0.5rem)); }
-  }
-  .defilement-produits__carte {
-    width: min(72vw, 19rem);
-    height: 12rem;
-  }
+  .defilement-produits__piste { gap: 0.7rem; animation-duration: 85s; }
+  .defilement-produits__label { left: 0.65rem; right: 0.65rem; bottom: 0.6rem; font-size: 0.88rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .defilement-produits { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .defilement-produits { overflow-y: auto; -webkit-mask-image: none; mask-image: none; }
   .defilement-produits__piste { animation: none; }
 }
